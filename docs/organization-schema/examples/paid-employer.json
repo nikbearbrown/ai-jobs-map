@@ -1,0 +1,79 @@
+{
+  "schema_version": "organization-v0.1",
+  "organization_id": "example-paid",
+  "display_name": "Example Toolworks",
+  "jurisdiction": {
+    "country": "US"
+  },
+  "work_signals": [
+    {
+      "kind": "paid",
+      "basis": "role-posting",
+      "status": "historical",
+      "observed_on": "2026-11-28",
+      "review_status": "verified",
+      "evidence_ids": [
+        "ev-1"
+      ]
+    }
+  ],
+  "jobs_eligibility": "eligible",
+  "evidence": [
+    {
+      "evidence_id": "ev-1",
+      "source_type": "official-website",
+      "source_url": "https://example.org/paid",
+      "observed_on": "2026-11-28",
+      "review_status": "verified"
+    },
+    {
+      "evidence_id": "ev-2",
+      "source_type": "official-website",
+      "source_url": "https://example.org/toolworks/locations",
+      "observed_on": "2026-11-28",
+      "review_status": "verified"
+    },
+    {
+      "evidence_id": "ev-3",
+      "source_type": "public-registry",
+      "source_url": "https://example.org/registry/example-paid",
+      "observed_on": "2026-11-28",
+      "review_status": "verified"
+    }
+  ],
+  "locations": [
+    {
+      "site_id": "example-boston",
+      "kind": "headquarters",
+      "country": "US",
+      "region": "MA",
+      "locality": "Boston",
+      "precision": "locality",
+      "verification": "verified",
+      "evidence_ids": [
+        "ev-2"
+      ]
+    },
+    {
+      "site_id": "example-cambridge",
+      "kind": "office",
+      "country": "US",
+      "region": "MA",
+      "locality": "Cambridge",
+      "precision": "locality",
+      "verification": "verified",
+      "evidence_ids": [
+        "ev-2"
+      ]
+    }
+  ],
+  "claims": [
+    {
+      "field": "legal-form",
+      "value": "limited liability company",
+      "evidence_ids": [
+        "ev-3"
+      ]
+    }
+  ]
+}

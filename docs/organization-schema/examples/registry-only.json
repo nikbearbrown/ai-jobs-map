@@ -1,0 +1,16 @@
+{
+  "schema_version": "organization-v0.1",
+  "organization_id": "example-registry",
+  "display_name": "Example Registered Entity",
+  "work_signals": [],
+  "jobs_eligibility": "not-yet-evidenced",
+  "evidence": [
+    {
+      "evidence_id": "ev-1",
+      "source_type": "public-registry",
+      "source_url": "https://example.org/registry",
+      "observed_on": "2026-11-28",
+      "review_status": "verified"
+    }
+  ]
+}

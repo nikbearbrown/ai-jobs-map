@@ -1,0 +1,652 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://jobs.humanitarians.ai/schemas/ai-jobs-map/organization-v0.1.json",
+  "title": "AI Jobs Map organization profile (proposal v0.1)",
+  "description": "One real organization. Sites, work signals and annotations are linked evidence; the map never pins individual jobs.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "organization_id",
+    "display_name",
+    "work_signals",
+    "jobs_eligibility",
+    "evidence"
+  ],
+  "properties": {
+    "schema_version": {
+      "const": "organization-v0.1"
+    },
+    "organization_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "display_name": {
+      "type": "string",
+      "minLength": 1
+    },
+    "jurisdiction": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "country"
+      ],
+      "properties": {
+        "country": {
+          "type": "string",
+          "pattern": "^[A-Z]{2}$"
+        },
+        "subdivision": {
+          "type": "string",
+          "minLength": 1
+        }
+      }
+    },
+    "identities": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/identifier"
+      }
+    },
+    "claims": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/claim"
+      }
+    },
+    "relationships": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/relationship"
+      }
+    },
+    "locations": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/location"
+      }
+    },
+    "recruiting_routes": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/route"
+      }
+    },
+    "work_signals": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/work_signal"
+      }
+    },
+    "jobs_eligibility": {
+      "enum": [
+        "eligible",
+        "not-yet-evidenced"
+      ]
+    },
+    "posting_annotations": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/posting_annotation"
+      }
+    },
+    "public_records": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/public_record"
+      }
+    },
+    "evidence": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/evidence"
+      }
+    }
+  },
+  "allOf": [
+    {
+      "if": {
+        "properties": {
+          "work_signals": {
+            "contains": {
+              "required": [
+                "kind",
+                "basis",
+                "review_status",
+                "status"
+              ],
+              "properties": {
+                "kind": {
+                  "enum": [
+                    "paid",
+                    "volunteer"
+                  ]
+                },
+                "basis": {
+                  "enum": [
+                    "role-posting",
+                    "role-recruitment-call",
+                    "documented-role-held"
+                  ]
+                },
+                "review_status": {
+                  "const": "verified"
+                },
+                "status": {
+                  "enum": [
+                    "open-as-observed",
+                    "historical"
+                  ]
+                }
+              }
+            }
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "jobs_eligibility": {
+            "const": "eligible"
+          }
+        }
+      },
+      "else": {
+        "properties": {
+          "jobs_eligibility": {
+            "const": "not-yet-evidenced"
+          }
+        }
+      }
+    }
+  ],
+  "$defs": {
+    "evidence": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "evidence_id",
+        "source_type",
+        "source_url",
+        "observed_on",
+        "review_status"
+      ],
+      "properties": {
+        "evidence_id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "source_type": {
+          "enum": [
+            "official-website",
+            "official-job-board",
+            "public-registry",
+            "public-filing",
+            "direct-confirmation",
+            "third-party-directory",
+            "derived"
+          ]
+        },
+        "source_url": {
+          "type": "string",
+          "format": "uri",
+          "pattern": "^https?://"
+        },
+        "source_record_key": {
+          "type": "string",
+          "minLength": 1
+        },
+        "observed_on": {
+          "type": "string",
+          "format": "date"
+        },
+        "review_status": {
+          "enum": [
+            "verified",
+            "unreviewed",
+            "disputed",
+            "rejected"
+          ]
+        }
+      }
+    },
+    "claim": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "field",
+        "value",
+        "evidence_ids"
+      ],
+      "properties": {
+        "field": {
+          "enum": [
+            "legal-name",
+            "alias",
+            "website",
+            "legal-form",
+            "organization-type",
+            "ownership",
+            "industry",
+            "founded-on",
+            "incorporated-on",
+            "operating-status"
+          ]
+        },
+        "value": {
+          "type": "string",
+          "minLength": 1
+        },
+        "evidence_ids": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1
+          },
+          "minItems": 1,
+          "uniqueItems": true
+        },
+        "valid_from": {
+          "type": "string",
+          "format": "date"
+        },
+        "valid_to": {
+          "type": "string",
+          "format": "date"
+        }
+      }
+    },
+    "identifier": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "scheme",
+        "value",
+        "authority",
+        "jurisdiction",
+        "evidence_ids"
+      ],
+      "properties": {
+        "scheme": {
+          "enum": [
+            "sec-cik",
+            "us-ein",
+            "state-registry",
+            "local-registry",
+            "lei",
+            "other"
+          ]
+        },
+        "value": {
+          "type": "string",
+          "minLength": 1
+        },
+        "authority": {
+          "type": "string",
+          "minLength": 1
+        },
+        "jurisdiction": {
+          "type": "string",
+          "minLength": 1
+        },
+        "evidence_ids": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1
+          },
+          "minItems": 1,
+          "uniqueItems": true
+        }
+      }
+    },
+    "relationship": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "type",
+        "related_organization_id",
+        "evidence_ids"
+      ],
+      "properties": {
+        "type": {
+          "enum": [
+            "parent",
+            "subsidiary",
+            "brand-of",
+            "research-unit-of",
+            "successor-to"
+          ]
+        },
+        "related_organization_id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "evidence_ids": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1
+          },
+          "minItems": 1,
+          "uniqueItems": true
+        }
+      }
+    },
+    "location": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "site_id",
+        "kind",
+        "country",
+        "precision",
+        "verification",
+        "evidence_ids"
+      ],
+      "properties": {
+        "site_id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "kind": {
+          "enum": [
+            "headquarters",
+            "office",
+            "lab",
+            "plant",
+            "store",
+            "other-operating-site",
+            "registered-address",
+            "mailing-address"
+          ]
+        },
+        "country": {
+          "type": "string",
+          "pattern": "^[A-Z]{2}$"
+        },
+        "region": {
+          "type": "string",
+          "minLength": 1
+        },
+        "locality": {
+          "type": "string",
+          "minLength": 1
+        },
+        "street_address": {
+          "type": "string",
+          "minLength": 1
+        },
+        "postal_code": {
+          "type": "string",
+          "minLength": 1
+        },
+        "precision": {
+          "enum": [
+            "address",
+            "locality",
+            "region",
+            "country"
+          ]
+        },
+        "verification": {
+          "enum": [
+            "verified",
+            "unverified",
+            "disputed"
+          ]
+        },
+        "latitude": {
+          "type": "number",
+          "minimum": -90,
+          "maximum": 90
+        },
+        "longitude": {
+          "type": "number",
+          "minimum": -180,
+          "maximum": 180
+        },
+        "evidence_ids": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1
+          },
+          "minItems": 1,
+          "uniqueItems": true
+        }
+      },
+      "dependentRequired": {
+        "latitude": [
+          "longitude"
+        ],
+        "longitude": [
+          "latitude"
+        ]
+      }
+    },
+    "route": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "url",
+        "kind",
+        "evidence_ids"
+      ],
+      "properties": {
+        "url": {
+          "type": "string",
+          "format": "uri",
+          "pattern": "^https?://"
+        },
+        "kind": {
+          "enum": [
+            "careers-page",
+            "job-board",
+            "volunteer-page"
+          ]
+        },
+        "evidence_ids": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1
+          },
+          "minItems": 1,
+          "uniqueItems": true
+        }
+      }
+    },
+    "work_signal": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "kind",
+        "basis",
+        "status",
+        "observed_on",
+        "review_status",
+        "evidence_ids"
+      ],
+      "properties": {
+        "kind": {
+          "enum": [
+            "paid",
+            "volunteer",
+            "unknown"
+          ]
+        },
+        "basis": {
+          "enum": [
+            "role-posting",
+            "role-recruitment-call",
+            "documented-role-held",
+            "general-recruiting-link"
+          ]
+        },
+        "status": {
+          "enum": [
+            "open-as-observed",
+            "historical",
+            "unknown"
+          ]
+        },
+        "observed_on": {
+          "type": "string",
+          "format": "date"
+        },
+        "review_status": {
+          "enum": [
+            "verified",
+            "unreviewed",
+            "disputed",
+            "rejected"
+          ]
+        },
+        "posting_id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "evidence_ids": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1
+          },
+          "minItems": 1,
+          "uniqueItems": true
+        }
+      }
+    },
+    "posting_annotation": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "dimension",
+        "label",
+        "window_start",
+        "window_end",
+        "matching_postings",
+        "eligible_postings",
+        "method_version",
+        "evidence_ids"
+      ],
+      "properties": {
+        "dimension": {
+          "enum": [
+            "skill",
+            "occupation",
+            "ai-work",
+            "education",
+            "experience",
+            "seniority",
+            "pay",
+            "sponsorship-language"
+          ]
+        },
+        "label": {
+          "type": "string",
+          "minLength": 1
+        },
+        "window_start": {
+          "type": "string",
+          "format": "date"
+        },
+        "window_end": {
+          "type": "string",
+          "format": "date"
+        },
+        "matching_postings": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "eligible_postings": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "method_version": {
+          "type": "string",
+          "minLength": 1
+        },
+        "evidence_ids": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1
+          },
+          "minItems": 1,
+          "uniqueItems": true
+        }
+      },
+      "allOf": [
+        {
+          "if": {
+            "properties": {
+              "dimension": {
+                "const": "ai-work"
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "label": {
+                "enum": [
+                  "builds-ai",
+                  "integrates-ai",
+                  "uses-ai-tools"
+                ]
+              }
+            }
+          }
+        }
+      ]
+    },
+    "public_record": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "kind",
+        "record_key",
+        "observed_on",
+        "evidence_ids"
+      ],
+      "properties": {
+        "kind": {
+          "enum": [
+            "sec-form-d",
+            "sec-form-c",
+            "irs-tax-exemption",
+            "irs-form-990",
+            "dol-h1b-lca",
+            "uscis-h1b-petition",
+            "other-registry"
+          ]
+        },
+        "record_key": {
+          "type": "string",
+          "minLength": 1
+        },
+        "observed_on": {
+          "type": "string",
+          "format": "date"
+        },
+        "period_start": {
+          "type": "string",
+          "format": "date"
+        },
+        "period_end": {
+          "type": "string",
+          "format": "date"
+        },
+        "evidence_ids": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1
+          },
+          "minItems": 1,
+          "uniqueItems": true
+        }
+      }
+    }
+  }
+}

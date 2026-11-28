@@ -1,0 +1,30 @@
+{
+  "schema_version": "organization-v0.1",
+  "organization_id": "example-volunteer",
+  "display_name": "Example Volunteer Network",
+  "jurisdiction": {
+    "country": "CA"
+  },
+  "work_signals": [
+    {
+      "kind": "volunteer",
+      "basis": "role-recruitment-call",
+      "status": "open-as-observed",
+      "observed_on": "2026-11-28",
+      "review_status": "verified",
+      "evidence_ids": [
+        "ev-1"
+      ]
+    }
+  ],
+  "jobs_eligibility": "eligible",
+  "evidence": [
+    {
+      "evidence_id": "ev-1",
+      "source_type": "official-website",
+      "source_url": "https://example.org/volunteer",
+      "observed_on": "2026-11-28",
+      "review_status": "verified"
+    }
+  ]
+}
