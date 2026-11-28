@@ -1,0 +1,7 @@
+# Shape of Work proposal v0, frozen 2026-11-28T22:13:28Z before opening docs/company-work-shape, its figures, or the Claude Code prompt
+a5cece54d999c862b35c9161a81df2996b9e0dd1ff8c61eb2b6a1420dc076af3  ./CHECK_OUTPUT.txt
+e7ea46a24c21d95c24375578e0c599f81af1c0bfd5c139ecd0144050dd235293  ./SHAPE-OF-WORK-PANEL.md
+8fa03c7b4602a2c8f0cd88685051867dfbba3df2f81cedd65115dd9eb81d9a5c  ./examples/eight-examples.json
+66ccbc9c93b10317d5750c6d7cdd8100268b90a642d812b2f7717cbced25cdbe  ./registry/tool-registry.sample.json
+fe678459bc62923f4d9e8786e7d5d99889a1f4b45f58ebecf36edb8b010029e5  ./schema/clause-annotation.schema.json
+2762a6b265393d58271ce7aaab72acc9e4572f55d8393319ca6b3dea9f2848ce  ./tools/sow_check.py

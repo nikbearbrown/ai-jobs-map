@@ -1,0 +1,798 @@
+{
+  "schema_version": "shape-of-work-v0",
+  "note": "Fictional. Brightwater Grid Systems does not exist; every sentence was written for this file. synthetic_text appears only because these are fixtures.",
+  "examples": [
+    {
+      "example_id": "E1",
+      "external_id": "fx-1001",
+      "section": "responsibilities",
+      "synthetic_text": "Build and maintain Go services that ingest telemetry from field batteries, and own the firmware lifecycle from design through field support.",
+      "teaches": "A compound duty splits into clauses with one phase each. A lifecycle clause that cannot be split takes several phases with equal weight. 'Go' is accepted because it names services; phases come from the verbs, never the tool.",
+      "expected": [
+        {
+          "annotation_id": "ann_01JZ68QP5BP7RAMFCNFNY38VT7",
+          "posting_id": "post_01JRP6KREH4J373E1WDYVDEFWQ",
+          "duplicate_cluster_id": "pcl_01JRP6KREH4J373E1WDYVDEFWQ",
+          "org_id": "org_01JJ59QJKJKCRHVT7MTYNR7FV9",
+          "snapshot": {
+            "snapshot_date": "2026-11-25",
+            "source_id": "src_ats_greenhouse",
+            "board": "greenhouse:brightwatergrid",
+            "external_id": "fx-1001",
+            "retrieved_at": "2026-11-25T04:31:00Z",
+            "snapshot_sha256": "dec4ac1647854077b90eac0e9aaf9e6496eba3ab74c9ce3a4d56ea61292bd545",
+            "text_version": 1
+          },
+          "clause": {
+            "index": 0,
+            "section": "responsibilities",
+            "span": {"start": 0, "end": 73},
+            "clause_sha256": "a92a3afc2d002687862e3ae1e7bc21d62caab40dd6d5336c0f3dfdb63226aa2c",
+            "synthetic_text": "Build Go services that ingest telemetry from field batteries",
+            "split_from_line": 0
+          },
+          "clause_type": "duty",
+          "role_family": {"family": "software_engineering", "source": "title_rules", "certainty": "high"},
+          "phase_coding": {
+            "status": "coded",
+            "phases": [{"phase": "produce", "weight": 1.0, "certainty": "high", "cue": "build + new service"}]
+          },
+          "tool_mentions": [
+            {
+              "surface_form": "Go",
+              "span": {"start": 19, "end": 21},
+              "alias": "Go",
+              "resolution": "resolved",
+              "rule_id": "R-GO",
+              "tool_id": "tool_go",
+              "category": "languages_frameworks",
+              "context": "stated_use_in_role",
+              "requirement_level": "not_applicable",
+              "certainty": "high"
+            }
+          ],
+          "ai_work": {"status": "none_observed", "labels": [], "generic_ai_terms": []},
+          "annotator": {"kind": "human", "name": "fixture-author", "version": "examples-v0"},
+          "annotated_at": "2026-11-28T12:00:00Z",
+          "review": {"status": "unreviewed", "method": "none"}
+        },
+        {
+          "annotation_id": "ann_01JXP9P73XY1740X0X9FRPWD2G",
+          "posting_id": "post_01JRP6KREH4J373E1WDYVDEFWQ",
+          "duplicate_cluster_id": "pcl_01JRP6KREH4J373E1WDYVDEFWQ",
+          "org_id": "org_01JJ59QJKJKCRHVT7MTYNR7FV9",
+          "snapshot": {
+            "snapshot_date": "2026-11-25",
+            "source_id": "src_ats_greenhouse",
+            "board": "greenhouse:brightwatergrid",
+            "external_id": "fx-1001",
+            "retrieved_at": "2026-11-25T04:31:00Z",
+            "snapshot_sha256": "dec4ac1647854077b90eac0e9aaf9e6496eba3ab74c9ce3a4d56ea61292bd545",
+            "text_version": 1
+          },
+          "clause": {
+            "index": 1,
+            "section": "responsibilities",
+            "span": {"start": 10, "end": 18},
+            "clause_sha256": "ba9d7dd374a924e0ece9f0f77def2b530d9af659f1b11be0ed7b4cd0db7e03f4",
+            "synthetic_text": "maintain [those Go services]",
+            "split_from_line": 0
+          },
+          "clause_type": "duty",
+          "role_family": {"family": "software_engineering", "source": "title_rules", "certainty": "high"},
+          "phase_coding": {
+            "status": "coded",
+            "phases": [
+              {
+                "phase": "sustain",
+                "weight": 1.0,
+                "certainty": "high",
+                "cue": "maintain + service in operation"
+              }
+            ]
+          },
+          "tool_mentions": [],
+          "ai_work": {"status": "none_observed", "labels": [], "generic_ai_terms": []},
+          "annotator": {"kind": "human", "name": "fixture-author", "version": "examples-v0"},
+          "annotated_at": "2026-11-28T12:00:00Z",
+          "review": {"status": "unreviewed", "method": "none"}
+        },
+        {
+          "annotation_id": "ann_01J2A91ENB3HM2R7CHGAQHSQQ1",
+          "posting_id": "post_01JRP6KREH4J373E1WDYVDEFWQ",
+          "duplicate_cluster_id": "pcl_01JRP6KREH4J373E1WDYVDEFWQ",
+          "org_id": "org_01JJ59QJKJKCRHVT7MTYNR7FV9",
+          "snapshot": {
+            "snapshot_date": "2026-11-25",
+            "source_id": "src_ats_greenhouse",
+            "board": "greenhouse:brightwatergrid",
+            "external_id": "fx-1001",
+            "retrieved_at": "2026-11-25T04:31:00Z",
+            "snapshot_sha256": "dec4ac1647854077b90eac0e9aaf9e6496eba3ab74c9ce3a4d56ea61292bd545",
+            "text_version": 1
+          },
+          "clause": {
+            "index": 2,
+            "section": "responsibilities",
+            "span": {"start": 79, "end": 139},
+            "clause_sha256": "71d7d88868c65a0c8c861991786fa6575b7dccd39f1d109f550b7f945adefc85",
+            "synthetic_text": "own the firmware lifecycle from design through field support",
+            "split_from_line": 0
+          },
+          "clause_type": "duty",
+          "role_family": {"family": "software_engineering", "source": "title_rules", "certainty": "high"},
+          "phase_coding": {
+            "status": "coded",
+            "phases": [
+              {"phase": "plan", "weight": 0.3333333333333333, "certainty": "medium", "cue": "design"},
+              {"phase": "produce", "weight": 0.3333333333333333, "certainty": "medium", "cue": "firmware"},
+              {
+                "phase": "sustain",
+                "weight": 0.3333333333333333,
+                "certainty": "medium",
+                "cue": "field support"
+              }
+            ],
+            "multi_phase_reason": "lifecycle_span"
+          },
+          "tool_mentions": [],
+          "ai_work": {"status": "none_observed", "labels": [], "generic_ai_terms": []},
+          "annotator": {"kind": "human", "name": "fixture-author", "version": "examples-v0"},
+          "annotated_at": "2026-11-28T12:00:00Z",
+          "review": {"status": "unreviewed", "method": "none"}
+        }
+      ],
+      "abstentions": [],
+      "matcher_expect": {"tools": ["tool_go"], "families": [], "rejected": [], "generic_ai_terms": []}
+    },
+    {
+      "example_id": "E2",
+      "external_id": "fx-1002",
+      "section": "requirements",
+      "synthetic_text": "Python, R or MATLAB for data analysis. Nice to have: Excel modeling; R&D lab experience.",
+      "teaches": "Qualifications get no phase. Alternatives share a group. 'R' inside a language list is R; 'R&D' is not. 'Excel modeling' is the spreadsheet.",
+      "expected": [
+        {
+          "annotation_id": "ann_01JEEXV5QXB6F6WQ6X8RDVR7WS",
+          "posting_id": "post_01J4VKJQBM24CSJKSCAJDPQZAP",
+          "duplicate_cluster_id": "pcl_01J4VKJQBM24CSJKSCAJDPQZAP",
+          "org_id": "org_01JJ59QJKJKCRHVT7MTYNR7FV9",
+          "snapshot": {
+            "snapshot_date": "2026-11-25",
+            "source_id": "src_ats_greenhouse",
+            "board": "greenhouse:brightwatergrid",
+            "external_id": "fx-1002",
+            "retrieved_at": "2026-11-25T04:31:00Z",
+            "snapshot_sha256": "e0506837ef94d54d515085767c146fce4c3b6742b0798131bb5763393b2dd435",
+            "text_version": 1
+          },
+          "clause": {
+            "index": 0,
+            "section": "requirements",
+            "span": {"start": 0, "end": 37},
+            "clause_sha256": "5fab09528412e31d7551cc4ec97b26ad11ef92a2665f400101da3e00779f0ae0",
+            "synthetic_text": "Python, R or MATLAB for data analysis"
+          },
+          "clause_type": "qualification_required",
+          "role_family": {"family": "data_ai_ml", "source": "title_rules", "certainty": "high"},
+          "phase_coding": {"status": "not_applicable", "phases": []},
+          "tool_mentions": [
+            {
+              "surface_form": "Python",
+              "span": {"start": 0, "end": 6},
+              "alias": "Python",
+              "resolution": "resolved",
+              "tool_id": "tool_python",
+              "category": "languages_frameworks",
+              "context": "required_experience",
+              "requirement_level": "required",
+              "certainty": "high",
+              "alternative_group": "alt-1",
+              "alternatives_in_group": 3
+            },
+            {
+              "surface_form": "R",
+              "span": {"start": 8, "end": 9},
+              "alias": "R",
+              "resolution": "resolved",
+              "rule_id": "R-R",
+              "tool_id": "tool_r",
+              "category": "languages_frameworks",
+              "context": "required_experience",
+              "requirement_level": "required",
+              "certainty": "high",
+              "alternative_group": "alt-1",
+              "alternatives_in_group": 3
+            },
+            {
+              "surface_form": "MATLAB",
+              "span": {"start": 13, "end": 19},
+              "alias": "MATLAB",
+              "resolution": "resolved",
+              "tool_id": "tool_matlab",
+              "category": "engineering_scientific",
+              "context": "required_experience",
+              "requirement_level": "required",
+              "certainty": "high",
+              "alternative_group": "alt-1",
+              "alternatives_in_group": 3
+            }
+          ],
+          "ai_work": {"status": "not_applicable", "labels": [], "generic_ai_terms": []},
+          "annotator": {"kind": "human", "name": "fixture-author", "version": "examples-v0"},
+          "annotated_at": "2026-11-28T12:00:00Z",
+          "review": {"status": "unreviewed", "method": "none"}
+        },
+        {
+          "annotation_id": "ann_01JJCK7PZ3XK2QK6ZJ7KVGAAVG",
+          "posting_id": "post_01J4VKJQBM24CSJKSCAJDPQZAP",
+          "duplicate_cluster_id": "pcl_01J4VKJQBM24CSJKSCAJDPQZAP",
+          "org_id": "org_01JJ59QJKJKCRHVT7MTYNR7FV9",
+          "snapshot": {
+            "snapshot_date": "2026-11-25",
+            "source_id": "src_ats_greenhouse",
+            "board": "greenhouse:brightwatergrid",
+            "external_id": "fx-1002",
+            "retrieved_at": "2026-11-25T04:31:00Z",
+            "snapshot_sha256": "e0506837ef94d54d515085767c146fce4c3b6742b0798131bb5763393b2dd435",
+            "text_version": 1
+          },
+          "clause": {
+            "index": 1,
+            "section": "requirements",
+            "span": {"start": 53, "end": 87},
+            "clause_sha256": "460df098671a22204abf5bc114d6b400000d85338c9c1eb9030c543a281e6dc3",
+            "synthetic_text": "Excel modeling; R&D lab experience"
+          },
+          "clause_type": "qualification_preferred",
+          "role_family": {"family": "data_ai_ml", "source": "title_rules", "certainty": "high"},
+          "phase_coding": {"status": "not_applicable", "phases": []},
+          "tool_mentions": [
+            {
+              "surface_form": "Excel",
+              "span": {"start": 53, "end": 58},
+              "alias": "Excel",
+              "resolution": "resolved",
+              "rule_id": "R-EXCEL",
+              "tool_id": "tool_excel",
+              "category": "business_tools",
+              "context": "preferred_experience",
+              "requirement_level": "preferred",
+              "certainty": "high"
+            },
+            {
+              "surface_form": "R",
+              "span": {"start": 69, "end": 70},
+              "alias": "R",
+              "resolution": "rejected_lookalike",
+              "rule_id": "R-R",
+              "certainty": "high"
+            }
+          ],
+          "ai_work": {"status": "not_applicable", "labels": [], "generic_ai_terms": []},
+          "annotator": {"kind": "human", "name": "fixture-author", "version": "examples-v0"},
+          "annotated_at": "2026-11-28T12:00:00Z",
+          "review": {"status": "unreviewed", "method": "none"}
+        }
+      ],
+      "abstentions": [],
+      "matcher_expect": {
+        "tools": ["tool_excel", "tool_matlab", "tool_python", "tool_r"],
+        "families": [],
+        "rejected": ["R"],
+        "generic_ai_terms": []
+      }
+    },
+    {
+      "example_id": "E3",
+      "external_id": "fx-1003",
+      "section": "responsibilities",
+      "synthetic_text": "Use Claude and GitHub Copilot to draft and refactor code, then test every change you ship.",
+      "teaches": "Stated use of named AI tools to do another job. Three phases from three verbs. The tools attach to the clause that contains them; 'refactor' inherits the AI-use label at lower certainty because the 'use X to' scope covers it.",
+      "expected": [
+        {
+          "annotation_id": "ann_01J53YJ8KQC23C64D54129B49S",
+          "posting_id": "post_01JQPZJEF6RJYZG2A9F64PV1DE",
+          "duplicate_cluster_id": "pcl_01JQPZJEF6RJYZG2A9F64PV1DE",
+          "org_id": "org_01JJ59QJKJKCRHVT7MTYNR7FV9",
+          "snapshot": {
+            "snapshot_date": "2026-11-25",
+            "source_id": "src_ats_greenhouse",
+            "board": "greenhouse:brightwatergrid",
+            "external_id": "fx-1003",
+            "retrieved_at": "2026-11-25T04:31:00Z",
+            "snapshot_sha256": "f40929ec1c5496e45b79b790b7bf09a8e3ac97787fe5832319ffa59de299a798",
+            "text_version": 1
+          },
+          "clause": {
+            "index": 0,
+            "section": "responsibilities",
+            "span": {"start": 0, "end": 38},
+            "clause_sha256": "060769fd31b192007acc53743169169fdef126613a3336bb4e6c8e5366fb1f88",
+            "synthetic_text": "Use Claude and GitHub Copilot to draft",
+            "split_from_line": 0
+          },
+          "clause_type": "duty",
+          "role_family": {"family": "software_engineering", "source": "title_rules", "certainty": "high"},
+          "phase_coding": {
+            "status": "coded",
+            "phases": [{"phase": "produce", "weight": 1.0, "certainty": "high", "cue": "draft + code"}]
+          },
+          "tool_mentions": [
+            {
+              "surface_form": "Claude",
+              "span": {"start": 4, "end": 10},
+              "alias": "Claude",
+              "resolution": "resolved",
+              "rule_id": "R-NOT-PERSON",
+              "tool_id": "tool_claude",
+              "category": "ai_tools",
+              "context": "stated_use_in_role",
+              "requirement_level": "not_applicable",
+              "certainty": "high"
+            },
+            {
+              "surface_form": "GitHub Copilot",
+              "span": {"start": 15, "end": 29},
+              "alias": "GitHub Copilot",
+              "resolution": "resolved",
+              "tool_id": "tool_github_copilot",
+              "category": "ai_tools",
+              "context": "stated_use_in_role",
+              "requirement_level": "not_applicable",
+              "certainty": "high"
+            }
+          ],
+          "ai_work": {
+            "status": "labeled",
+            "labels": [{"type": "use_ai_for_work", "certainty": "high"}],
+            "generic_ai_terms": []
+          },
+          "annotator": {"kind": "human", "name": "fixture-author", "version": "examples-v0"},
+          "annotated_at": "2026-11-28T12:00:00Z",
+          "review": {"status": "unreviewed", "method": "none"}
+        },
+        {
+          "annotation_id": "ann_01J2RHKTT3C09A7QHJQNZ4K001",
+          "posting_id": "post_01JQPZJEF6RJYZG2A9F64PV1DE",
+          "duplicate_cluster_id": "pcl_01JQPZJEF6RJYZG2A9F64PV1DE",
+          "org_id": "org_01JJ59QJKJKCRHVT7MTYNR7FV9",
+          "snapshot": {
+            "snapshot_date": "2026-11-25",
+            "source_id": "src_ats_greenhouse",
+            "board": "greenhouse:brightwatergrid",
+            "external_id": "fx-1003",
+            "retrieved_at": "2026-11-25T04:31:00Z",
+            "snapshot_sha256": "f40929ec1c5496e45b79b790b7bf09a8e3ac97787fe5832319ffa59de299a798",
+            "text_version": 1
+          },
+          "clause": {
+            "index": 1,
+            "section": "responsibilities",
+            "span": {"start": 43, "end": 56},
+            "clause_sha256": "ade443056708d511471d6fc1171de1e9939b9d41ceee1a743ad84afb2827e684",
+            "synthetic_text": "refactor code",
+            "split_from_line": 0
+          },
+          "clause_type": "duty",
+          "role_family": {"family": "software_engineering", "source": "title_rules", "certainty": "high"},
+          "phase_coding": {
+            "status": "coded",
+            "phases": [{"phase": "sustain", "weight": 1.0, "certainty": "medium", "cue": "refactor + existing code"}]
+          },
+          "tool_mentions": [],
+          "ai_work": {
+            "status": "labeled",
+            "labels": [{"type": "use_ai_for_work", "certainty": "medium"}],
+            "generic_ai_terms": []
+          },
+          "annotator": {"kind": "human", "name": "fixture-author", "version": "examples-v0"},
+          "annotated_at": "2026-11-28T12:00:00Z",
+          "review": {"status": "unreviewed", "method": "none"}
+        },
+        {
+          "annotation_id": "ann_01JX8F132G5VJY3K38B0Q572G5",
+          "posting_id": "post_01JQPZJEF6RJYZG2A9F64PV1DE",
+          "duplicate_cluster_id": "pcl_01JQPZJEF6RJYZG2A9F64PV1DE",
+          "org_id": "org_01JJ59QJKJKCRHVT7MTYNR7FV9",
+          "snapshot": {
+            "snapshot_date": "2026-11-25",
+            "source_id": "src_ats_greenhouse",
+            "board": "greenhouse:brightwatergrid",
+            "external_id": "fx-1003",
+            "retrieved_at": "2026-11-25T04:31:00Z",
+            "snapshot_sha256": "f40929ec1c5496e45b79b790b7bf09a8e3ac97787fe5832319ffa59de299a798",
+            "text_version": 1
+          },
+          "clause": {
+            "index": 2,
+            "section": "responsibilities",
+            "span": {"start": 63, "end": 89},
+            "clause_sha256": "47ac8d297308d6775efbc4134afc37d3c4f226dd47b27abeefe0f14cbd6b44c1",
+            "synthetic_text": "test every change you ship",
+            "split_from_line": 0
+          },
+          "clause_type": "duty",
+          "role_family": {"family": "software_engineering", "source": "title_rules", "certainty": "high"},
+          "phase_coding": {
+            "status": "coded",
+            "phases": [{"phase": "check", "weight": 1.0, "certainty": "high", "cue": "test + change"}]
+          },
+          "tool_mentions": [],
+          "ai_work": {"status": "none_observed", "labels": [], "generic_ai_terms": []},
+          "annotator": {"kind": "human", "name": "fixture-author", "version": "examples-v0"},
+          "annotated_at": "2026-11-28T12:00:00Z",
+          "review": {"status": "unreviewed", "method": "none"}
+        }
+      ],
+      "abstentions": [],
+      "matcher_expect": {
+        "tools": ["tool_claude", "tool_github_copilot"],
+        "families": [],
+        "rejected": [],
+        "generic_ai_terms": []
+      }
+    },
+    {
+      "example_id": "E4",
+      "external_id": "fx-1004",
+      "section": "responsibilities",
+      "synthetic_text": "Fine-tune open-weight language models on our support transcripts using PyTorch.",
+      "teaches": "Building AI. PyTorch is a named build framework in stated use.",
+      "expected": [
+        {
+          "annotation_id": "ann_01JVK2XZYW1QK0CAE4VSXVFQCK",
+          "posting_id": "post_01JK3D52JQJCSRX1CXX9C0Z2R7",
+          "duplicate_cluster_id": "pcl_01JK3D52JQJCSRX1CXX9C0Z2R7",
+          "org_id": "org_01JJ59QJKJKCRHVT7MTYNR7FV9",
+          "snapshot": {
+            "snapshot_date": "2026-11-25",
+            "source_id": "src_ats_greenhouse",
+            "board": "greenhouse:brightwatergrid",
+            "external_id": "fx-1004",
+            "retrieved_at": "2026-11-25T04:31:00Z",
+            "snapshot_sha256": "a00bbc52b8d851f2f7c1a900f54bc43436b0193bf6be5480b9cff3679a6b13f5",
+            "text_version": 1
+          },
+          "clause": {
+            "index": 0,
+            "section": "responsibilities",
+            "span": {"start": 0, "end": 78},
+            "clause_sha256": "67581fef223a4da0aeef358d363964ff4f1d07ead3250218638086f2969eec39",
+            "synthetic_text": "Fine-tune open-weight language models on our support transcripts using PyTorch"
+          },
+          "clause_type": "duty",
+          "role_family": {"family": "data_ai_ml", "source": "title_rules", "certainty": "high"},
+          "phase_coding": {
+            "status": "coded",
+            "phases": [{"phase": "produce", "weight": 1.0, "certainty": "high", "cue": "fine-tune + model"}]
+          },
+          "tool_mentions": [
+            {
+              "surface_form": "PyTorch",
+              "span": {"start": 71, "end": 78},
+              "alias": "PyTorch",
+              "resolution": "resolved",
+              "tool_id": "tool_pytorch",
+              "category": "ai_tools",
+              "context": "stated_use_in_role",
+              "requirement_level": "not_applicable",
+              "certainty": "high"
+            }
+          ],
+          "ai_work": {"status": "labeled", "labels": [{"type": "build_ai", "certainty": "high"}], "generic_ai_terms": []},
+          "annotator": {"kind": "human", "name": "fixture-author", "version": "examples-v0"},
+          "annotated_at": "2026-11-28T12:00:00Z",
+          "review": {"status": "unreviewed", "method": "none"}
+        }
+      ],
+      "abstentions": [],
+      "matcher_expect": {"tools": ["tool_pytorch"], "families": [], "rejected": [], "generic_ai_terms": []}
+    },
+    {
+      "example_id": "E5",
+      "external_id": "fx-1005",
+      "section": "responsibilities",
+      "synthetic_text": "Design an LLM-based assistant that answers field technicians' questions from our maintenance manuals.",
+      "teaches": "Integrating AI into a workflow with generic wording only: no named tool is counted. 'Design' is Plan at medium certainty; it could mean building the thing.",
+      "expected": [
+        {
+          "annotation_id": "ann_01J4DXSYPN6S5BZZY3XK1XMV5M",
+          "posting_id": "post_01JG0753TC0A1N1X9YSNCKV8GZ",
+          "duplicate_cluster_id": "pcl_01JG0753TC0A1N1X9YSNCKV8GZ",
+          "org_id": "org_01JJ59QJKJKCRHVT7MTYNR7FV9",
+          "snapshot": {
+            "snapshot_date": "2026-11-25",
+            "source_id": "src_ats_greenhouse",
+            "board": "greenhouse:brightwatergrid",
+            "external_id": "fx-1005",
+            "retrieved_at": "2026-11-25T04:31:00Z",
+            "snapshot_sha256": "8dd0f080758045b571e7c2751a8d996f1da29042aff93cf947eff99c44082b77",
+            "text_version": 1
+          },
+          "clause": {
+            "index": 0,
+            "section": "responsibilities",
+            "span": {"start": 0, "end": 100},
+            "clause_sha256": "ea666c5a18b208028d59d6c97f12f6769a3b9466a5771e7e3e9e55cae1211a80",
+            "synthetic_text": "Design an LLM-based assistant that answers field technicians' questions from our maintenance manuals"
+          },
+          "clause_type": "duty",
+          "role_family": {"family": "software_engineering", "source": "title_rules", "certainty": "high"},
+          "phase_coding": {
+            "status": "coded",
+            "phases": [{"phase": "plan", "weight": 1.0, "certainty": "medium", "cue": "design + system"}]
+          },
+          "tool_mentions": [],
+          "ai_work": {
+            "status": "labeled",
+            "labels": [{"type": "integrate_ai", "certainty": "high"}],
+            "generic_ai_terms": ["LLM"]
+          },
+          "annotator": {"kind": "human", "name": "fixture-author", "version": "examples-v0"},
+          "annotated_at": "2026-11-28T12:00:00Z",
+          "review": {"status": "unreviewed", "method": "none"}
+        }
+      ],
+      "abstentions": ["named AI tool: none, only the generic term 'LLM'"],
+      "matcher_expect": {"tools": [], "families": [], "rejected": [], "generic_ai_terms": ["LLM"]}
+    },
+    {
+      "example_id": "E6",
+      "external_id": "fx-1006",
+      "section": "responsibilities",
+      "synthetic_text": "Run red-team tests and bias audits on model features before each release, and drive impact across the business.",
+      "teaches": "Evaluating and governing AI is its own type. A duty with no workable outcome ('drive impact') is a duty with no phase, counted but not classified.",
+      "expected": [
+        {
+          "annotation_id": "ann_01JN4QHQ8KV5EZTPVQJ2BDJ5FZ",
+          "posting_id": "post_01JN892H6VRKFDKCWRX67FVRMK",
+          "duplicate_cluster_id": "pcl_01JN892H6VRKFDKCWRX67FVRMK",
+          "org_id": "org_01JJ59QJKJKCRHVT7MTYNR7FV9",
+          "snapshot": {
+            "snapshot_date": "2026-11-25",
+            "source_id": "src_ats_greenhouse",
+            "board": "greenhouse:brightwatergrid",
+            "external_id": "fx-1006",
+            "retrieved_at": "2026-11-25T04:31:00Z",
+            "snapshot_sha256": "b885ce1e3aa79e92c5eef9156855c2efd67868814acde673451cb5846f95e163",
+            "text_version": 1
+          },
+          "clause": {
+            "index": 0,
+            "section": "responsibilities",
+            "span": {"start": 0, "end": 72},
+            "clause_sha256": "15427af14c53e5d74aac8116f972e92fcaf314bc668f6f549aac979d6435b3b7",
+            "synthetic_text": "Run red-team tests and bias audits on model features before each release",
+            "split_from_line": 0
+          },
+          "clause_type": "duty",
+          "role_family": {"family": "data_ai_ml", "source": "title_rules", "certainty": "high"},
+          "phase_coding": {
+            "status": "coded",
+            "phases": [
+              {
+                "phase": "check",
+                "weight": 1.0,
+                "certainty": "high",
+                "cue": "test/audit + feature before release"
+              }
+            ]
+          },
+          "tool_mentions": [],
+          "ai_work": {
+            "status": "labeled",
+            "labels": [{"type": "evaluate_govern_ai", "certainty": "high"}],
+            "generic_ai_terms": []
+          },
+          "annotator": {"kind": "human", "name": "fixture-author", "version": "examples-v0"},
+          "annotated_at": "2026-11-28T12:00:00Z",
+          "review": {"status": "unreviewed", "method": "none"}
+        },
+        {
+          "annotation_id": "ann_01J7ZK8TG10G3TATXATNCGX6NM",
+          "posting_id": "post_01JN892H6VRKFDKCWRX67FVRMK",
+          "duplicate_cluster_id": "pcl_01JN892H6VRKFDKCWRX67FVRMK",
+          "org_id": "org_01JJ59QJKJKCRHVT7MTYNR7FV9",
+          "snapshot": {
+            "snapshot_date": "2026-11-25",
+            "source_id": "src_ats_greenhouse",
+            "board": "greenhouse:brightwatergrid",
+            "external_id": "fx-1006",
+            "retrieved_at": "2026-11-25T04:31:00Z",
+            "snapshot_sha256": "b885ce1e3aa79e92c5eef9156855c2efd67868814acde673451cb5846f95e163",
+            "text_version": 1
+          },
+          "clause": {
+            "index": 1,
+            "section": "responsibilities",
+            "span": {"start": 78, "end": 110},
+            "clause_sha256": "6715d5d61a30fec4bf4e902307694523a4f5c7fb2bdfcf1a38043c6ee3e3dcfe",
+            "synthetic_text": "drive impact across the business",
+            "split_from_line": 0
+          },
+          "clause_type": "duty",
+          "role_family": {"family": "data_ai_ml", "source": "title_rules", "certainty": "high"},
+          "phase_coding": {"status": "no_phase", "phases": [], "no_phase_reason": "vague_outcome"},
+          "tool_mentions": [],
+          "ai_work": {"status": "none_observed", "labels": [], "generic_ai_terms": []},
+          "annotator": {"kind": "human", "name": "fixture-author", "version": "examples-v0"},
+          "annotated_at": "2026-11-28T12:00:00Z",
+          "review": {"status": "unreviewed", "method": "none"}
+        }
+      ],
+      "abstentions": ["phase for 'drive impact across the business' (vague_outcome)"],
+      "matcher_expect": {"tools": [], "families": [], "rejected": [], "generic_ai_terms": []}
+    },
+    {
+      "example_id": "E7",
+      "external_id": "fx-1007",
+      "section": "unsectioned",
+      "synthetic_text": "Our AI-powered platform is changing go-to-market for utilities. We may use AI tools to help review applications. People who excel at ambiguity thrive here.",
+      "teaches": "Product marketing, a hiring-process AI disclosure and a trait. None is a duty and none is AI work. 'go-to-market' and 'excel' are lookalikes and never reach the tool table.",
+      "expected": [
+        {
+          "annotation_id": "ann_01JB2K0WPFSHSFBD7M2FK02P65",
+          "posting_id": "post_01JXX7QWJEM5RB0SJTM9Q3X6ZV",
+          "duplicate_cluster_id": "pcl_01JXX7QWJEM5RB0SJTM9Q3X6ZV",
+          "org_id": "org_01JJ59QJKJKCRHVT7MTYNR7FV9",
+          "snapshot": {
+            "snapshot_date": "2026-11-25",
+            "source_id": "src_ats_greenhouse",
+            "board": "greenhouse:brightwatergrid",
+            "external_id": "fx-1007",
+            "retrieved_at": "2026-11-25T04:31:00Z",
+            "snapshot_sha256": "1c19d2717f3ee4004897c2289385e9ea6face229ff6592404e2249d203c6cac3",
+            "text_version": 1
+          },
+          "clause": {
+            "index": 0,
+            "section": "about_company",
+            "span": {"start": 0, "end": 62},
+            "clause_sha256": "61ee40e2e41d36a08e454312332028dee7f29d67735d4164e469edb430b4f6e5",
+            "synthetic_text": "Our AI-powered platform is changing go-to-market for utilities"
+          },
+          "clause_type": "product_marketing",
+          "role_family": {"family": "software_engineering", "source": "title_rules", "certainty": "high"},
+          "phase_coding": {"status": "not_applicable", "phases": []},
+          "tool_mentions": [],
+          "ai_work": {
+            "status": "not_applicable",
+            "labels": [],
+            "generic_ai_terms": ["AI-powered"],
+            "excluded_context": "product_marketing"
+          },
+          "annotator": {"kind": "human", "name": "fixture-author", "version": "examples-v0"},
+          "annotated_at": "2026-11-28T12:00:00Z",
+          "review": {"status": "unreviewed", "method": "none"}
+        },
+        {
+          "annotation_id": "ann_01JGX0KH4WZQFV35YJG6YHV6XV",
+          "posting_id": "post_01JXX7QWJEM5RB0SJTM9Q3X6ZV",
+          "duplicate_cluster_id": "pcl_01JXX7QWJEM5RB0SJTM9Q3X6ZV",
+          "org_id": "org_01JJ59QJKJKCRHVT7MTYNR7FV9",
+          "snapshot": {
+            "snapshot_date": "2026-11-25",
+            "source_id": "src_ats_greenhouse",
+            "board": "greenhouse:brightwatergrid",
+            "external_id": "fx-1007",
+            "retrieved_at": "2026-11-25T04:31:00Z",
+            "snapshot_sha256": "1c19d2717f3ee4004897c2289385e9ea6face229ff6592404e2249d203c6cac3",
+            "text_version": 1
+          },
+          "clause": {
+            "index": 1,
+            "section": "hiring_process",
+            "span": {"start": 64, "end": 111},
+            "clause_sha256": "7933fad4845114be4a11f01147ae733992f3ca9d5c031f882abfefa1466acdb8",
+            "synthetic_text": "We may use AI tools to help review applications"
+          },
+          "clause_type": "hiring_process",
+          "role_family": {"family": "software_engineering", "source": "title_rules", "certainty": "high"},
+          "phase_coding": {"status": "not_applicable", "phases": []},
+          "tool_mentions": [],
+          "ai_work": {
+            "status": "not_applicable",
+            "labels": [],
+            "generic_ai_terms": ["AI tools"],
+            "excluded_context": "hiring_process"
+          },
+          "annotator": {"kind": "human", "name": "fixture-author", "version": "examples-v0"},
+          "annotated_at": "2026-11-28T12:00:00Z",
+          "review": {"status": "unreviewed", "method": "none"}
+        },
+        {
+          "annotation_id": "ann_01J0PDB6VB4JGY8B9E4K8PQM9M",
+          "posting_id": "post_01JXX7QWJEM5RB0SJTM9Q3X6ZV",
+          "duplicate_cluster_id": "pcl_01JXX7QWJEM5RB0SJTM9Q3X6ZV",
+          "org_id": "org_01JJ59QJKJKCRHVT7MTYNR7FV9",
+          "snapshot": {
+            "snapshot_date": "2026-11-25",
+            "source_id": "src_ats_greenhouse",
+            "board": "greenhouse:brightwatergrid",
+            "external_id": "fx-1007",
+            "retrieved_at": "2026-11-25T04:31:00Z",
+            "snapshot_sha256": "1c19d2717f3ee4004897c2289385e9ea6face229ff6592404e2249d203c6cac3",
+            "text_version": 1
+          },
+          "clause": {
+            "index": 2,
+            "section": "unsectioned",
+            "span": {"start": 113, "end": 154},
+            "clause_sha256": "b91800c89eab5112cc7cf360bd615d4a3cb7a757adcd40d3653e3d9f32716a53",
+            "synthetic_text": "People who excel at ambiguity thrive here"
+          },
+          "clause_type": "trait",
+          "role_family": {"family": "software_engineering", "source": "title_rules", "certainty": "high"},
+          "phase_coding": {"status": "not_applicable", "phases": []},
+          "tool_mentions": [],
+          "ai_work": {"status": "not_applicable", "labels": [], "generic_ai_terms": []},
+          "annotator": {"kind": "human", "name": "fixture-author", "version": "examples-v0"},
+          "annotated_at": "2026-11-28T12:00:00Z",
+          "review": {"status": "unreviewed", "method": "none"}
+        }
+      ],
+      "abstentions": ["AI work type for all three clauses (not applicable: marketing, hiring process, trait)"],
+      "matcher_expect": {"tools": [], "families": [], "rejected": [], "generic_ai_terms": ["AI-powered", "AI tools"]}
+    },
+    {
+      "example_id": "E8",
+      "external_id": "fx-1008",
+      "section": "preferred",
+      "synthetic_text": "Experience supporting customers' Copilot rollouts is a plus.",
+      "teaches": "Bare 'Copilot' with no code or Office cue resolves to the family, not a product. It is the customer's tool and only preferred experience, so the AI work type abstains.",
+      "expected": [
+        {
+          "annotation_id": "ann_01JGQWT72CTYFTG0HGPQ4JMESN",
+          "posting_id": "post_01J786ED331WTRYZDK287TYG84",
+          "duplicate_cluster_id": "pcl_01J786ED331WTRYZDK287TYG84",
+          "org_id": "org_01JJ59QJKJKCRHVT7MTYNR7FV9",
+          "snapshot": {
+            "snapshot_date": "2026-11-25",
+            "source_id": "src_ats_greenhouse",
+            "board": "greenhouse:brightwatergrid",
+            "external_id": "fx-1008",
+            "retrieved_at": "2026-11-25T04:31:00Z",
+            "snapshot_sha256": "7d6f65bdfb05fef6feb1d341f71949e5b56fba33a678b8e2d083bde49503b5cc",
+            "text_version": 1
+          },
+          "clause": {
+            "index": 0,
+            "section": "preferred",
+            "span": {"start": 0, "end": 59},
+            "clause_sha256": "78ca4595ce4e0c0b6232455a94fd9306a4bb4dc3efb6b70dd95483679cebf430",
+            "synthetic_text": "Experience supporting customers' Copilot rollouts is a plus"
+          },
+          "clause_type": "qualification_preferred",
+          "role_family": {"family": "sales_customer", "source": "title_rules", "certainty": "medium"},
+          "phase_coding": {"status": "not_applicable", "phases": []},
+          "tool_mentions": [
+            {
+              "surface_form": "Copilot",
+              "span": {"start": 33, "end": 40},
+              "alias": "Copilot",
+              "resolution": "family_only",
+              "rule_id": "R-COPILOT",
+              "family_id": "fam_copilot_unspecified",
+              "category": "ai_tools",
+              "context": "customer_technology",
+              "requirement_level": "preferred",
+              "certainty": "medium"
+            }
+          ],
+          "ai_work": {
+            "status": "abstain",
+            "labels": [],
+            "generic_ai_terms": [],
+            "abstain_reason": "experience with a customer's tool, not a stated duty; integrate vs no AI work is undeterminable"
+          },
+          "annotator": {"kind": "human", "name": "fixture-author", "version": "examples-v0"},
+          "annotated_at": "2026-11-28T12:00:00Z",
+          "review": {"status": "unreviewed", "method": "none"}
+        }
+      ],
+      "abstentions": ["which Copilot product", "AI work type"],
+      "matcher_expect": {"tools": [], "families": ["fam_copilot_unspecified"], "rejected": [], "generic_ai_terms": []}
+    }
+  ]
+}

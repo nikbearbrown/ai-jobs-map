@@ -126,6 +126,8 @@ def classify(blocks):
 def aggregate(rows, descriptions):
     phases, tools, contexts, ai, departments, workplace = [Counter() for _ in range(6)]
     tool_departments, usable_departments = Counter(), Counter()
+    phase_ads, ad_normalized = Counter(), Counter()
+    classifiable_ads = 0
     visible = set()
     usable = scoped = duties = diagnostic = multi = unresolved = 0
     for key, row in sorted(rows.items()):
@@ -147,6 +149,10 @@ def aggregate(rows, descriptions):
         multi += a["multi"]
         unresolved += a["unresolved"]
         phases.update(a["phases"])
+        if a["diagnostic"]:
+            classifiable_ads += 1
+            phase_ads.update(a["phases"].keys())
+            ad_normalized.update({p: w / a["diagnostic"] for p, w in a["phases"].items()})
         for name in {name for name, _ in a["tools"]}:
             tools[name] += 1
             tool_departments[name, department] += 1
@@ -159,6 +165,14 @@ def aggregate(rows, descriptions):
         "postings_with_detected_sections": scoped, "duty_units": duties,
         "diagnostic_units": diagnostic, "unresolved_units": unresolved,
         "multi_phase_units": multi, "phase_equivalents": {k: round(phases[k], 3) for k in PHASES},
+        "phase_by_ad": {
+            "ads_with_classifiable_duties": classifiable_ads,
+            "ads_with_phase": {p: phase_ads[p] for p in PHASES},
+            "ad_normalized_share": {
+                p: round(ad_normalized[p] / classifiable_ads, 6) if classifiable_ads else None
+                for p in PHASES
+            },
+        },
         "named_ai_postings": len(visible),
         "tool_mentions": {k: {"category": TOOLS[k][0], "postings": n,
             "by_section": {ctx: contexts[k, ctx] for ctx in ("duties", "requirements", "preferred", "explicit_stack")}}
@@ -210,7 +224,7 @@ def run(roster, postings, cache):
                         "description_capture_at": meta["fetched_at"],
                         "description_capture_sha256": digest(archive),
                         **aggregate(boards[prefix], indexed)})
-    return {"version": "0.1", "postings_snapshot": postings.name,
+    return {"version": "0.2", "postings_snapshot": postings.name,
             "postings_snapshot_sha256": digest(postings), "organizations": results}
 
 

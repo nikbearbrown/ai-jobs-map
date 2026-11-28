@@ -1,0 +1,46 @@
+1. expected labels for the eight examples
+  PASS  16 clause records from 8 examples
+
+2. alias matcher on the eight examples (tools, families, rejected lookalikes, generic AI wording)
+  PASS  E1: tools=['tool_go'] families=[] rejected=[] generic=[]
+  PASS  E2: tools=['tool_excel', 'tool_matlab', 'tool_python', 'tool_r'] families=[] rejected=['R'] generic=[]
+  PASS  E3: tools=['tool_claude', 'tool_github_copilot'] families=[] rejected=[] generic=[]
+  PASS  E4: tools=['tool_pytorch'] families=[] rejected=[] generic=[]
+  PASS  E5: tools=[] families=[] rejected=[] generic=['LLM']
+  PASS  E6: tools=[] families=[] rejected=[] generic=[]
+  PASS  E7: tools=[] families=[] rejected=[] generic=['AI-powered', 'AI tools']
+  PASS  E8: tools=[] families=['fam_copilot_unspecified'] rejected=[] generic=[]
+
+3. alias matcher on ambiguous names
+  PASS  'Experience with Kubernetes, Go, and Terraform.' -> tools=['tool_go', 'tool_kubernetes', 'tool_terraform'] rejected=[]
+  PASS  'Our Go/No-Go review happens weekly.' -> tools=[] rejected=['Go', 'Go']
+  PASS  'Help the team go live with the new ERP.' -> tools=[] rejected=[]
+  PASS  'Strong R programming skills.' -> tools=['tool_r'] rejected=[]
+  PASS  "Claude Shannon's work on information theory is required reading." -> tools=[] rejected=['Claude']
+  PASS  'Use Copilot in VS Code to speed up reviews.' -> tools=['tool_github_copilot'] rejected=[]
+  PASS  'Roll out Copilot across Teams and Outlook.' -> tools=['tool_m365_copilot'] rejected=[]
+  PASS  'Monitor Airflow and pressure across the cell stack.' -> tools=[] rejected=['Airflow']
+  PASS  'Build pipelines with Snowflake, Tableau and Airflow.' -> tools=['tool_airflow', 'tool_snowflake', 'tool_tableau'] rejected=[]
+  PASS  'Excel at turning data into decisions.' -> tools=[] rejected=['Excel']
+  PASS  'Advanced Excel and SQL.' -> tools=['tool_excel', 'tool_sql'] rejected=[]
+  PASS  'Use Claude Code to triage failing builds.' -> tools=['tool_claude_code'] rejected=[]
+
+4. seeded violations (each must be rejected)
+  PASS  duty clause marked not_applicable
+        rejected with: schema: $.clause_annotations[0].phase_coding.status: 'not_applicable' is not one of ['coded', 'no_phase', 'abstain']
+  PASS  marketing clause labeled as AI work
+        rejected with: schema: $.clause_annotations[12].ai_work.status: must be 'not_applicable', got 'labeled'
+  PASS  resolved tool mention without a tool id
+        rejected with: schema: $.clause_annotations[8].tool_mentions[0]: missing required 'tool_id'
+  PASS  lookalike that still carries a tool id
+        rejected with: schema: $.clause_annotations[4].tool_mentions[1]: matches a forbidden shape (not)
+  PASS  stated use given a requirement level
+        rejected with: schema: $.clause_annotations[5].tool_mentions[0].requirement_level: must be 'not_applicable', got 'required'
+  PASS  bare Copilot forced to a product with family id kept
+        rejected with: schema: $.clause_annotations[15].tool_mentions[0]: matches a forbidden shape (not)
+  PASS  phase weights that do not sum to 1
+        rejected with: cross-record: ann_01JVK2XZYW1QK0CAE4VSXVFQCK: phase weights sum to 1.5, not 1
+  PASS  alternative group with a member missing
+        rejected with: cross-record: ann_01JEEXV5QXB6F6WQ6X8RDVR7WS: alternative group alt-1 has 2 mentions, says 3
+
+all checks passed

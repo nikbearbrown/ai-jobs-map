@@ -53,3 +53,5 @@ The raw inputs and ad descriptions are not in Git. The JSON records snapshot and
 3. **Compare like with like over time.** Collect comparable dated descriptions and review coverage before charting trends; report new ads versus the live inventory, reposts, and uncertainty. Show role-family strata or an occupation-mix benchmark adapted from the paper as a separate, modeled comparison. Changes in ad language or role mix are not changes in workforce activity.
 
 [Independent Claude Code methods prompt](claude-code-prompt.md) · [Organization schema and independent design archive](../organization-schema/README.md)
+
+[Phase measurement check](measurement-review.md) compares ad presence, ad-normalized share and the original pooled share on the same snapshot.

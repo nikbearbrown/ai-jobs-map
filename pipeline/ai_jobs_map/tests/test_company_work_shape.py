@@ -28,6 +28,21 @@ class TestCompanyWorkShape(unittest.TestCase):
         self.assertEqual(x["tool_mentions"]["Python"]["postings"], 1)
         self.assertEqual(sum(x["phase_equivalents"].values()), x["diagnostic_units"])
 
+    def test_phase_measures_weight_ads_differently(self):
+        a = "Build the software tools for the reporting team. "
+        b = "Test the equipment for the operations team. "
+        x = aggregate({k: {} for k in "abc"}, {
+            "a": {"state": "live", "blocks": ["Duties:", a * 5 + b]},
+            "b": {"state": "live", "blocks": ["Duties:", b * 5]},
+        })
+        m = x["phase_by_ad"]
+        self.assertEqual(m["ads_with_classifiable_duties"], 2)
+        self.assertEqual(m["ads_with_phase"]["Produce"], 1)
+        self.assertEqual(m["ads_with_phase"]["Check"], 2)
+        self.assertEqual(x["phase_equivalents"]["Produce"], 5)
+        self.assertAlmostEqual(m["ad_normalized_share"]["Produce"], 5 / 12, places=6)
+        self.assertIsNone(aggregate({}, {})["phase_by_ad"]["ad_normalized_share"]["Produce"])
+
     def test_specific_copilot_and_stack_heading(self):
         x = classify(["Tools We Use (and You’ll Learn):", "GitHub Copilot, Microsoft 365 Copilot, Slack",
                       "Nice-to-Have Skills:", "Copilot", "Compensation", "Kubernetes"])

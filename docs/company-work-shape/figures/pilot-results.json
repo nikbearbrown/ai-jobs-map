@@ -1,5 +1,5 @@
 {
-  "version": "0.1",
+  "version": "0.2",
   "postings_snapshot": "open-postings-2026-11-11.jsonl",
   "postings_snapshot_sha256": "8d948b14837766089cb4c04d53927180b13630a0cabb0ae2a788f6b2f315dac5",
   "organizations": [
@@ -22,6 +22,25 @@
         "Check": 179.317,
         "Sustain": 234.583,
         "Coordinate": 169.983
+      },
+      "phase_by_ad": {
+        "ads_with_classifiable_duties": 204,
+        "ads_with_phase": {
+          "Understand": 90,
+          "Plan": 143,
+          "Produce": 176,
+          "Check": 101,
+          "Sustain": 150,
+          "Coordinate": 149
+        },
+        "ad_normalized_share": {
+          "Understand": 0.075317,
+          "Plan": 0.197101,
+          "Produce": 0.198416,
+          "Check": 0.142261,
+          "Sustain": 0.23369,
+          "Coordinate": 0.153215
+        }
       },
       "named_ai_postings": 1,
       "tool_mentions": {
@@ -316,6 +335,25 @@
         "Sustain": 15.667,
         "Coordinate": 45.667
       },
+      "phase_by_ad": {
+        "ads_with_classifiable_duties": 49,
+        "ads_with_phase": {
+          "Understand": 33,
+          "Plan": 10,
+          "Produce": 45,
+          "Check": 17,
+          "Sustain": 17,
+          "Coordinate": 29
+        },
+        "ad_normalized_share": {
+          "Understand": 0.233989,
+          "Plan": 0.041864,
+          "Produce": 0.377683,
+          "Check": 0.08742,
+          "Sustain": 0.070615,
+          "Coordinate": 0.188429
+        }
+      },
       "named_ai_postings": 5,
       "tool_mentions": {
         "LinkedIn Sales Navigator": {
@@ -457,6 +495,25 @@
         "Check": 151.2,
         "Sustain": 550.917,
         "Coordinate": 611.367
+      },
+      "phase_by_ad": {
+        "ads_with_classifiable_duties": 437,
+        "ads_with_phase": {
+          "Understand": 276,
+          "Plan": 333,
+          "Produce": 409,
+          "Check": 138,
+          "Sustain": 328,
+          "Coordinate": 359
+        },
+        "ad_normalized_share": {
+          "Understand": 0.1059,
+          "Plan": 0.188024,
+          "Produce": 0.298832,
+          "Check": 0.04419,
+          "Sustain": 0.171639,
+          "Coordinate": 0.191415
+        }
       },
       "named_ai_postings": 10,
       "tool_mentions": {

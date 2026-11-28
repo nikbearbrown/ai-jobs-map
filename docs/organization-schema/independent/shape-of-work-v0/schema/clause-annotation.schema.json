@@ -1,0 +1,378 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:ai-jobs-map:schema:shape-of-work-v0",
+  "title": "Shape of Work for a Company: clause annotation (proposal v0)",
+  "description": "Extends the organization schema v0: one record per clause of a deduplicated posting. Validated with the same JSON Schema subset as tools/ajm_check.py.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schema_version", "clause_annotations"],
+  "properties": {
+    "schema_version": {"const": "shape-of-work-v0"},
+    "clause_annotations": {"type": "array", "items": {"$ref": "#/$defs/clause_annotation"}}
+  },
+  "$defs": {
+    "span": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {"start": {"type": "integer", "minimum": 0}, "end": {"type": "integer", "minimum": 0}},
+      "required": ["start", "end"],
+      "description": "Character offsets into the private ad-text snapshot named by snapshot.snapshot_sha256 (or, in fixtures, into synthetic_text)."
+    },
+    "review": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "status": {"enum": ["unreviewed", "auto_accepted", "accepted", "rejected", "disputed"]},
+        "method": {"enum": ["none", "rule", "model", "human"]},
+        "reviewer_id": {"type": "string", "pattern": "^rvw_[a-z0-9]{4,32}$"},
+        "reviewed_at": {"type": "string", "pattern": "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}Z$"},
+        "policy_version": {"type": "string", "minLength": 1},
+        "dispute_id": {"type": "string", "pattern": "^dsp_[0-9A-HJKMNP-TV-Z]{26}$"},
+        "note": {"type": "string", "minLength": 1}
+      },
+      "required": ["status", "method"],
+      "allOf": [
+        {
+          "if": {"required": ["method"], "properties": {"method": {"const": "human"}}},
+          "then": {"required": ["reviewer_id", "reviewed_at"]}
+        },
+        {
+          "if": {"required": ["status"], "properties": {"status": {"const": "unreviewed"}}},
+          "then": {"properties": {"method": {"const": "none"}}}
+        },
+        {
+          "if": {"required": ["status"], "properties": {"status": {"const": "auto_accepted"}}},
+          "then": {"required": ["policy_version"], "properties": {"method": {"enum": ["rule", "model"]}}}
+        },
+        {
+          "if": {"required": ["status"], "properties": {"status": {"const": "accepted"}}},
+          "then": {"properties": {"method": {"const": "human"}}}
+        },
+        {
+          "if": {"required": ["status"], "properties": {"status": {"const": "disputed"}}},
+          "then": {"required": ["dispute_id"]}
+        }
+      ],
+      "description": "Same shape as review in the organization schema v0."
+    },
+    "tool_mention": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "surface_form": {
+          "type": "string",
+          "minLength": 1,
+          "description": "The matched characters as written. Fine to store: a tool name, not ad text."
+        },
+        "span": {"$ref": "#/$defs/span"},
+        "alias": {"type": "string", "minLength": 1},
+        "resolution": {"enum": ["resolved", "family_only", "rejected_lookalike"]},
+        "tool_id": {"type": "string", "pattern": "^tool_[a-z0-9_]+$"},
+        "family_id": {"type": "string", "pattern": "^fam_[a-z0-9_]+$"},
+        "category": {
+          "enum": [
+            "languages_frameworks",
+            "cloud",
+            "data",
+            "operations",
+            "design",
+            "engineering_scientific",
+            "business_tools",
+            "ai_tools"
+          ]
+        },
+        "context": {
+          "enum": [
+            "stated_use_in_role",
+            "required_experience",
+            "preferred_experience",
+            "experience_unspecified",
+            "customer_technology",
+            "own_product",
+            "product_marketing",
+            "company_boilerplate",
+            "provided_benefit",
+            "hiring_process_disclosure"
+          ]
+        },
+        "requirement_level": {"enum": ["required", "preferred", "unspecified", "not_applicable"]},
+        "alternative_group": {
+          "type": "string",
+          "minLength": 1,
+          "description": "Mentions offered as alternatives ('Python, R or MATLAB') share a group id."
+        },
+        "alternatives_in_group": {"type": "integer", "minimum": 2},
+        "certainty": {"enum": ["high", "medium", "low"]},
+        "rule_id": {"type": "string", "minLength": 1}
+      },
+      "required": ["surface_form", "span", "alias", "resolution", "certainty"],
+      "allOf": [
+        {
+          "if": {"required": ["resolution"], "properties": {"resolution": {"const": "resolved"}}},
+          "then": {
+            "required": ["tool_id", "category", "context", "requirement_level"],
+            "not": {"required": ["family_id"]}
+          }
+        },
+        {
+          "if": {"required": ["resolution"], "properties": {"resolution": {"const": "family_only"}}},
+          "then": {
+            "required": ["family_id", "category", "context", "requirement_level"],
+            "not": {"required": ["tool_id"]}
+          }
+        },
+        {
+          "if": {"required": ["resolution"], "properties": {"resolution": {"const": "rejected_lookalike"}}},
+          "then": {
+            "required": ["rule_id"],
+            "not": {"anyOf": [{"required": ["tool_id"]}, {"required": ["family_id"]}, {"required": ["context"]}]}
+          }
+        },
+        {
+          "if": {"required": ["context"], "properties": {"context": {"const": "stated_use_in_role"}}},
+          "then": {"properties": {"requirement_level": {"const": "not_applicable"}}}
+        },
+        {"if": {"required": ["alternative_group"]}, "then": {"required": ["alternatives_in_group"]}}
+      ],
+      "description": "One named-technology mention inside one clause."
+    },
+    "clause_annotation": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "annotation_id": {"type": "string", "pattern": "^ann_[0-9A-HJKMNP-TV-Z]{26}$"},
+        "posting_id": {"type": "string", "pattern": "^post_[0-9A-HJKMNP-TV-Z]{26}$"},
+        "duplicate_cluster_id": {"type": "string", "pattern": "^pcl_[0-9A-HJKMNP-TV-Z]{26}$"},
+        "org_id": {"type": "string", "pattern": "^org_[0-9A-HJKMNP-TV-Z]{26}$"},
+        "snapshot": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "snapshot_date": {"type": "string", "pattern": "^\\d{4}-\\d{2}-\\d{2}$"},
+            "source_id": {"type": "string", "pattern": "^src_[a-z0-9_]{2,60}$"},
+            "board": {
+              "type": "string",
+              "pattern": "^[a-z0-9_-]+:[A-Za-z0-9_.-]+$",
+              "description": "provider:slug, a confirmed board."
+            },
+            "external_id": {"type": "string", "minLength": 1},
+            "retrieved_at": {"type": "string", "pattern": "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}Z$"},
+            "snapshot_sha256": {"type": "string", "pattern": "^[0-9a-f]{64}$"},
+            "text_version": {"type": "integer", "minimum": 1}
+          },
+          "required": [
+            "snapshot_date",
+            "source_id",
+            "board",
+            "external_id",
+            "retrieved_at",
+            "snapshot_sha256",
+            "text_version"
+          ]
+        },
+        "clause": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "index": {"type": "integer", "minimum": 0},
+            "section": {
+              "enum": [
+                "about_company",
+                "role_summary",
+                "responsibilities",
+                "requirements",
+                "preferred",
+                "benefits",
+                "compensation",
+                "eeo_legal",
+                "hiring_process",
+                "application",
+                "unsectioned"
+              ]
+            },
+            "span": {"$ref": "#/$defs/span"},
+            "clause_sha256": {"type": "string", "pattern": "^[0-9a-f]{64}$"},
+            "split_from_line": {"type": "integer", "minimum": 0},
+            "repeated_in_company_share": {"type": "number", "minimum": 0, "maximum": 1},
+            "synthetic_text": {
+              "type": "string",
+              "minLength": 1,
+              "description": "FIXTURES ONLY. Real records never carry ad text."
+            }
+          },
+          "required": ["index", "section", "span", "clause_sha256"]
+        },
+        "clause_type": {
+          "enum": [
+            "duty",
+            "qualification_required",
+            "qualification_preferred",
+            "qualification_unspecified",
+            "trait",
+            "benefit",
+            "company_about",
+            "product_marketing",
+            "compensation",
+            "eeo_legal",
+            "hiring_process",
+            "logistics",
+            "unclear"
+          ]
+        },
+        "role_family": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "family": {
+              "enum": [
+                "software_engineering",
+                "data_ai_ml",
+                "infrastructure_security",
+                "hardware_engineering",
+                "science_research",
+                "manufacturing_operations_field",
+                "product_design",
+                "sales_customer",
+                "marketing_communications",
+                "corporate_functions",
+                "unclear"
+              ]
+            },
+            "source": {"enum": ["title_rules", "ats_department", "title_and_duties", "human"]},
+            "ats_department_as_written": {"type": "string", "minLength": 1},
+            "soc_code": {"type": "string", "pattern": "^\\d{2}-\\d{4}(\\.\\d{2})?$"},
+            "soc_match": {"enum": ["exact", "leading", "trailing", "unresolved", "ambiguous"]},
+            "certainty": {"enum": ["high", "medium", "low"]}
+          },
+          "required": ["family", "source", "certainty"]
+        },
+        "phase_coding": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "status": {"enum": ["coded", "no_phase", "abstain", "not_applicable"]},
+            "phases": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "additionalProperties": false,
+                "properties": {
+                  "phase": {"enum": ["understand", "plan", "produce", "check", "sustain", "coordinate"]},
+                  "weight": {"type": "number", "minimum": 0, "maximum": 1},
+                  "certainty": {"enum": ["high", "medium", "low"]},
+                  "cue": {"type": "string", "minLength": 1}
+                },
+                "required": ["phase", "weight", "certainty", "cue"]
+              },
+              "uniqueItems": true
+            },
+            "multi_phase_reason": {"enum": ["compound_unsplittable", "lifecycle_span", "purpose_ambiguous"]},
+            "no_phase_reason": {"enum": ["vague_outcome", "not_work_activity", "tool_only", "other_duties_boilerplate"]},
+            "abstain_reason": {"enum": ["context_dependent", "extraction_unclear", "conflicting_cues"]}
+          },
+          "required": ["status", "phases"],
+          "allOf": [
+            {
+              "if": {"required": ["status"], "properties": {"status": {"const": "coded"}}},
+              "then": {"properties": {"phases": {"minItems": 1}}},
+              "else": {"properties": {"phases": {"maxItems": 0}}}
+            },
+            {
+              "if": {"required": ["status"], "properties": {"status": {"const": "no_phase"}}},
+              "then": {"required": ["no_phase_reason"]}
+            },
+            {
+              "if": {"required": ["status"], "properties": {"status": {"const": "abstain"}}},
+              "then": {"required": ["abstain_reason"]}
+            }
+          ]
+        },
+        "tool_mentions": {"type": "array", "items": {"$ref": "#/$defs/tool_mention"}},
+        "ai_work": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "status": {"enum": ["labeled", "none_observed", "abstain", "not_applicable"]},
+            "labels": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "additionalProperties": false,
+                "properties": {
+                  "type": {"enum": ["build_ai", "integrate_ai", "evaluate_govern_ai", "use_ai_for_work"]},
+                  "certainty": {"enum": ["high", "medium", "low"]}
+                },
+                "required": ["type", "certainty"]
+              },
+              "uniqueItems": true
+            },
+            "generic_ai_terms": {"type": "array", "items": {"type": "string", "minLength": 1}},
+            "excluded_context": {"enum": ["product_marketing", "hiring_process", "company_about", "benefit", "own_product"]},
+            "abstain_reason": {"type": "string", "minLength": 1}
+          },
+          "required": ["status", "labels", "generic_ai_terms"],
+          "allOf": [
+            {
+              "if": {"required": ["status"], "properties": {"status": {"const": "labeled"}}},
+              "then": {"properties": {"labels": {"minItems": 1}}},
+              "else": {"properties": {"labels": {"maxItems": 0}}}
+            },
+            {
+              "if": {"required": ["status"], "properties": {"status": {"const": "abstain"}}},
+              "then": {"required": ["abstain_reason"]}
+            }
+          ]
+        },
+        "annotator": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "kind": {"enum": ["rule", "model", "human", "rule_then_model"]},
+            "name": {"type": "string", "minLength": 1},
+            "version": {"type": "string", "minLength": 1},
+            "prompt_sha256": {"type": "string", "pattern": "^[0-9a-f]{64}$"}
+          },
+          "required": ["kind", "name", "version"]
+        },
+        "annotated_at": {"type": "string", "pattern": "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}Z$"},
+        "review": {"$ref": "#/$defs/review"},
+        "supersedes_annotation_id": {"type": "string", "pattern": "^ann_[0-9A-HJKMNP-TV-Z]{26}$"}
+      },
+      "required": [
+        "annotation_id",
+        "posting_id",
+        "duplicate_cluster_id",
+        "org_id",
+        "snapshot",
+        "clause",
+        "clause_type",
+        "role_family",
+        "phase_coding",
+        "tool_mentions",
+        "ai_work",
+        "annotator",
+        "annotated_at",
+        "review"
+      ],
+      "description": "One clause of one deduplicated posting, as one annotator read it. Phase, tool mentions and AI work type live together so a count can be traced to its clause.",
+      "allOf": [
+        {
+          "if": {"required": ["clause_type"], "properties": {"clause_type": {"const": "duty"}}},
+          "then": {
+            "properties": {"phase_coding": {"properties": {"status": {"enum": ["coded", "no_phase", "abstain"]}}}}
+          },
+          "else": {"properties": {"phase_coding": {"properties": {"status": {"const": "not_applicable"}}}}}
+        },
+        {
+          "if": {
+            "required": ["clause_type"],
+            "properties": {
+              "clause_type": {"enum": ["product_marketing", "company_about", "hiring_process", "benefit", "eeo_legal"]}
+            }
+          },
+          "then": {"properties": {"ai_work": {"properties": {"status": {"const": "not_applicable"}}}}}
+        }
+      ]
+    }
+  }
+}
