@@ -8,15 +8,13 @@
 
 The data and the paper behind the AI jobs map: which organizations hire for AI, what kind of AI work their roles involve, and what their visa filings show. The map itself is shown at [jobs.humanitarians.ai/ecosystem](https://jobs.humanitarians.ai/ecosystem). This repo builds the data behind it and holds the paper that studies it.
 
-## Abstract
+## Read the dataset paper and find the data
 
-*Working abstract for the rough methods manuscript. It reports no study results.*
+- [Rough dataset manuscript](paper/dataset-manuscript.md) describes what is annotated, with counts from the public directory and the archived employer pipeline.
+- [Data inventory](paper/data-inventory.md) links the actual public downloads and identifies the local-only employer outputs.
+- [Earlier methods draft](paper/manuscript.md) describes planned model validation and multiverse analysis. It does not report human ratings or model results.
 
-This paper studies how Boston-area organizations use and present AI, using the data behind the AI jobs map: job postings, H-1B wage filings and O*NET titles. Human raters classify firms from evidence packets under a written codebook. We then test how well language models and a simple co-occurrence baseline reproduce those human classifications, and we examine agreement among raters, calibration, and errors that rest on boilerplate text. Because many analytic choices could change the picture, the paper runs a multiverse analysis over 57 registered decision points. Each one is owned by a contributor who proposes alternatives and interprets what changed. The analysis plan is to be preregistered before results are seen.
-
-## Where the draft is
-
-Read the [rough methods manuscript](paper/manuscript.md) and [silent critique](critiq-output/ai-jobs-map-author-review.md). The [contributor guide](paper/CONTRIBUTING-paper.md) and [decision registry](paper/multiverse/decision_points.yaml) remain the study references.
+The live map directory and the archived employer annotation dataset are separate. A recruiting route is not an open job, and a generated employer label is not a human judgment.
 
 ## What needs to be done
 
@@ -58,6 +56,7 @@ python3 -I pipeline/run.py lca      # re-extract matching LCA rows (slow)
 
 ## What is not in this repo
 
+* **Archived employer annotation rows and labels.** Not posted here. See the [data inventory](paper/data-inventory.md) for locations and access boundaries.
 * **Inputs.** The job-posting collection, the ad-text snapshot and the DOL files live outside the repo. Their absolute paths are in `pipeline/ai_jobs_map/config/config.json`.
 * **Ad text.** It is never committed. The labeling packet is written outside the repo too.
 * **Generated outputs** (`data/ai-jobs-map/v1/`), **branch runs** (`paper/multiverse/runs/`) and **phase review notes** (`notes/`) are local only.

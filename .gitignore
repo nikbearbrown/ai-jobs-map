@@ -14,3 +14,6 @@ paper/multiverse/runs/
 
 # phase reports written for review gates: local only
 notes/
+
+# Private review labels; never publish per-rater records or notes
+/data/ai-jobs-map/labels/
