@@ -14,7 +14,7 @@ The data and the paper behind the AI jobs map: which organizations hire for AI, 
 - [Data inventory](paper/data-inventory.md) links the actual public downloads and identifies the local-only employer outputs.
 - [Earlier methods draft](paper/manuscript.md) describes planned model validation and multiverse analysis. It does not report human ratings or model results.
 
-The live map directory and the archived employer annotation dataset are separate. A recruiting route is not an open job, and a generated employer label is not a human judgment.
+The map shows employers at verified organization sites, not individual jobs. Job listings annotate employer profiles with advertised skills and AI work; dated H-1B records are a separate layer. The live map directory and archived employer annotation dataset are not yet a joined release.
 
 ## What needs to be done
 

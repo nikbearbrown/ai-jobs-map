@@ -11,6 +11,11 @@ Audit date: November 28, 2026. Counts below are for the stated artifact, not glo
 | Firm annotation build | Author's local archive, under `job-snapshots/ai-job-map-v1-pre-refactor/`: `ecosystem.json`, `firms/*.json`, `crosswalk.jsonl`, `review/run-log.json` | Archived version `2026-11-11.1`, computed November 23 at 02:19:32 UTC. 730 firm files, 460 crosswalk rows (455 automatic acceptances, 5 need review), and an audit log. Not served by the public map or checked into this repo. |
 | Future rerun | [Pipeline config](../pipeline/ai_jobs_map/config/config.json) and [firm schema](../pipeline/ai_jobs_map/schemas/firm.schema.json) | Defaults produce `data/ai-jobs-map/v1/` locally. Generated files, review material and labels are not public deliverables. Do not substitute inputs with newer files without recording a new version. |
 
+## Additional employer evidence, not yet joined to the map
+
+- [Reallocation Engine historical SEC/H-1B CSV](https://github.com/nikbearbrown/the-reallocation-engine/blob/522711db1cd433461f40a360e6483bbb970ff612/data/80-days-to-stay/80-days-csv/mapped_student_employment_targets_v3.csv): 30,369 company rows, 27,874 with a funding date and 1,557 with historical H-1B fields. The original join lacks the source employer identity and match provenance needed to validate it. Use it as a candidate source, not a sponsor label or a count to add to the map. Do not copy personal fields into the research release.
+- [IRS exempt organization extract](https://www.irs.gov/charities-non-profits/exempt-organizations-business-master-file-extract-eo-bmf): a candidate nonprofit evidence layer, not ingested. An IRS filing address is not evidence of an operating site or a job.
+
 ## What is annotated?
 
 - **Directory companies:** name, normalized identity and alias evidence, website, industry and source notes; some have location and a reviewed recruiting route. All 158 company records have industry and website fields, 105 have reviewed hiring navigation, and 63 have a map location, and five have a reviewed headcount observation with scope and source. All 158 have unknown ownership/lifecycle classification in the live artifact. A link does not establish an open role.
