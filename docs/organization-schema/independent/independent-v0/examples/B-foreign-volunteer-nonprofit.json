@@ -1,0 +1,685 @@
+{
+  "bundle_meta": {
+    "schema_version": "independent-v0",
+    "as_of": "2026-11-28T00:00:00Z",
+    "fictional": true,
+    "description": "B. Foreign nonprofit with volunteer roles, no US identifier, unknown tax status and industry."
+  },
+  "sources": [
+    {
+      "source_id": "src_dol_lca",
+      "name": "LCA disclosure data (H-1B, H-1B1, E-3)",
+      "publisher": "U.S. Department of Labor, Office of Foreign Labor Certification",
+      "url": "https://www.dol.gov/agencies/eta/foreign-labor/performance",
+      "evidence_class": "sponsorship_filing"
+    },
+    {
+      "source_id": "src_uscis_h1b_hub",
+      "name": "H-1B Employer Data Hub",
+      "publisher": "U.S. Citizenship and Immigration Services",
+      "url": "https://www.uscis.gov/tools/reports-and-studies/h-1b-employer-data-hub",
+      "evidence_class": "sponsorship_outcome"
+    },
+    {
+      "source_id": "src_sec_form_d",
+      "name": "Form D filings (EDGAR)",
+      "publisher": "U.S. Securities and Exchange Commission",
+      "url": "https://www.sec.gov/",
+      "evidence_class": "funding_filing"
+    },
+    {
+      "source_id": "src_irs_eo_bmf",
+      "name": "Exempt Organizations Business Master File",
+      "publisher": "Internal Revenue Service",
+      "url": "https://www.irs.gov/",
+      "evidence_class": "tax_registry"
+    },
+    {
+      "source_id": "src_fr_rna",
+      "name": "Répertoire national des associations",
+      "publisher": "Ministère de l'Intérieur (France)",
+      "evidence_class": "corporate_registry"
+    },
+    {
+      "source_id": "src_org_website",
+      "name": "The organization's own website",
+      "evidence_class": "organization_self_published"
+    },
+    {
+      "source_id": "src_volunteer_board_example",
+      "name": "Volunteer listing board (fictional)",
+      "evidence_class": "role_listing"
+    },
+    {
+      "source_id": "src_manual_review",
+      "name": "Dataset reviewer",
+      "evidence_class": "manual_review",
+      "notes": "A reviewer read a public page and recorded what it says."
+    }
+  ],
+  "organizations": [
+    {
+      "org_id": "org_01JWJ24K1CVDBBS9HXVG35GY5H",
+      "record_status": "active",
+      "display_name": "Association Plumevive",
+      "names": [
+        {"name": "Association Plumevive", "name_type": "legal", "lang": "fr"},
+        {"name": "Plumevive", "name_type": "short", "lang": "fr"}
+      ],
+      "classification": {
+        "organization_type": {
+          "status": "resolved",
+          "basis_claim_ids": ["clm_01J2WVB117MTEVHHVW08R002F0"],
+          "value": "nonprofit_organization"
+        },
+        "legal_form": {
+          "status": "resolved",
+          "basis_claim_ids": ["clm_01J86HSSS6NFV3RK9WEM3DCS6B"],
+          "value": {"jurisdiction": "FR", "local_name": "association déclarée (loi du 1er juillet 1901)"}
+        },
+        "ownership": {
+          "status": "resolved",
+          "basis_claim_ids": ["clm_01J56SAD6BFQQXC0MKE41GA6YN"],
+          "value": "nonprofit_no_owners"
+        },
+        "tax_status": {"status": "unknown", "basis_claim_ids": []},
+        "industry": {"status": "unknown", "basis_claim_ids": []},
+        "operating_status": {"status": "resolved", "basis_claim_ids": ["clm_01JJJBYSQ3DWGGZM1MJ49TSST2"], "value": "operating"},
+        "headquarters_country": {"status": "resolved", "basis_claim_ids": ["clm_01JSQFA2WQ5W8GJ3650N66YX2Q"], "value": "FR"}
+      },
+      "primary_domain": {
+        "status": "resolved",
+        "basis_claim_ids": ["clm_01JGXMJ7DFACDHVSS6DX38JF6T"],
+        "value": "plumevive.example"
+      },
+      "created_at": "2026-11-19T10:00:00Z",
+      "updated_at": "2026-11-26T09:00:00Z",
+      "notes": "Tax status and industry not yet looked up; left unknown rather than guessed."
+    }
+  ],
+  "org_identifiers": [
+    {
+      "identifier_id": "idf_01JC32D88GHGPFWC3QMQ3BKH6M",
+      "org_id": "org_01JWJ24K1CVDBBS9HXVG35GY5H",
+      "scheme": "fr_rna",
+      "value": "W691000001",
+      "jurisdiction": "FR",
+      "status": "active",
+      "provenance": {"source_id": "src_fr_rna", "retrieved_at": "2026-11-19T10:00:00Z", "source_record_key": "W691000001"},
+      "review": {
+        "status": "accepted",
+        "method": "human",
+        "reviewer_id": "rvw_k7m2",
+        "reviewed_at": "2026-11-19T11:00:00Z"
+      }
+    },
+    {
+      "identifier_id": "idf_01JGXMJ7DFACDHVSS6DX38JF6T",
+      "org_id": "org_01JWJ24K1CVDBBS9HXVG35GY5H",
+      "scheme": "web_domain",
+      "value": "plumevive.example",
+      "status": "active",
+      "provenance": {
+        "source_id": "src_manual_review",
+        "retrieved_at": "2026-11-19T11:00:00Z",
+        "source_url": "https://plumevive.example"
+      },
+      "review": {
+        "status": "accepted",
+        "method": "human",
+        "reviewer_id": "rvw_k7m2",
+        "reviewed_at": "2026-11-19T11:00:00Z"
+      }
+    }
+  ],
+  "org_relationships": [],
+  "attribute_claims": [
+    {
+      "claim_id": "clm_01J2WVB117MTEVHHVW08R002F0",
+      "org_id": "org_01JWJ24K1CVDBBS9HXVG35GY5H",
+      "attribute": "organization_type",
+      "value": "nonprofit_organization",
+      "provenance": {"source_id": "src_fr_rna", "retrieved_at": "2026-11-19T10:00:00Z", "source_record_key": "W691000001"},
+      "review": {"status": "auto_accepted", "method": "rule", "policy_version": "claims-v0"},
+      "derived_from": {"record_type": "registry_record", "record_id": "reg_01JC32D88GHGPFWC3QMQ3BKH6M"}
+    },
+    {
+      "claim_id": "clm_01J86HSSS6NFV3RK9WEM3DCS6B",
+      "org_id": "org_01JWJ24K1CVDBBS9HXVG35GY5H",
+      "attribute": "legal_form",
+      "value": {"jurisdiction": "FR", "local_name": "association déclarée (loi du 1er juillet 1901)"},
+      "provenance": {"source_id": "src_fr_rna", "retrieved_at": "2026-11-19T10:00:00Z", "source_record_key": "W691000001"},
+      "review": {"status": "auto_accepted", "method": "rule", "policy_version": "claims-v0"},
+      "derived_from": {"record_type": "registry_record", "record_id": "reg_01JC32D88GHGPFWC3QMQ3BKH6M"}
+    },
+    {
+      "claim_id": "clm_01J56SAD6BFQQXC0MKE41GA6YN",
+      "org_id": "org_01JWJ24K1CVDBBS9HXVG35GY5H",
+      "attribute": "ownership",
+      "value": "nonprofit_no_owners",
+      "provenance": {
+        "source_id": "src_manual_review",
+        "retrieved_at": "2026-11-19T11:00:00Z",
+        "source_url": "https://plumevive.example/statuts"
+      },
+      "review": {
+        "status": "accepted",
+        "method": "human",
+        "reviewer_id": "rvw_k7m2",
+        "reviewed_at": "2026-11-19T11:00:00Z"
+      }
+    },
+    {
+      "claim_id": "clm_01JJJBYSQ3DWGGZM1MJ49TSST2",
+      "org_id": "org_01JWJ24K1CVDBBS9HXVG35GY5H",
+      "attribute": "operating_status",
+      "value": "operating",
+      "provenance": {"source_id": "src_fr_rna", "retrieved_at": "2026-11-19T10:00:00Z", "source_record_key": "W691000001"},
+      "review": {"status": "auto_accepted", "method": "rule", "policy_version": "claims-v0"},
+      "derived_from": {"record_type": "registry_record", "record_id": "reg_01JC32D88GHGPFWC3QMQ3BKH6M"}
+    },
+    {
+      "claim_id": "clm_01JSQFA2WQ5W8GJ3650N66YX2Q",
+      "org_id": "org_01JWJ24K1CVDBBS9HXVG35GY5H",
+      "attribute": "headquarters_country",
+      "value": "FR",
+      "provenance": {"source_id": "src_fr_rna", "retrieved_at": "2026-11-19T10:00:00Z", "source_record_key": "W691000001"},
+      "review": {"status": "auto_accepted", "method": "rule", "policy_version": "claims-v0"},
+      "derived_from": {"record_type": "registry_record", "record_id": "reg_01JC32D88GHGPFWC3QMQ3BKH6M"}
+    },
+    {
+      "claim_id": "clm_01JGXMJ7DFACDHVSS6DX38JF6T",
+      "org_id": "org_01JWJ24K1CVDBBS9HXVG35GY5H",
+      "attribute": "primary_domain",
+      "value": "plumevive.example",
+      "provenance": {
+        "source_id": "src_manual_review",
+        "retrieved_at": "2026-11-19T11:00:00Z",
+        "source_url": "https://plumevive.example"
+      },
+      "review": {
+        "status": "accepted",
+        "method": "human",
+        "reviewer_id": "rvw_k7m2",
+        "reviewed_at": "2026-11-19T11:00:00Z"
+      }
+    }
+  ],
+  "sites": [
+    {
+      "site_id": "site_01J2Z29BSE5D5JF7YCMZMM6WKF",
+      "org_id": "org_01JWJ24K1CVDBBS9HXVG35GY5H",
+      "site_name": "Bureau de Lyon",
+      "site_types": ["office"],
+      "address": {
+        "lines": ["12 rue de l'Exemple"],
+        "locality": "Lyon",
+        "postal_code": "69002",
+        "country": "FR",
+        "address_role": "physical_site"
+      },
+      "geocode": {
+        "lat": 45.7578,
+        "lon": 4.832,
+        "precision": "street_address",
+        "method": "geocoder",
+        "geocoder": "example-geocoder",
+        "geocoded_at": "2026-11-19T11:10:00Z"
+      },
+      "verification": {
+        "status": "verified",
+        "evidence": [
+          {
+            "evidence_kind": "official_location_listing",
+            "url": "https://plumevive.example/contact",
+            "observed_at": "2026-11-19T11:00:00Z",
+            "address_precision": "street_address",
+            "note": "Contact page gives opening hours at this address."
+          },
+          {
+            "evidence_kind": "regulatory_principal_office",
+            "record_ref": {"record_type": "registry_record", "record_id": "reg_01JC32D88GHGPFWC3QMQ3BKH6M"},
+            "observed_at": "2026-11-19T10:00:00Z",
+            "address_precision": "street_address",
+            "note": "Registered seat. On its own it would not be enough: an association's seat can be a member's home."
+          }
+        ],
+        "review": {
+          "status": "accepted",
+          "method": "human",
+          "reviewer_id": "rvw_k7m2",
+          "reviewed_at": "2026-11-19T11:20:00Z"
+        }
+      },
+      "created_at": "2026-11-19T11:20:00Z"
+    }
+  ],
+  "postings": [
+    {
+      "posting_id": "post_01JVZFWJ648TNZD9FDRXA68TCZ",
+      "source_native": {"source_id": "src_org_website", "external_id": "benevolat/lecture-mercredi"},
+      "duplicate_cluster_id": "pcl_01JVZFWJ648TNZD9FDRXA68TCZ",
+      "attribution": {
+        "status": "accepted",
+        "org_id": "org_01JWJ24K1CVDBBS9HXVG35GY5H",
+        "method": "verified_domain",
+        "name_as_written": "Association Plumevive",
+        "review": {"status": "auto_accepted", "method": "rule", "policy_version": "links-v0"}
+      },
+      "title_as_written": "Bénévole — accompagnement à la lecture (mercredi après-midi)",
+      "engagement_as_stated": {"category": "volunteer", "determined_by": "stated_volunteer"},
+      "compensation": {"status": "not_stated"},
+      "employment_types": ["volunteer_shift"],
+      "description": {
+        "status": "usable",
+        "language": "fr",
+        "char_count": 5220,
+        "snapshot_sha256": "4bab8099a056dc3d5aaf4c5f59755f48b5c8d04d4cb66d0df1edd1ea4b62d9e2"
+      },
+      "locations": [{"kind": "locality", "text_as_written": "Lyon", "locality": "Lyon", "country": "FR"}],
+      "dates": {"first_observed_at": "2026-10-02T09:00:00Z", "last_observed_at": "2026-11-26T09:00:00Z"},
+      "provenance": {
+        "source_id": "src_org_website",
+        "retrieved_at": "2026-11-26T09:00:00Z",
+        "source_record_key": "benevolat/lecture-mercredi",
+        "source_url": "https://plumevive.example/benevolat",
+        "source_date": "2026-10-02",
+        "content_sha256": "4bab8099a056dc3d5aaf4c5f59755f48b5c8d04d4cb66d0df1edd1ea4b62d9e2"
+      },
+      "review": {"status": "auto_accepted", "method": "rule", "policy_version": "postings-v0"}
+    },
+    {
+      "posting_id": "post_01JYYT2F3SEGQ7294DZMPX207N",
+      "source_native": {"source_id": "src_volunteer_board_example", "external_id": "vb-58213"},
+      "duplicate_cluster_id": "pcl_01JYYT2F3SEGQ7294DZMPX207N",
+      "attribution": {
+        "status": "accepted",
+        "org_id": "org_01JWJ24K1CVDBBS9HXVG35GY5H",
+        "method": "manual",
+        "name_as_written": "Plumevive",
+        "review": {
+          "status": "accepted",
+          "method": "human",
+          "reviewer_id": "rvw_q3x9",
+          "reviewed_at": "2026-06-16T10:00:00Z",
+          "note": "Contact email on plumevive.example; listing names the association."
+        }
+      },
+      "title_as_written": "Bénévole — coordination des ateliers du samedi",
+      "engagement_as_stated": {"category": "volunteer", "determined_by": "stated_volunteer"},
+      "compensation": {"status": "not_stated"},
+      "employment_types": ["volunteer_shift"],
+      "description": {
+        "status": "usable",
+        "language": "fr",
+        "char_count": 4702,
+        "snapshot_sha256": "f32d90658d545306108ce229b9780817e01acb64c7b0cd141304cc37bdefb4ed"
+      },
+      "locations": [{"kind": "locality", "text_as_written": "Villeurbanne", "locality": "Villeurbanne", "country": "FR"}],
+      "dates": {
+        "first_observed_at": "2026-06-15T09:00:00Z",
+        "last_observed_at": "2026-09-30T09:00:00Z",
+        "closed_observed_at": "2026-10-01T09:00:00Z"
+      },
+      "provenance": {
+        "source_id": "src_volunteer_board_example",
+        "retrieved_at": "2026-09-30T09:00:00Z",
+        "source_record_key": "vb-58213",
+        "source_date": "2026-06-15",
+        "content_sha256": "f32d90658d545306108ce229b9780817e01acb64c7b0cd141304cc37bdefb4ed"
+      },
+      "review": {"status": "auto_accepted", "method": "rule", "policy_version": "postings-v0"}
+    }
+  ],
+  "posting_annotations": [
+    {
+      "annotation_id": "ann_01J5H218HWN2JT3TPWY9MXSRE8",
+      "posting_id": "post_01JVZFWJ648TNZD9FDRXA68TCZ",
+      "task": "ai_work",
+      "annotator": {"kind": "model", "name": "ai-work-classifier", "version": "prompt-v3"},
+      "annotated_at": "2026-11-27T08:00:00Z",
+      "result": {"status": "no_ai_signal_observed", "labels": []},
+      "review": {"status": "auto_accepted", "method": "model", "policy_version": "annotations-v0"}
+    },
+    {
+      "annotation_id": "ann_01J8QDPPBK36N53DFP16J6WHM6",
+      "posting_id": "post_01JYYT2F3SEGQ7294DZMPX207N",
+      "task": "ai_work",
+      "annotator": {"kind": "model", "name": "ai-work-classifier", "version": "prompt-v3"},
+      "annotated_at": "2026-11-27T08:00:00Z",
+      "result": {"status": "no_ai_signal_observed", "labels": []},
+      "review": {"status": "auto_accepted", "method": "model", "policy_version": "annotations-v0"}
+    },
+    {
+      "annotation_id": "ann_01JD9G0233TF9E1KZY62Z0DD11",
+      "posting_id": "post_01JVZFWJ648TNZD9FDRXA68TCZ",
+      "task": "sponsorship_statement",
+      "annotator": {"kind": "rule", "name": "sponsorship-phrase-rules", "version": "v0.3"},
+      "annotated_at": "2026-11-27T08:00:00Z",
+      "result": {"status": "no_statement_observed"},
+      "review": {"status": "auto_accepted", "method": "rule", "policy_version": "annotations-v0"}
+    },
+    {
+      "annotation_id": "ann_01JN010XE1CG2079Y149WXSWMY",
+      "posting_id": "post_01JYYT2F3SEGQ7294DZMPX207N",
+      "task": "sponsorship_statement",
+      "annotator": {"kind": "rule", "name": "sponsorship-phrase-rules", "version": "v0.3"},
+      "annotated_at": "2026-11-27T08:00:00Z",
+      "result": {"status": "no_statement_observed"},
+      "review": {"status": "auto_accepted", "method": "rule", "policy_version": "annotations-v0"}
+    },
+    {
+      "annotation_id": "ann_01JAGTRTCS7Q2WN7T4ABRMRRM4",
+      "posting_id": "post_01JVZFWJ648TNZD9FDRXA68TCZ",
+      "task": "skills",
+      "annotator": {"kind": "rule", "name": "pipeline-ngram-skills", "version": "dp17-v1"},
+      "annotated_at": "2026-11-27T08:00:00Z",
+      "result": {
+        "mentions": [
+          {"scheme": "pipeline_ngram", "label": "lecture à voix haute", "requirement": "mentioned"},
+          {"scheme": "pipeline_ngram", "label": "accompagnement scolaire", "requirement": "required"}
+        ]
+      },
+      "review": {"status": "auto_accepted", "method": "rule", "policy_version": "annotations-v0"}
+    }
+  ],
+  "lca_cases": [],
+  "uscis_employer_years": [],
+  "funding_filings": [],
+  "tax_exempt_records": [],
+  "registry_records": [
+    {
+      "record_id": "reg_01JC32D88GHGPFWC3QMQ3BKH6M",
+      "registry": "fr_rna",
+      "jurisdiction": "FR",
+      "entity_number": "W691000001",
+      "name_as_registered": "Association Plumevive",
+      "legal_form_as_registered": "Association déclarée",
+      "registry_status": {"as_written": "Active", "normalized": "active"},
+      "registered_date": "2014-09",
+      "addresses": [
+        {
+          "lines": ["12 rue de l'Exemple"],
+          "locality": "Lyon",
+          "postal_code": "69002",
+          "country": "FR",
+          "address_role": "registered_office"
+        }
+      ],
+      "attribution": {
+        "status": "accepted",
+        "org_id": "org_01JWJ24K1CVDBBS9HXVG35GY5H",
+        "method": "exact_identifier",
+        "name_as_written": "Association Plumevive",
+        "identifiers_as_written": [{"scheme": "fr_rna", "value": "W691000001"}],
+        "review": {"status": "auto_accepted", "method": "rule", "policy_version": "links-v0"}
+      },
+      "provenance": {"source_id": "src_fr_rna", "retrieved_at": "2026-11-19T10:00:00Z", "source_record_key": "W691000001"},
+      "review": {"status": "auto_accepted", "method": "rule", "policy_version": "registry-load-v0"}
+    }
+  ],
+  "careers_page_checks": [
+    {
+      "check_id": "cpc_01JWJ24K1CVDBBS9HXVG35GY5H",
+      "org_id": "org_01JWJ24K1CVDBBS9HXVG35GY5H",
+      "url": "https://plumevive.example/benevolat",
+      "checked_at": "2026-11-26T09:00:00Z",
+      "domain_verified_for_org": true,
+      "page_kind": "specific_volunteer_listings",
+      "specific_listings_observed": 1,
+      "provenance": {
+        "source_id": "src_org_website",
+        "retrieved_at": "2026-11-26T09:00:00Z",
+        "source_url": "https://plumevive.example/benevolat"
+      },
+      "review": {"status": "auto_accepted", "method": "rule", "policy_version": "careers-v0"}
+    }
+  ],
+  "role_evidence": [
+    {
+      "role_evidence_id": "rol_01JYCF4HX17N854Q7D27604FY4",
+      "org_id": "org_01JWJ24K1CVDBBS9HXVG35GY5H",
+      "role_title": "Bénévole — accompagnement à la lecture (mercredi après-midi)",
+      "basis": {"record_type": "posting", "record_id": "post_01JVZFWJ648TNZD9FDRXA68TCZ"},
+      "engagement": {"category": "volunteer", "determined_by": "stated_volunteer"},
+      "specificity": {"is_specific_role": true, "pooled_or_evergreen": false},
+      "evidence_period": {"first_date": "2026-10-02", "last_date": "2026-11-26"},
+      "verification": {
+        "status": "verified",
+        "checks": {"source_authentic": true, "attribution_confirmed": true, "role_is_specific": true},
+        "review": {"status": "auto_accepted", "method": "rule", "policy_version": "roles-v0"}
+      }
+    },
+    {
+      "role_evidence_id": "rol_01JF2W6F868A0TP6D2VMREZG0B",
+      "org_id": "org_01JWJ24K1CVDBBS9HXVG35GY5H",
+      "role_title": "Bénévole — coordination des ateliers du samedi",
+      "basis": {"record_type": "posting", "record_id": "post_01JYYT2F3SEGQ7294DZMPX207N"},
+      "engagement": {"category": "volunteer", "determined_by": "stated_volunteer"},
+      "specificity": {"is_specific_role": true, "pooled_or_evergreen": false},
+      "evidence_period": {"first_date": "2026-06-15", "last_date": "2026-09-30"},
+      "verification": {
+        "status": "verified",
+        "checks": {"source_authentic": true, "attribution_confirmed": true, "role_is_specific": true},
+        "review": {
+          "status": "accepted",
+          "method": "human",
+          "reviewer_id": "rvw_q3x9",
+          "reviewed_at": "2026-06-16T10:00:00Z"
+        }
+      }
+    }
+  ],
+  "source_coverage": [
+    {
+      "coverage_id": "cov_01JAQ9YTVP6899JMGJH96WFA0J",
+      "org_id": "org_01JWJ24K1CVDBBS9HXVG35GY5H",
+      "source_id": "src_dol_lca",
+      "checked_at": "2026-11-19T12:00:00Z",
+      "outcome": "no_match_found",
+      "vintage": {"label": "LCA disclosure FY2020–FY2026 Q4", "from": "2019-10-01", "to": "2026-09-30"},
+      "match_method": "name search only (no US tax id)",
+      "note": "A foreign association with no US filings is expected; this is not evidence about sponsorship."
+    },
+    {
+      "coverage_id": "cov_01JADQAFJV3JFQD7YY03Q11R24",
+      "org_id": "org_01JWJ24K1CVDBBS9HXVG35GY5H",
+      "source_id": "src_uscis_h1b_hub",
+      "checked_at": "2026-11-19T12:00:00Z",
+      "outcome": "not_attempted"
+    },
+    {
+      "coverage_id": "cov_01JRRM2BDZZBEK8XQTGZK05Q83",
+      "org_id": "org_01JWJ24K1CVDBBS9HXVG35GY5H",
+      "source_id": "src_sec_form_d",
+      "checked_at": "2026-11-19T12:00:00Z",
+      "outcome": "not_applicable"
+    },
+    {
+      "coverage_id": "cov_01JKM55BMG50AHF8FJG9YKP1CG",
+      "org_id": "org_01JWJ24K1CVDBBS9HXVG35GY5H",
+      "source_id": "src_irs_eo_bmf",
+      "checked_at": "2026-11-19T12:00:00Z",
+      "outcome": "not_applicable",
+      "note": "Not a US organization."
+    },
+    {
+      "coverage_id": "cov_01JC32D88GHGPFWC3QMQ3BKH6M",
+      "org_id": "org_01JWJ24K1CVDBBS9HXVG35GY5H",
+      "source_id": "src_fr_rna",
+      "checked_at": "2026-11-19T10:00:00Z",
+      "outcome": "matched",
+      "vintage": {"label": "RNA extract 2026-11"},
+      "match_method": "RNA number"
+    },
+    {
+      "coverage_id": "cov_01J4H27QEBE1PNQRYZ0GA36BF5",
+      "org_id": "org_01JWJ24K1CVDBBS9HXVG35GY5H",
+      "source_id": "src_org_website",
+      "checked_at": "2026-11-26T09:00:00Z",
+      "outcome": "matched",
+      "vintage": {"label": "Weekly check of /benevolat"},
+      "match_method": "verified domain"
+    }
+  ],
+  "disputes": [],
+  "map_pins": [
+    {
+      "pin_id": "pin_01J2Z29BSE5D5JF7YCMZMM6WKF",
+      "site_id": "site_01J2Z29BSE5D5JF7YCMZMM6WKF",
+      "org_id": "org_01JWJ24K1CVDBBS9HXVG35GY5H",
+      "lat": 45.7578,
+      "lon": 4.832,
+      "precision": "street_address",
+      "profile_path": "/org/org_01JWJ24K1CVDBBS9HXVG35GY5H",
+      "establishing_evidence_kinds": ["official_location_listing"],
+      "label": "Association Plumevive · Bureau de Lyon",
+      "derived_at": "2026-11-28T00:00:00Z",
+      "policy_version": "pins-v0"
+    }
+  ],
+  "org_month_stats": [
+    {
+      "org_id": "org_01JWJ24K1CVDBBS9HXVG35GY5H",
+      "month": "2026-06",
+      "window_basis": "first_observed_in_month",
+      "counting_unit": "duplicate_cluster",
+      "postings_observed": 1,
+      "postings_usable_description": 1,
+      "ai_work": {
+        "builds_ai": 0,
+        "integrates_ai": 0,
+        "uses_ai": 0,
+        "no_ai_signal_observed": 1,
+        "insufficient_description": 0,
+        "unannotated": 0
+      },
+      "sponsorship_statements": {
+        "offers_sponsorship": 0,
+        "will_not_sponsor": 0,
+        "requires_existing_authorization": 0,
+        "mentions_visa_without_commitment": 0,
+        "no_statement_observed": 1,
+        "insufficient_description": 0,
+        "unannotated": 0
+      },
+      "derived_at": "2026-11-28T00:00:00Z",
+      "policy_version": "posting-stats-v0"
+    },
+    {
+      "org_id": "org_01JWJ24K1CVDBBS9HXVG35GY5H",
+      "month": "2026-10",
+      "window_basis": "first_observed_in_month",
+      "counting_unit": "duplicate_cluster",
+      "postings_observed": 1,
+      "postings_usable_description": 1,
+      "ai_work": {
+        "builds_ai": 0,
+        "integrates_ai": 0,
+        "uses_ai": 0,
+        "no_ai_signal_observed": 1,
+        "insufficient_description": 0,
+        "unannotated": 0
+      },
+      "sponsorship_statements": {
+        "offers_sponsorship": 0,
+        "will_not_sponsor": 0,
+        "requires_existing_authorization": 0,
+        "mentions_visa_without_commitment": 0,
+        "no_statement_observed": 1,
+        "insufficient_description": 0,
+        "unannotated": 0
+      },
+      "derived_at": "2026-11-28T00:00:00Z",
+      "policy_version": "posting-stats-v0"
+    }
+  ],
+  "org_search_summaries": [
+    {
+      "org_id": "org_01JWJ24K1CVDBBS9HXVG35GY5H",
+      "derived_at": "2026-11-28T00:00:00Z",
+      "policy_versions": {
+        "eligibility": "eligibility-v0",
+        "pins": "pins-v0",
+        "hiring_now": "hiring-now-v0",
+        "posting_stats": "posting-stats-v0"
+      },
+      "search_names": ["association plumevive", "plumevive"],
+      "filters": {
+        "organization_type": "nonprofit_organization",
+        "ownership": "nonprofit_no_owners",
+        "operating_status": "operating",
+        "headquarters_country": "FR",
+        "tax_status_codes": [],
+        "industry_codes": [],
+        "countries_with_sites": ["FR"],
+        "disputed_fields": []
+      },
+      "map": {"pin_ids": ["pin_01J2Z29BSE5D5JF7YCMZMM6WKF"]},
+      "jobs_eligibility": {
+        "in_default_results": true,
+        "paid": {"status": "no_verified_evidence", "role_evidence_ids": []},
+        "volunteer": {
+          "status": "verified_evidence",
+          "first_date": "2026-06-15",
+          "last_date": "2026-11-26",
+          "role_evidence_ids": ["rol_01JF2W6F868A0TP6D2VMREZG0B", "rol_01JYCF4HX17N854Q7D27604FY4"]
+        },
+        "unknown_compensation_roles": 0,
+        "unpaid_other_roles": 0
+      },
+      "hiring_now": {
+        "status": "open_qualifying_role_observed",
+        "as_of": "2026-11-28T00:00:00Z",
+        "open_paid_roles": 0,
+        "open_volunteer_roles": 1,
+        "open_unknown_compensation_roles": 0,
+        "max_days_since_seen": 14
+      },
+      "skills": {
+        "window_from": "2025-12",
+        "window_to": "2026-11",
+        "postings_with_skill_annotation": 1,
+        "top": [
+          {"scheme": "pipeline_ngram", "label": "accompagnement scolaire", "postings": 1},
+          {"scheme": "pipeline_ngram", "label": "lecture à voix haute", "postings": 1}
+        ]
+      },
+      "ai_work": {
+        "ever": {
+          "builds_ai": "not_observed_in_annotated_postings",
+          "integrates_ai": "not_observed_in_annotated_postings",
+          "uses_ai": "not_observed_in_annotated_postings"
+        },
+        "months": ["2026-06", "2026-10"]
+      },
+      "sponsorship": {
+        "job_ad_statements": {
+          "offers_sponsorship": 0,
+          "will_not_sponsor": 0,
+          "requires_existing_authorization": 0,
+          "mentions_visa_without_commitment": 0,
+          "no_statement_observed": 2,
+          "insufficient_description": 0
+        },
+        "dol_lca": {
+          "coverage": "no_match_found",
+          "counted_cases": 0,
+          "counted_positions": 0,
+          "other_status_cases": 0,
+          "fiscal_years": []
+        },
+        "uscis": {
+          "coverage": "not_checked",
+          "fiscal_years": [],
+          "initial_approvals": 0,
+          "initial_denials": 0,
+          "continuing_approvals": 0,
+          "continuing_denials": 0
+        }
+      },
+      "other_evidence": {"sec_form_d": "not_applicable", "irs_exempt_record": "not_applicable", "business_registry": "observed"},
+      "open_disputes": 0
+    }
+  ]
+}

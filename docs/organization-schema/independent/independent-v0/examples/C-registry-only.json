@@ -1,0 +1,652 @@
+{
+  "bundle_meta": {
+    "schema_version": "independent-v0",
+    "as_of": "2026-11-28T00:00:00Z",
+    "fictional": true,
+    "description": "C. Registry-only organization: Delaware LLC with a Form D, a generic careers page and one remote posting whose pay is not determinable. Out of default Jobs results; no pin."
+  },
+  "sources": [
+    {
+      "source_id": "src_dol_lca",
+      "name": "LCA disclosure data (H-1B, H-1B1, E-3)",
+      "publisher": "U.S. Department of Labor, Office of Foreign Labor Certification",
+      "url": "https://www.dol.gov/agencies/eta/foreign-labor/performance",
+      "evidence_class": "sponsorship_filing"
+    },
+    {
+      "source_id": "src_uscis_h1b_hub",
+      "name": "H-1B Employer Data Hub",
+      "publisher": "U.S. Citizenship and Immigration Services",
+      "url": "https://www.uscis.gov/tools/reports-and-studies/h-1b-employer-data-hub",
+      "evidence_class": "sponsorship_outcome"
+    },
+    {
+      "source_id": "src_sec_form_d",
+      "name": "Form D filings (EDGAR)",
+      "publisher": "U.S. Securities and Exchange Commission",
+      "url": "https://www.sec.gov/",
+      "evidence_class": "funding_filing"
+    },
+    {
+      "source_id": "src_irs_eo_bmf",
+      "name": "Exempt Organizations Business Master File",
+      "publisher": "Internal Revenue Service",
+      "url": "https://www.irs.gov/",
+      "evidence_class": "tax_registry"
+    },
+    {
+      "source_id": "src_us_de_registry",
+      "name": "Delaware entity search",
+      "publisher": "Delaware Division of Corporations",
+      "evidence_class": "corporate_registry"
+    },
+    {
+      "source_id": "src_org_website",
+      "name": "The organization's own website",
+      "evidence_class": "organization_self_published"
+    },
+    {
+      "source_id": "src_startup_board_example",
+      "name": "Startup job board (fictional)",
+      "evidence_class": "role_listing"
+    },
+    {
+      "source_id": "src_manual_review",
+      "name": "Dataset reviewer",
+      "evidence_class": "manual_review",
+      "notes": "A reviewer read a public page and recorded what it says."
+    }
+  ],
+  "organizations": [
+    {
+      "org_id": "org_01JD05FRDNCWCETH4RNHCZEJ8C",
+      "record_status": "active",
+      "display_name": "Tessivar Analytics",
+      "names": [{"name": "Tessivar Analytics LLC", "name_type": "legal"}],
+      "classification": {
+        "organization_type": {"status": "resolved", "basis_claim_ids": ["clm_01JD17ZFK0QZWHXMPAN7FG48Y5"], "value": "company"},
+        "legal_form": {
+          "status": "resolved",
+          "basis_claim_ids": ["clm_01J862D8074HYTAE5D11NSEKNP"],
+          "value": {"jurisdiction": "US-DE", "local_name": "limited liability company"}
+        },
+        "ownership": {
+          "status": "resolved",
+          "basis_claim_ids": ["clm_01JR1ARDF147X3B0TGD5C3QY14"],
+          "value": "privately_held"
+        },
+        "tax_status": {"status": "unknown", "basis_claim_ids": []},
+        "industry": {"status": "unknown", "basis_claim_ids": []},
+        "operating_status": {"status": "resolved", "basis_claim_ids": ["clm_01JBPF3S5CF13WW492Q76H9ZF1"], "value": "operating"},
+        "headquarters_country": {"status": "resolved", "basis_claim_ids": ["clm_01JMQ7NVA38MX5PDNBYWHKFK43"], "value": "US"}
+      },
+      "primary_domain": {
+        "status": "resolved",
+        "basis_claim_ids": ["clm_01JSX31FYC2YTHPVT900X2CCAQ"],
+        "value": "tessivar.example"
+      },
+      "created_at": "2026-11-25T09:00:00Z",
+      "updated_at": "2026-11-26T09:00:00Z",
+      "notes": "Form D's industry group is not an industry code, so industry stays unknown."
+    }
+  ],
+  "org_identifiers": [
+    {
+      "identifier_id": "idf_01JKDN4V081V9FRQGZJV4P90T5",
+      "org_id": "org_01JD05FRDNCWCETH4RNHCZEJ8C",
+      "scheme": "us_state_entity",
+      "value": "0000002",
+      "jurisdiction": "US-DE",
+      "status": "active",
+      "provenance": {
+        "source_id": "src_us_de_registry",
+        "retrieved_at": "2026-11-25T09:30:00Z",
+        "source_record_key": "0000002"
+      },
+      "review": {
+        "status": "accepted",
+        "method": "human",
+        "reviewer_id": "rvw_k7m2",
+        "reviewed_at": "2026-11-25T10:00:00Z"
+      }
+    },
+    {
+      "identifier_id": "idf_01JVEP5AG5NK13RRDTCHQNZSAZ",
+      "org_id": "org_01JD05FRDNCWCETH4RNHCZEJ8C",
+      "scheme": "us_sec_cik",
+      "value": "0009999901",
+      "status": "active",
+      "provenance": {
+        "source_id": "src_sec_form_d",
+        "retrieved_at": "2026-11-25T09:00:00Z",
+        "source_record_key": "0009999901-26-000001"
+      },
+      "review": {
+        "status": "accepted",
+        "method": "human",
+        "reviewer_id": "rvw_k7m2",
+        "reviewed_at": "2026-11-25T10:00:00Z"
+      }
+    },
+    {
+      "identifier_id": "idf_01JSX31FYC2YTHPVT900X2CCAQ",
+      "org_id": "org_01JD05FRDNCWCETH4RNHCZEJ8C",
+      "scheme": "web_domain",
+      "value": "tessivar.example",
+      "status": "active",
+      "provenance": {
+        "source_id": "src_manual_review",
+        "retrieved_at": "2026-11-25T10:00:00Z",
+        "source_url": "https://tessivar.example"
+      },
+      "review": {
+        "status": "accepted",
+        "method": "human",
+        "reviewer_id": "rvw_k7m2",
+        "reviewed_at": "2026-11-25T10:00:00Z"
+      }
+    }
+  ],
+  "org_relationships": [],
+  "attribute_claims": [
+    {
+      "claim_id": "clm_01JD17ZFK0QZWHXMPAN7FG48Y5",
+      "org_id": "org_01JD05FRDNCWCETH4RNHCZEJ8C",
+      "attribute": "organization_type",
+      "value": "company",
+      "provenance": {
+        "source_id": "src_manual_review",
+        "retrieved_at": "2026-11-25T10:00:00Z",
+        "source_url": "https://tessivar.example"
+      },
+      "review": {
+        "status": "accepted",
+        "method": "human",
+        "reviewer_id": "rvw_k7m2",
+        "reviewed_at": "2026-11-25T10:00:00Z"
+      }
+    },
+    {
+      "claim_id": "clm_01J862D8074HYTAE5D11NSEKNP",
+      "org_id": "org_01JD05FRDNCWCETH4RNHCZEJ8C",
+      "attribute": "legal_form",
+      "value": {"jurisdiction": "US-DE", "local_name": "limited liability company"},
+      "provenance": {
+        "source_id": "src_us_de_registry",
+        "retrieved_at": "2026-11-25T09:30:00Z",
+        "source_record_key": "0000002"
+      },
+      "review": {"status": "auto_accepted", "method": "rule", "policy_version": "claims-v0"},
+      "derived_from": {"record_type": "registry_record", "record_id": "reg_01JKDN4V081V9FRQGZJV4P90T5"}
+    },
+    {
+      "claim_id": "clm_01JR1ARDF147X3B0TGD5C3QY14",
+      "org_id": "org_01JD05FRDNCWCETH4RNHCZEJ8C",
+      "attribute": "ownership",
+      "value": "privately_held",
+      "provenance": {
+        "source_id": "src_sec_form_d",
+        "retrieved_at": "2026-11-25T09:00:00Z",
+        "source_record_key": "0009999901-26-000001"
+      },
+      "review": {
+        "status": "accepted",
+        "method": "human",
+        "reviewer_id": "rvw_k7m2",
+        "reviewed_at": "2026-11-25T10:00:00Z",
+        "note": "Private offering under Form D."
+      },
+      "derived_from": {"record_type": "funding_filing", "record_id": "fdg_01JS401RBJ25FHRCPEWKA5DWPB"}
+    },
+    {
+      "claim_id": "clm_01JBPF3S5CF13WW492Q76H9ZF1",
+      "org_id": "org_01JD05FRDNCWCETH4RNHCZEJ8C",
+      "attribute": "operating_status",
+      "value": "operating",
+      "provenance": {
+        "source_id": "src_us_de_registry",
+        "retrieved_at": "2026-11-25T09:30:00Z",
+        "source_record_key": "0000002"
+      },
+      "review": {"status": "auto_accepted", "method": "rule", "policy_version": "claims-v0"},
+      "derived_from": {"record_type": "registry_record", "record_id": "reg_01JKDN4V081V9FRQGZJV4P90T5"}
+    },
+    {
+      "claim_id": "clm_01JMQ7NVA38MX5PDNBYWHKFK43",
+      "org_id": "org_01JD05FRDNCWCETH4RNHCZEJ8C",
+      "attribute": "headquarters_country",
+      "value": "US",
+      "provenance": {
+        "source_id": "src_sec_form_d",
+        "retrieved_at": "2026-11-25T09:00:00Z",
+        "source_record_key": "0009999901-26-000001"
+      },
+      "review": {"status": "auto_accepted", "method": "rule", "policy_version": "claims-v0"},
+      "derived_from": {"record_type": "funding_filing", "record_id": "fdg_01JS401RBJ25FHRCPEWKA5DWPB"}
+    },
+    {
+      "claim_id": "clm_01JSX31FYC2YTHPVT900X2CCAQ",
+      "org_id": "org_01JD05FRDNCWCETH4RNHCZEJ8C",
+      "attribute": "primary_domain",
+      "value": "tessivar.example",
+      "provenance": {
+        "source_id": "src_manual_review",
+        "retrieved_at": "2026-11-25T10:00:00Z",
+        "source_url": "https://tessivar.example"
+      },
+      "review": {
+        "status": "accepted",
+        "method": "human",
+        "reviewer_id": "rvw_k7m2",
+        "reviewed_at": "2026-11-25T10:00:00Z"
+      }
+    }
+  ],
+  "sites": [
+    {
+      "site_id": "site_01JEVK3SDE3AFECAXH5AZ5DY23",
+      "org_id": "org_01JD05FRDNCWCETH4RNHCZEJ8C",
+      "site_name": "Cambridge (from Form D)",
+      "site_types": ["office"],
+      "address": {
+        "lines": ["1 Example Plaza", "Suite 400"],
+        "locality": "Cambridge",
+        "region": "MA",
+        "postal_code": "02142",
+        "country": "US",
+        "address_role": "physical_site"
+      },
+      "geocode": {
+        "lat": 42.3625,
+        "lon": -71.0843,
+        "precision": "street_address",
+        "method": "geocoder",
+        "geocoder": "example-geocoder",
+        "geocoded_at": "2026-11-25T10:10:00Z"
+      },
+      "verification": {
+        "status": "candidate",
+        "evidence": [
+          {
+            "evidence_kind": "regulatory_principal_office",
+            "record_ref": {"record_type": "funding_filing", "record_id": "fdg_01JS401RBJ25FHRCPEWKA5DWPB"},
+            "observed_at": "2026-11-25T09:00:00Z",
+            "address_precision": "street_address",
+            "note": "Principal place of business on Form D. Could be a coworking mailbox; needs an establishing source."
+          }
+        ],
+        "review": {"status": "unreviewed", "method": "none"}
+      },
+      "created_at": "2026-11-25T10:10:00Z"
+    }
+  ],
+  "postings": [
+    {
+      "posting_id": "post_01JJ0FWR4NZ3QV3SAHNPT9WNHJ",
+      "source_native": {"source_id": "src_startup_board_example", "external_id": "sjb-77120"},
+      "duplicate_cluster_id": "pcl_01JJ0FWR4NZ3QV3SAHNPT9WNHJ",
+      "attribution": {
+        "status": "accepted",
+        "org_id": "org_01JD05FRDNCWCETH4RNHCZEJ8C",
+        "method": "verified_domain",
+        "name_as_written": "Tessivar",
+        "review": {"status": "auto_accepted", "method": "rule", "policy_version": "links-v0"}
+      },
+      "title_as_written": "Founding Engineer",
+      "engagement_as_stated": {"category": "unknown", "determined_by": "not_determinable"},
+      "compensation": {"status": "not_stated"},
+      "employment_types": ["unknown"],
+      "description": {
+        "status": "usable",
+        "language": "en",
+        "char_count": 3629,
+        "snapshot_sha256": "d16e0a8a1d03ac51568a39db2b90e66ce87d32713bdc2f11a0e32bf15b1cd407"
+      },
+      "locations": [{"kind": "remote", "text_as_written": "Remote (US)", "country": "US", "remote_scope": ["US"]}],
+      "dates": {
+        "first_observed_at": "2026-11-09T17:00:00Z",
+        "last_observed_at": "2026-11-26T09:00:00Z",
+        "source_posted_date": "2026-11-09"
+      },
+      "provenance": {
+        "source_id": "src_startup_board_example",
+        "retrieved_at": "2026-11-26T09:00:00Z",
+        "source_record_key": "sjb-77120",
+        "source_date": "2026-11-09",
+        "content_sha256": "d16e0a8a1d03ac51568a39db2b90e66ce87d32713bdc2f11a0e32bf15b1cd407"
+      },
+      "review": {"status": "auto_accepted", "method": "rule", "policy_version": "postings-v0"}
+    }
+  ],
+  "posting_annotations": [
+    {
+      "annotation_id": "ann_01J244BBR4JHBEN0C541ARP4X2",
+      "posting_id": "post_01JJ0FWR4NZ3QV3SAHNPT9WNHJ",
+      "task": "ai_work",
+      "annotator": {"kind": "model", "name": "ai-work-classifier", "version": "prompt-v3"},
+      "annotated_at": "2026-11-27T08:00:00Z",
+      "result": {
+        "status": "ai_signal_observed",
+        "labels": ["integrates_ai"],
+        "evidence_spans": [{"start": 120, "end": 188}]
+      },
+      "review": {"status": "auto_accepted", "method": "model", "policy_version": "annotations-v0"},
+      "confidence": 0.8
+    },
+    {
+      "annotation_id": "ann_01JMWBW2NS1352J4YYCW7R8V20",
+      "posting_id": "post_01JJ0FWR4NZ3QV3SAHNPT9WNHJ",
+      "task": "sponsorship_statement",
+      "annotator": {"kind": "rule", "name": "sponsorship-phrase-rules", "version": "v0.3"},
+      "annotated_at": "2026-11-27T08:00:00Z",
+      "result": {"status": "no_statement_observed"},
+      "review": {"status": "auto_accepted", "method": "rule", "policy_version": "annotations-v0"}
+    },
+    {
+      "annotation_id": "ann_01JCG6AE0WGNN3F7TGF1YD2RR0",
+      "posting_id": "post_01JJ0FWR4NZ3QV3SAHNPT9WNHJ",
+      "task": "skills",
+      "annotator": {"kind": "rule", "name": "pipeline-ngram-skills", "version": "dp17-v1"},
+      "annotated_at": "2026-11-27T08:00:00Z",
+      "result": {
+        "mentions": [
+          {"scheme": "pipeline_ngram", "label": "python", "requirement": "required"},
+          {"scheme": "pipeline_ngram", "label": "large language models", "requirement": "required"}
+        ]
+      },
+      "review": {"status": "auto_accepted", "method": "rule", "policy_version": "annotations-v0"}
+    }
+  ],
+  "lca_cases": [],
+  "uscis_employer_years": [],
+  "funding_filings": [
+    {
+      "filing_id": "fdg_01JS401RBJ25FHRCPEWKA5DWPB",
+      "accession_number": "0009999901-26-000001",
+      "cik": "0009999901",
+      "form_type": "D",
+      "filed_date": "2026-06-15",
+      "issuer_as_filed": {
+        "name": "Tessivar Analytics LLC",
+        "entity_type": "Limited Liability Company",
+        "jurisdiction_of_incorporation": "DELAWARE",
+        "year_of_incorporation": "2025",
+        "address": {
+          "lines": ["1 Example Plaza", "Suite 400"],
+          "locality": "Cambridge",
+          "region": "MA",
+          "postal_code": "02142",
+          "country": "US",
+          "address_role": "principal_place_of_business"
+        }
+      },
+      "industry_group_as_filed": "Other Technology",
+      "offering": {
+        "total_offering_amount": 3000000,
+        "indefinite": false,
+        "total_amount_sold": 2500000,
+        "date_of_first_sale": "2026-05-30"
+      },
+      "attribution": {
+        "status": "accepted",
+        "org_id": "org_01JD05FRDNCWCETH4RNHCZEJ8C",
+        "method": "exact_identifier",
+        "name_as_written": "Tessivar Analytics LLC",
+        "identifiers_as_written": [{"scheme": "us_sec_cik", "value": "0009999901"}],
+        "review": {"status": "auto_accepted", "method": "rule", "policy_version": "links-v0"}
+      },
+      "provenance": {
+        "source_id": "src_sec_form_d",
+        "retrieved_at": "2026-11-25T09:00:00Z",
+        "source_record_key": "0009999901-26-000001",
+        "source_date": "2026-06-15"
+      },
+      "review": {"status": "auto_accepted", "method": "rule", "policy_version": "formd-load-v0"}
+    }
+  ],
+  "tax_exempt_records": [],
+  "registry_records": [
+    {
+      "record_id": "reg_01JKDN4V081V9FRQGZJV4P90T5",
+      "registry": "us_state_business_registry",
+      "jurisdiction": "US-DE",
+      "entity_number": "0000002",
+      "name_as_registered": "Tessivar Analytics LLC",
+      "legal_form_as_registered": "Limited Liability Company",
+      "registry_status": {"as_written": "Good Standing", "normalized": "active"},
+      "registered_date": "2025-08",
+      "addresses": [
+        {
+          "lines": ["1000 Example Agent Way"],
+          "locality": "Wilmington",
+          "region": "DE",
+          "postal_code": "19801",
+          "country": "US",
+          "address_role": "registered_agent"
+        }
+      ],
+      "attribution": {
+        "status": "accepted",
+        "org_id": "org_01JD05FRDNCWCETH4RNHCZEJ8C",
+        "method": "manual",
+        "name_as_written": "Tessivar Analytics LLC",
+        "review": {
+          "status": "accepted",
+          "method": "human",
+          "reviewer_id": "rvw_k7m2",
+          "reviewed_at": "2026-11-25T10:00:00Z"
+        }
+      },
+      "provenance": {
+        "source_id": "src_us_de_registry",
+        "retrieved_at": "2026-11-25T09:30:00Z",
+        "source_record_key": "0000002"
+      },
+      "review": {
+        "status": "accepted",
+        "method": "human",
+        "reviewer_id": "rvw_k7m2",
+        "reviewed_at": "2026-11-25T10:00:00Z"
+      }
+    }
+  ],
+  "careers_page_checks": [
+    {
+      "check_id": "cpc_01JD05FRDNCWCETH4RNHCZEJ8C",
+      "org_id": "org_01JD05FRDNCWCETH4RNHCZEJ8C",
+      "url": "https://tessivar.example/careers",
+      "checked_at": "2026-11-25T10:00:00Z",
+      "domain_verified_for_org": true,
+      "page_kind": "generic_hiring_statement",
+      "specific_listings_observed": 0,
+      "provenance": {
+        "source_id": "src_org_website",
+        "retrieved_at": "2026-11-25T10:00:00Z",
+        "source_url": "https://tessivar.example/careers"
+      },
+      "review": {
+        "status": "accepted",
+        "method": "human",
+        "reviewer_id": "rvw_k7m2",
+        "reviewed_at": "2026-11-25T10:00:00Z",
+        "note": "'We're always looking for exceptional people' with an email link; no roles."
+      }
+    }
+  ],
+  "role_evidence": [
+    {
+      "role_evidence_id": "rol_01JPMQTTWCPNGFNGWH8K1XR3CQ",
+      "org_id": "org_01JD05FRDNCWCETH4RNHCZEJ8C",
+      "role_title": "Founding Engineer",
+      "basis": {"record_type": "posting", "record_id": "post_01JJ0FWR4NZ3QV3SAHNPT9WNHJ"},
+      "engagement": {"category": "unknown", "determined_by": "not_determinable"},
+      "specificity": {"is_specific_role": true, "pooled_or_evergreen": false},
+      "evidence_period": {"first_date": "2026-11-09", "last_date": "2026-11-26"},
+      "verification": {
+        "status": "verified",
+        "checks": {"source_authentic": true, "attribution_confirmed": true, "role_is_specific": true},
+        "review": {"status": "auto_accepted", "method": "rule", "policy_version": "roles-v0"}
+      }
+    }
+  ],
+  "source_coverage": [
+    {
+      "coverage_id": "cov_01JABKZESR8KZ1J0XDSBHGS49F",
+      "org_id": "org_01JD05FRDNCWCETH4RNHCZEJ8C",
+      "source_id": "src_dol_lca",
+      "checked_at": "2026-11-25T11:00:00Z",
+      "outcome": "no_match_found",
+      "vintage": {"label": "LCA disclosure FY2020–FY2026 Q4", "from": "2019-10-01", "to": "2026-09-30"},
+      "match_method": "name + state"
+    },
+    {
+      "coverage_id": "cov_01JXN2WAQZ4XBDR00PXCHKQB3T",
+      "org_id": "org_01JD05FRDNCWCETH4RNHCZEJ8C",
+      "source_id": "src_uscis_h1b_hub",
+      "checked_at": "2026-11-25T11:00:00Z",
+      "outcome": "no_match_found",
+      "vintage": {"label": "Employer Data Hub FY2009–FY2025"},
+      "match_method": "name + city"
+    },
+    {
+      "coverage_id": "cov_01JK8MZ9GY7RCCXG2TB6SS8WDX",
+      "org_id": "org_01JD05FRDNCWCETH4RNHCZEJ8C",
+      "source_id": "src_sec_form_d",
+      "checked_at": "2026-11-25T09:00:00Z",
+      "outcome": "matched",
+      "vintage": {"label": "EDGAR Form D 2008–2026-11"},
+      "match_method": "CIK"
+    },
+    {
+      "coverage_id": "cov_01JP6MHVC7VDMATVHCDGXTRWPM",
+      "org_id": "org_01JD05FRDNCWCETH4RNHCZEJ8C",
+      "source_id": "src_irs_eo_bmf",
+      "checked_at": "2026-11-25T11:00:00Z",
+      "outcome": "not_applicable",
+      "note": "LLC, no exemption claimed."
+    },
+    {
+      "coverage_id": "cov_01JKDN4V081V9FRQGZJV4P90T5",
+      "org_id": "org_01JD05FRDNCWCETH4RNHCZEJ8C",
+      "source_id": "src_us_de_registry",
+      "checked_at": "2026-11-25T09:30:00Z",
+      "outcome": "matched",
+      "vintage": {"label": "Delaware entity search, 2026-11-25"},
+      "match_method": "entity number"
+    }
+  ],
+  "disputes": [],
+  "map_pins": [],
+  "org_month_stats": [
+    {
+      "org_id": "org_01JD05FRDNCWCETH4RNHCZEJ8C",
+      "month": "2026-11",
+      "window_basis": "first_observed_in_month",
+      "counting_unit": "duplicate_cluster",
+      "postings_observed": 1,
+      "postings_usable_description": 1,
+      "ai_work": {
+        "builds_ai": 0,
+        "integrates_ai": 1,
+        "uses_ai": 0,
+        "no_ai_signal_observed": 0,
+        "insufficient_description": 0,
+        "unannotated": 0
+      },
+      "sponsorship_statements": {
+        "offers_sponsorship": 0,
+        "will_not_sponsor": 0,
+        "requires_existing_authorization": 0,
+        "mentions_visa_without_commitment": 0,
+        "no_statement_observed": 1,
+        "insufficient_description": 0,
+        "unannotated": 0
+      },
+      "derived_at": "2026-11-28T00:00:00Z",
+      "policy_version": "posting-stats-v0"
+    }
+  ],
+  "org_search_summaries": [
+    {
+      "org_id": "org_01JD05FRDNCWCETH4RNHCZEJ8C",
+      "derived_at": "2026-11-28T00:00:00Z",
+      "policy_versions": {
+        "eligibility": "eligibility-v0",
+        "pins": "pins-v0",
+        "hiring_now": "hiring-now-v0",
+        "posting_stats": "posting-stats-v0"
+      },
+      "search_names": ["tessivar analytics"],
+      "filters": {
+        "organization_type": "company",
+        "ownership": "privately_held",
+        "operating_status": "operating",
+        "headquarters_country": "US",
+        "tax_status_codes": [],
+        "industry_codes": [],
+        "countries_with_sites": [],
+        "disputed_fields": []
+      },
+      "map": {"pin_ids": []},
+      "jobs_eligibility": {
+        "in_default_results": false,
+        "paid": {"status": "no_verified_evidence", "role_evidence_ids": []},
+        "volunteer": {"status": "no_verified_evidence", "role_evidence_ids": []},
+        "unknown_compensation_roles": 1,
+        "unpaid_other_roles": 0
+      },
+      "hiring_now": {
+        "status": "no_open_qualifying_role_observed",
+        "as_of": "2026-11-28T00:00:00Z",
+        "open_paid_roles": 0,
+        "open_volunteer_roles": 0,
+        "open_unknown_compensation_roles": 1,
+        "max_days_since_seen": 14
+      },
+      "skills": {
+        "window_from": "2025-12",
+        "window_to": "2026-11",
+        "postings_with_skill_annotation": 1,
+        "top": [
+          {"scheme": "pipeline_ngram", "label": "large language models", "postings": 1},
+          {"scheme": "pipeline_ngram", "label": "python", "postings": 1}
+        ]
+      },
+      "ai_work": {
+        "ever": {
+          "builds_ai": "not_observed_in_annotated_postings",
+          "integrates_ai": "observed",
+          "uses_ai": "not_observed_in_annotated_postings"
+        },
+        "months": ["2026-11"]
+      },
+      "sponsorship": {
+        "job_ad_statements": {
+          "offers_sponsorship": 0,
+          "will_not_sponsor": 0,
+          "requires_existing_authorization": 0,
+          "mentions_visa_without_commitment": 0,
+          "no_statement_observed": 1,
+          "insufficient_description": 0
+        },
+        "dol_lca": {
+          "coverage": "no_match_found",
+          "counted_cases": 0,
+          "counted_positions": 0,
+          "other_status_cases": 0,
+          "fiscal_years": []
+        },
+        "uscis": {
+          "coverage": "no_match_found",
+          "fiscal_years": [],
+          "initial_approvals": 0,
+          "initial_denials": 0,
+          "continuing_approvals": 0,
+          "continuing_denials": 0
+        }
+      },
+      "other_evidence": {"sec_form_d": "observed", "irs_exempt_record": "not_applicable", "business_registry": "observed"},
+      "open_disputes": 0
+    }
+  ]
+}

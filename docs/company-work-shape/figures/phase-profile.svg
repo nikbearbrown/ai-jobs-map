@@ -1,0 +1,51 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="553" viewBox="0 0 900 553" font-family="system-ui, sans-serif" role="img" aria-labelledby="title desc">
+<title id="title">Advertised duties across six work phases</title><desc id="desc">Share of diagnostic duty units; multiple phases split one unit. See the adjacent pilot JSON for exact values.</desc>
+<rect width="100%" height="100%" fill="#fff"/>
+<text x="24" y="36" font-size="24" font-weight="bold">Advertised duties across six work phases</text>
+<text x="24" y="64" font-size="14">Share of diagnostic duty units; multiple phases split one unit.</text>
+<text x="24" y="94" fill="#215691">Form Energy</text>
+<text x="284" y="94" fill="#ad4c31">HubSpot</text>
+<text x="544" y="94" fill="#2e7256">Cloudflare</text>
+<text x="24" y="140" font-size="14">Understand</text>
+<rect x="185" y="120" width="113.09" height="11" fill="#215691"/>
+<text x="303.09" y="130" font-size="11">7.6% (81.233/1074)</text>
+<rect x="185" y="136" width="291.80" height="11" fill="#ad4c31"/>
+<text x="481.80" y="146" font-size="11">19.5% (37.667/193)</text>
+<rect x="185" y="152" width="166.58" height="11" fill="#2e7256"/>
+<text x="356.58" y="162" font-size="11">11.1% (350.617/3147)</text>
+<text x="24" y="208" font-size="14">Plan</text>
+<rect x="185" y="188" width="285.71" height="11" fill="#215691"/>
+<text x="475.71" y="198" font-size="11">19.1% (205.233/1074)</text>
+<rect x="185" y="204" width="81.34" height="11" fill="#ad4c31"/>
+<text x="271.34" y="214" font-size="11">5.4% (10.5/193)</text>
+<rect x="185" y="220" width="286.50" height="11" fill="#2e7256"/>
+<text x="476.50" y="230" font-size="11">19.2% (603.033/3147)</text>
+<text x="24" y="276" font-size="14">Produce</text>
+<rect x="185" y="256" width="283.51" height="11" fill="#215691"/>
+<text x="473.51" y="266" font-size="11">19.0% (203.65/1074)</text>
+<rect x="185" y="272" width="510.00" height="11" fill="#ad4c31"/>
+<text x="700.00" y="282" font-size="11">34.1% (65.833/193)</text>
+<rect x="185" y="288" width="418.03" height="11" fill="#2e7256"/>
+<text x="608.03" y="298" font-size="11">28.0% (879.867/3147)</text>
+<text x="24" y="344" font-size="14">Check</text>
+<rect x="185" y="324" width="249.63" height="11" fill="#215691"/>
+<text x="439.63" y="334" font-size="11">16.7% (179.317/1074)</text>
+<rect x="185" y="340" width="136.86" height="11" fill="#ad4c31"/>
+<text x="326.86" y="350" font-size="11">9.2% (17.667/193)</text>
+<rect x="185" y="356" width="71.84" height="11" fill="#2e7256"/>
+<text x="261.84" y="366" font-size="11">4.8% (151.2/3147)</text>
+<text x="24" y="412" font-size="14">Sustain</text>
+<rect x="185" y="392" width="326.57" height="11" fill="#215691"/>
+<text x="516.57" y="402" font-size="11">21.8% (234.583/1074)</text>
+<rect x="185" y="408" width="121.37" height="11" fill="#ad4c31"/>
+<text x="311.37" y="418" font-size="11">8.1% (15.667/193)</text>
+<rect x="185" y="424" width="261.74" height="11" fill="#2e7256"/>
+<text x="451.74" y="434" font-size="11">17.5% (550.917/3147)</text>
+<text x="24" y="480" font-size="14">Coordinate</text>
+<rect x="185" y="460" width="236.64" height="11" fill="#215691"/>
+<text x="426.64" y="470" font-size="11">15.8% (169.983/1074)</text>
+<rect x="185" y="476" width="353.78" height="11" fill="#ad4c31"/>
+<text x="543.78" y="486" font-size="11">23.7% (45.667/193)</text>
+<rect x="185" y="492" width="290.46" height="11" fill="#2e7256"/>
+<text x="480.46" y="502" font-size="11">19.4% (611.367/3147)</text>
+</svg>

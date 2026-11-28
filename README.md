@@ -12,6 +12,7 @@ The data and the paper behind the AI jobs map: which organizations hire for AI, 
 
 - [Rough dataset manuscript](paper/dataset-manuscript.md) describes what is annotated, with counts from the public directory and the archived employer pipeline.
 - [Organization schema proposal](docs/organization-schema/README.md) defines company profiles, sites, evidence and eligibility for paid or volunteer work.
+- [Company work-shape pilot](docs/company-work-shape/README.md) joins three verified employer boards to operating-site evidence and shows initial phase and tool charts.
 - [Data inventory](paper/data-inventory.md) links the actual public downloads and identifies the local-only employer outputs.
 - [Earlier methods draft](paper/manuscript.md) describes planned model validation and multiverse analysis. It does not report human ratings or model results.
 

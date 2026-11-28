@@ -1,0 +1,1495 @@
+{
+  "bundle_meta": {
+    "schema_version": "independent-v0",
+    "as_of": "2026-11-28T00:00:00Z",
+    "fictional": true,
+    "description": "A. Multi-site employer with paid roles, H-1B filings, a city-only posting, a remote posting, a disputed industry code and a merged duplicate."
+  },
+  "sources": [
+    {
+      "source_id": "src_dol_lca",
+      "name": "LCA disclosure data (H-1B, H-1B1, E-3)",
+      "publisher": "U.S. Department of Labor, Office of Foreign Labor Certification",
+      "url": "https://www.dol.gov/agencies/eta/foreign-labor/performance",
+      "evidence_class": "sponsorship_filing"
+    },
+    {
+      "source_id": "src_uscis_h1b_hub",
+      "name": "H-1B Employer Data Hub",
+      "publisher": "U.S. Citizenship and Immigration Services",
+      "url": "https://www.uscis.gov/tools/reports-and-studies/h-1b-employer-data-hub",
+      "evidence_class": "sponsorship_outcome"
+    },
+    {
+      "source_id": "src_sec_form_d",
+      "name": "Form D filings (EDGAR)",
+      "publisher": "U.S. Securities and Exchange Commission",
+      "url": "https://www.sec.gov/",
+      "evidence_class": "funding_filing"
+    },
+    {
+      "source_id": "src_irs_eo_bmf",
+      "name": "Exempt Organizations Business Master File",
+      "publisher": "Internal Revenue Service",
+      "url": "https://www.irs.gov/",
+      "evidence_class": "tax_registry"
+    },
+    {
+      "source_id": "src_us_de_registry",
+      "name": "Delaware entity search",
+      "publisher": "Delaware Division of Corporations",
+      "evidence_class": "corporate_registry"
+    },
+    {
+      "source_id": "src_ats_greenhouse",
+      "name": "Greenhouse job boards",
+      "publisher": "Greenhouse",
+      "evidence_class": "role_listing"
+    },
+    {
+      "source_id": "src_org_website",
+      "name": "The organization's own website",
+      "evidence_class": "organization_self_published"
+    },
+    {
+      "source_id": "src_manual_review",
+      "name": "Dataset reviewer",
+      "evidence_class": "manual_review",
+      "notes": "A reviewer read a public page and recorded what it says."
+    }
+  ],
+  "organizations": [
+    {
+      "org_id": "org_01JXZQZ8G2HTRWXE8PA5ZKGESN",
+      "record_status": "active",
+      "display_name": "Quorvane Robotics",
+      "names": [
+        {"name": "Quorvane Robotics, Inc.", "name_type": "legal"},
+        {"name": "Quorvane", "name_type": "trade"},
+        {"name": "QUORVANE ROBOTICS INC", "name_type": "as_filed_variant"}
+      ],
+      "classification": {
+        "organization_type": {"status": "resolved", "basis_claim_ids": ["clm_01JD3E2Q8TC5RRVNS1K5ZQ692Z"], "value": "company"},
+        "legal_form": {
+          "status": "resolved",
+          "basis_claim_ids": ["clm_01JTXX5VMBXNNWR85ME0SQ70Z5"],
+          "value": {"jurisdiction": "US-DE", "local_name": "corporation"}
+        },
+        "ownership": {
+          "status": "resolved",
+          "basis_claim_ids": ["clm_01JFKB4SZDBCHKJEH3JJH2BZB2"],
+          "value": "privately_held"
+        },
+        "tax_status": {
+          "status": "resolved",
+          "basis_claim_ids": ["clm_01JZ9GM516JWR188NV523ERM7W"],
+          "values": [
+            {
+              "jurisdiction": "US",
+              "scheme": "us_federal_income_tax",
+              "code": "taxable",
+              "label": "Taxable business corporation"
+            }
+          ]
+        },
+        "industry": {
+          "status": "disputed",
+          "basis_claim_ids": ["clm_01J6EKMFKAFDWTF7DE7YME99A3", "clm_01JHXEE84W04XTFA82PCAKY1SA"],
+          "values": [
+            {
+              "scheme": "naics_2022",
+              "code": "541715",
+              "label": "R&D in the physical, engineering and life sciences",
+              "role": "primary"
+            },
+            {
+              "scheme": "naics_2022",
+              "code": "33",
+              "label": "Manufacturing (sector, as published)",
+              "role": "primary"
+            }
+          ]
+        },
+        "operating_status": {"status": "resolved", "basis_claim_ids": ["clm_01JJSMQACTW32E3B7J7DYBTK62"], "value": "operating"},
+        "headquarters_country": {"status": "resolved", "basis_claim_ids": ["clm_01JY8JH1J7J4PN1NSXYYC0V9QT"], "value": "US"}
+      },
+      "primary_domain": {
+        "status": "resolved",
+        "basis_claim_ids": ["clm_01J7NQMHV5P207HWKAV59YB941"],
+        "value": "quorvane.example"
+      },
+      "created_at": "2026-09-14T10:00:00Z",
+      "updated_at": "2026-11-27T06:00:00Z"
+    },
+    {
+      "org_id": "org_01JMSR8MNBSZQQF9N25V9EP07T",
+      "record_status": "merged",
+      "merged_into_org_id": "org_01JXZQZ8G2HTRWXE8PA5ZKGESN",
+      "display_name": "QUORVANE ROBOTICS INC",
+      "created_at": "2026-10-02T09:00:00Z",
+      "updated_at": "2026-10-03T11:00:00Z",
+      "notes": "Minted from the USCIS hub load before the name match was reviewed; merged 2026-10-03. Kept so old links redirect."
+    }
+  ],
+  "org_identifiers": [
+    {
+      "identifier_id": "idf_01JAFBB9W1XRH10C8P8DWCPJBG",
+      "org_id": "org_01JXZQZ8G2HTRWXE8PA5ZKGESN",
+      "scheme": "us_ein",
+      "value": "00-1234567",
+      "status": "active",
+      "provenance": {
+        "source_id": "src_dol_lca",
+        "retrieved_at": "2026-10-02T09:00:00Z",
+        "source_record_key": "I-200-25087-000001"
+      },
+      "review": {
+        "status": "accepted",
+        "method": "human",
+        "reviewer_id": "rvw_k7m2",
+        "reviewed_at": "2026-10-03T11:00:00Z",
+        "note": "FEIN on LCA filings; employer address matches HQ."
+      }
+    },
+    {
+      "identifier_id": "idf_01JS6WDXVCDM2FFA4JM8PMPD3H",
+      "org_id": "org_01JXZQZ8G2HTRWXE8PA5ZKGESN",
+      "scheme": "us_state_entity",
+      "value": "0000001",
+      "jurisdiction": "US-DE",
+      "status": "active",
+      "provenance": {
+        "source_id": "src_us_de_registry",
+        "retrieved_at": "2026-11-20T14:40:00Z",
+        "source_record_key": "0000001"
+      },
+      "review": {
+        "status": "accepted",
+        "method": "human",
+        "reviewer_id": "rvw_k7m2",
+        "reviewed_at": "2026-11-20T15:00:00Z"
+      }
+    },
+    {
+      "identifier_id": "idf_01J7NQMHV5P207HWKAV59YB941",
+      "org_id": "org_01JXZQZ8G2HTRWXE8PA5ZKGESN",
+      "scheme": "web_domain",
+      "value": "quorvane.example",
+      "status": "active",
+      "provenance": {
+        "source_id": "src_manual_review",
+        "retrieved_at": "2026-11-20T15:00:00Z",
+        "source_url": "https://quorvane.example"
+      },
+      "review": {
+        "status": "accepted",
+        "method": "human",
+        "reviewer_id": "rvw_k7m2",
+        "reviewed_at": "2026-11-20T15:00:00Z"
+      }
+    },
+    {
+      "identifier_id": "idf_01JFEZVXEX91HXZZN1P62FE22V",
+      "org_id": "org_01JXZQZ8G2HTRWXE8PA5ZKGESN",
+      "scheme": "ats_board",
+      "value": "greenhouse:quorvane",
+      "status": "active",
+      "provenance": {
+        "source_id": "src_ats_greenhouse",
+        "retrieved_at": "2026-11-20T15:00:00Z",
+        "source_url": "https://quorvane.example/careers"
+      },
+      "review": {
+        "status": "accepted",
+        "method": "human",
+        "reviewer_id": "rvw_k7m2",
+        "reviewed_at": "2026-11-20T15:00:00Z",
+        "note": "Careers page on the verified domain embeds this board."
+      }
+    }
+  ],
+  "org_relationships": [],
+  "attribute_claims": [
+    {
+      "claim_id": "clm_01JD3E2Q8TC5RRVNS1K5ZQ692Z",
+      "org_id": "org_01JXZQZ8G2HTRWXE8PA5ZKGESN",
+      "attribute": "organization_type",
+      "value": "company",
+      "provenance": {
+        "source_id": "src_manual_review",
+        "retrieved_at": "2026-11-20T15:00:00Z",
+        "source_url": "https://quorvane.example/about"
+      },
+      "review": {
+        "status": "accepted",
+        "method": "human",
+        "reviewer_id": "rvw_k7m2",
+        "reviewed_at": "2026-11-20T15:00:00Z"
+      }
+    },
+    {
+      "claim_id": "clm_01JTXX5VMBXNNWR85ME0SQ70Z5",
+      "org_id": "org_01JXZQZ8G2HTRWXE8PA5ZKGESN",
+      "attribute": "legal_form",
+      "value": {"jurisdiction": "US-DE", "local_name": "corporation"},
+      "provenance": {
+        "source_id": "src_us_de_registry",
+        "retrieved_at": "2026-11-20T14:40:00Z",
+        "source_record_key": "0000001"
+      },
+      "review": {"status": "auto_accepted", "method": "rule", "policy_version": "claims-v0"},
+      "derived_from": {"record_type": "registry_record", "record_id": "reg_01JS6WDXVCDM2FFA4JM8PMPD3H"}
+    },
+    {
+      "claim_id": "clm_01JFKB4SZDBCHKJEH3JJH2BZB2",
+      "org_id": "org_01JXZQZ8G2HTRWXE8PA5ZKGESN",
+      "attribute": "ownership",
+      "value": "privately_held",
+      "provenance": {
+        "source_id": "src_manual_review",
+        "retrieved_at": "2026-11-20T15:00:00Z",
+        "source_url": "https://quorvane.example/about"
+      },
+      "review": {
+        "status": "accepted",
+        "method": "human",
+        "reviewer_id": "rvw_k7m2",
+        "reviewed_at": "2026-11-20T15:00:00Z",
+        "note": "About page says venture-backed; no listing found."
+      }
+    },
+    {
+      "claim_id": "clm_01JZ9GM516JWR188NV523ERM7W",
+      "org_id": "org_01JXZQZ8G2HTRWXE8PA5ZKGESN",
+      "attribute": "tax_status",
+      "value": {
+        "jurisdiction": "US",
+        "scheme": "us_federal_income_tax",
+        "code": "taxable",
+        "label": "Taxable business corporation"
+      },
+      "provenance": {
+        "source_id": "src_manual_review",
+        "retrieved_at": "2026-11-20T15:00:00Z",
+        "source_record_key": "legal-form-inference"
+      },
+      "review": {
+        "status": "accepted",
+        "method": "human",
+        "reviewer_id": "rvw_k7m2",
+        "reviewed_at": "2026-11-20T15:00:00Z",
+        "note": "Follows from legal form; no exempt record sought."
+      }
+    },
+    {
+      "claim_id": "clm_01J6EKMFKAFDWTF7DE7YME99A3",
+      "org_id": "org_01JXZQZ8G2HTRWXE8PA5ZKGESN",
+      "attribute": "industry",
+      "value": {
+        "scheme": "naics_2022",
+        "code": "541715",
+        "label": "R&D in the physical, engineering and life sciences",
+        "role": "primary"
+      },
+      "provenance": {
+        "source_id": "src_dol_lca",
+        "retrieved_at": "2026-10-02T09:00:00Z",
+        "source_record_key": "I-200-25087-000001",
+        "data_vintage": "LCA disclosure FY2025 Q3"
+      },
+      "review": {"status": "disputed", "method": "rule", "dispute_id": "dsp_01JSEQ3FBQMNH14HSRYTQB669H"},
+      "derived_from": {"record_type": "lca_case", "record_id": "lca_I-200-25087-000001"}
+    },
+    {
+      "claim_id": "clm_01JHXEE84W04XTFA82PCAKY1SA",
+      "org_id": "org_01JXZQZ8G2HTRWXE8PA5ZKGESN",
+      "attribute": "industry",
+      "value": {
+        "scheme": "naics_2022",
+        "code": "33",
+        "label": "Manufacturing (sector, as published)",
+        "role": "primary"
+      },
+      "provenance": {
+        "source_id": "src_uscis_h1b_hub",
+        "retrieved_at": "2026-10-02T09:00:00Z",
+        "source_record_key": "FY2025:QUORVANE ROBOTICS INC:MA"
+      },
+      "review": {"status": "disputed", "method": "rule", "dispute_id": "dsp_01JSEQ3FBQMNH14HSRYTQB669H"},
+      "derived_from": {"record_type": "uscis_employer_year", "record_id": "uhy_01JZWBXDDNRSKQT5XBB1NT70E8"}
+    },
+    {
+      "claim_id": "clm_01JJSMQACTW32E3B7J7DYBTK62",
+      "org_id": "org_01JXZQZ8G2HTRWXE8PA5ZKGESN",
+      "attribute": "operating_status",
+      "value": "operating",
+      "provenance": {
+        "source_id": "src_org_website",
+        "retrieved_at": "2026-11-27T06:00:00Z",
+        "source_url": "https://quorvane.example/careers"
+      },
+      "review": {"status": "auto_accepted", "method": "rule", "policy_version": "claims-v0"},
+      "derived_from": {"record_type": "careers_page_check", "record_id": "cpc_01JXZQZ8G2HTRWXE8PA5ZKGESN"}
+    },
+    {
+      "claim_id": "clm_01JY8JH1J7J4PN1NSXYYC0V9QT",
+      "org_id": "org_01JXZQZ8G2HTRWXE8PA5ZKGESN",
+      "attribute": "headquarters_country",
+      "value": "US",
+      "provenance": {
+        "source_id": "src_manual_review",
+        "retrieved_at": "2026-11-20T15:00:00Z",
+        "source_url": "https://quorvane.example/locations"
+      },
+      "review": {
+        "status": "accepted",
+        "method": "human",
+        "reviewer_id": "rvw_k7m2",
+        "reviewed_at": "2026-11-20T15:00:00Z"
+      }
+    },
+    {
+      "claim_id": "clm_01J7NQMHV5P207HWKAV59YB941",
+      "org_id": "org_01JXZQZ8G2HTRWXE8PA5ZKGESN",
+      "attribute": "primary_domain",
+      "value": "quorvane.example",
+      "provenance": {
+        "source_id": "src_manual_review",
+        "retrieved_at": "2026-11-20T15:00:00Z",
+        "source_url": "https://quorvane.example"
+      },
+      "review": {
+        "status": "accepted",
+        "method": "human",
+        "reviewer_id": "rvw_k7m2",
+        "reviewed_at": "2026-11-20T15:00:00Z"
+      }
+    }
+  ],
+  "sites": [
+    {
+      "site_id": "site_01JZ35VN3HQMH4ZN7QQ7J15ZH4",
+      "org_id": "org_01JXZQZ8G2HTRWXE8PA5ZKGESN",
+      "site_name": "Boston headquarters",
+      "site_types": ["headquarters", "office"],
+      "address": {
+        "lines": ["100 Example Wharf"],
+        "locality": "Boston",
+        "region": "MA",
+        "postal_code": "02210",
+        "country": "US",
+        "address_role": "physical_site"
+      },
+      "geocode": {
+        "lat": 42.3486,
+        "lon": -71.0405,
+        "precision": "street_address",
+        "method": "geocoder",
+        "geocoder": "example-geocoder",
+        "geocoded_at": "2026-11-20T15:10:00Z"
+      },
+      "verification": {
+        "status": "verified",
+        "evidence": [
+          {
+            "evidence_kind": "official_location_listing",
+            "url": "https://quorvane.example/locations",
+            "observed_at": "2026-11-20T15:00:00Z",
+            "address_precision": "street_address"
+          },
+          {
+            "evidence_kind": "regulatory_principal_office",
+            "record_ref": {"record_type": "lca_case", "record_id": "lca_I-200-25087-000001"},
+            "observed_at": "2026-10-02T09:00:00Z",
+            "address_precision": "street_address",
+            "note": "Employer address on the LCA, not its worksite."
+          }
+        ],
+        "review": {
+          "status": "accepted",
+          "method": "human",
+          "reviewer_id": "rvw_k7m2",
+          "reviewed_at": "2026-11-20T15:20:00Z"
+        }
+      },
+      "created_at": "2026-11-20T15:20:00Z"
+    },
+    {
+      "site_id": "site_01JY9NJ0GYDJCB8HGMRKQ8KD9F",
+      "org_id": "org_01JXZQZ8G2HTRWXE8PA5ZKGESN",
+      "site_name": "Pittsburgh perception lab",
+      "site_types": ["research_lab"],
+      "address": {
+        "lines": ["200 Example Avenue"],
+        "locality": "Pittsburgh",
+        "region": "PA",
+        "postal_code": "15213",
+        "country": "US",
+        "address_role": "physical_site"
+      },
+      "geocode": {
+        "lat": 40.4443,
+        "lon": -79.9532,
+        "precision": "street_address",
+        "method": "geocoder",
+        "geocoder": "example-geocoder",
+        "geocoded_at": "2026-11-20T15:10:00Z"
+      },
+      "verification": {
+        "status": "verified",
+        "evidence": [
+          {
+            "evidence_kind": "official_location_listing",
+            "url": "https://quorvane.example/locations",
+            "observed_at": "2026-11-20T15:00:00Z",
+            "address_precision": "street_address"
+          },
+          {
+            "evidence_kind": "job_posting_street_address",
+            "record_ref": {"record_type": "posting", "record_id": "post_01JEP8J8QKCF2V75J1ADSXNX85"},
+            "observed_at": "2026-11-05T15:00:00Z",
+            "address_precision": "street_address"
+          }
+        ],
+        "review": {"status": "auto_accepted", "method": "rule", "policy_version": "sites-v0"}
+      },
+      "created_at": "2026-11-20T15:20:00Z"
+    }
+  ],
+  "postings": [
+    {
+      "posting_id": "post_01JPM5XA24VVBBMZXAPW17AM71",
+      "source_native": {"source_id": "src_ats_greenhouse", "external_id": "4410021"},
+      "duplicate_cluster_id": "pcl_01JPM5XA24VVBBMZXAPW17AM71",
+      "attribution": {
+        "status": "accepted",
+        "org_id": "org_01JXZQZ8G2HTRWXE8PA5ZKGESN",
+        "method": "ats_board_owner",
+        "name_as_written": "Quorvane",
+        "review": {"status": "auto_accepted", "method": "rule", "policy_version": "links-v0"}
+      },
+      "title_as_written": "Senior Robotics Software Engineer",
+      "engagement_as_stated": {"category": "paid", "determined_by": "stated_pay"},
+      "compensation": {"status": "stated", "min": 165000, "max": 195000, "currency": "USD", "period": "year"},
+      "employment_types": ["full_time"],
+      "description": {
+        "status": "usable",
+        "language": "en",
+        "char_count": 4221,
+        "snapshot_sha256": "14ace1521e248f391d446f3e61cc12616055219e95426f392c7d5c7c353f4f63"
+      },
+      "locations": [
+        {
+          "kind": "locality",
+          "text_as_written": "Boston, MA",
+          "locality": "Boston",
+          "region": "MA",
+          "country": "US"
+        }
+      ],
+      "dates": {
+        "first_observed_at": "2026-11-03T14:00:00Z",
+        "last_observed_at": "2026-11-27T06:00:00Z",
+        "source_posted_date": "2026-11-03"
+      },
+      "provenance": {
+        "source_id": "src_ats_greenhouse",
+        "retrieved_at": "2026-11-27T06:00:00Z",
+        "source_record_key": "4410021",
+        "source_date": "2026-11-03",
+        "content_sha256": "14ace1521e248f391d446f3e61cc12616055219e95426f392c7d5c7c353f4f63"
+      },
+      "review": {"status": "auto_accepted", "method": "rule", "policy_version": "postings-v0"}
+    },
+    {
+      "posting_id": "post_01JEP8J8QKCF2V75J1ADSXNX85",
+      "source_native": {"source_id": "src_ats_greenhouse", "external_id": "4410388"},
+      "duplicate_cluster_id": "pcl_01JEP8J8QKCF2V75J1ADSXNX85",
+      "attribution": {
+        "status": "accepted",
+        "org_id": "org_01JXZQZ8G2HTRWXE8PA5ZKGESN",
+        "method": "ats_board_owner",
+        "name_as_written": "Quorvane",
+        "review": {"status": "auto_accepted", "method": "rule", "policy_version": "links-v0"}
+      },
+      "title_as_written": "Machine Learning Engineer, Perception",
+      "engagement_as_stated": {"category": "paid", "determined_by": "stated_pay"},
+      "compensation": {"status": "stated", "min": 150000, "max": 185000, "currency": "USD", "period": "year"},
+      "employment_types": ["full_time"],
+      "description": {
+        "status": "usable",
+        "language": "en",
+        "char_count": 4369,
+        "snapshot_sha256": "e15f39e03d626c8da80c2dd9e2de06efc58380094f452d8236e4f4cb4f0cd25b"
+      },
+      "locations": [
+        {
+          "kind": "street_address",
+          "text_as_written": "200 Example Avenue, Pittsburgh, PA 15213",
+          "address": {
+            "lines": ["200 Example Avenue"],
+            "locality": "Pittsburgh",
+            "region": "PA",
+            "postal_code": "15213",
+            "country": "US",
+            "address_role": "physical_site"
+          },
+          "geocode": {
+            "lat": 40.4443,
+            "lon": -79.9532,
+            "precision": "street_address",
+            "method": "geocoder",
+            "geocoder": "example-geocoder",
+            "geocoded_at": "2026-11-05T15:00:00Z"
+          }
+        }
+      ],
+      "dates": {
+        "first_observed_at": "2026-11-05T15:00:00Z",
+        "last_observed_at": "2026-11-27T06:00:00Z",
+        "source_posted_date": "2026-11-05"
+      },
+      "provenance": {
+        "source_id": "src_ats_greenhouse",
+        "retrieved_at": "2026-11-27T06:00:00Z",
+        "source_record_key": "4410388",
+        "source_date": "2026-11-05",
+        "content_sha256": "e15f39e03d626c8da80c2dd9e2de06efc58380094f452d8236e4f4cb4f0cd25b"
+      },
+      "review": {"status": "auto_accepted", "method": "rule", "policy_version": "postings-v0"}
+    },
+    {
+      "posting_id": "post_01JNF2YYP7JM32ZZKVW8V0GFDB",
+      "source_native": {"source_id": "src_ats_greenhouse", "external_id": "4411002"},
+      "duplicate_cluster_id": "pcl_01JNF2YYP7JM32ZZKVW8V0GFDB",
+      "attribution": {
+        "status": "accepted",
+        "org_id": "org_01JXZQZ8G2HTRWXE8PA5ZKGESN",
+        "method": "ats_board_owner",
+        "name_as_written": "Quorvane",
+        "review": {"status": "auto_accepted", "method": "rule", "policy_version": "links-v0"}
+      },
+      "title_as_written": "Field Applications Engineer",
+      "engagement_as_stated": {
+        "category": "paid",
+        "determined_by": "stated_employment_relationship",
+        "note": "Full-time employee with benefits; pay not stated."
+      },
+      "compensation": {"status": "not_stated"},
+      "employment_types": ["full_time"],
+      "description": {
+        "status": "usable",
+        "language": "en",
+        "char_count": 3999,
+        "snapshot_sha256": "d06d4c3ea9b0a27df903b848fdc692bb150de0ffd783adc8de1492420ffa25bf"
+      },
+      "locations": [
+        {
+          "kind": "locality",
+          "text_as_written": "Denver, CO",
+          "locality": "Denver",
+          "region": "CO",
+          "country": "US"
+        }
+      ],
+      "dates": {
+        "first_observed_at": "2026-11-10T13:00:00Z",
+        "last_observed_at": "2026-11-26T06:00:00Z",
+        "source_posted_date": "2026-11-10"
+      },
+      "provenance": {
+        "source_id": "src_ats_greenhouse",
+        "retrieved_at": "2026-11-26T06:00:00Z",
+        "source_record_key": "4411002",
+        "source_date": "2026-11-10",
+        "content_sha256": "d06d4c3ea9b0a27df903b848fdc692bb150de0ffd783adc8de1492420ffa25bf"
+      },
+      "review": {"status": "auto_accepted", "method": "rule", "policy_version": "postings-v0"}
+    },
+    {
+      "posting_id": "post_01JA0YV79WWWX1FFDJS26QRW71",
+      "source_native": {"source_id": "src_ats_greenhouse", "external_id": "4411250"},
+      "duplicate_cluster_id": "pcl_01JA0YV79WWWX1FFDJS26QRW71",
+      "attribution": {
+        "status": "accepted",
+        "org_id": "org_01JXZQZ8G2HTRWXE8PA5ZKGESN",
+        "method": "ats_board_owner",
+        "name_as_written": "Quorvane",
+        "review": {"status": "auto_accepted", "method": "rule", "policy_version": "links-v0"}
+      },
+      "title_as_written": "Technical Writer (Contract)",
+      "engagement_as_stated": {"category": "paid", "determined_by": "stated_pay"},
+      "compensation": {"status": "stated", "min": 55, "max": 70, "currency": "USD", "period": "hour"},
+      "employment_types": ["contract"],
+      "description": {
+        "status": "usable",
+        "language": "en",
+        "char_count": 3999,
+        "snapshot_sha256": "fa1c59738f564baeb3ab0186979d74ef3d019b6a35a6819436b2042ed6f74e4e"
+      },
+      "locations": [{"kind": "remote", "text_as_written": "Remote (US)", "country": "US", "remote_scope": ["US"]}],
+      "dates": {
+        "first_observed_at": "2026-11-12T16:00:00Z",
+        "last_observed_at": "2026-11-20T06:00:00Z",
+        "source_posted_date": "2026-11-12",
+        "closed_observed_at": "2026-11-21T06:00:00Z"
+      },
+      "provenance": {
+        "source_id": "src_ats_greenhouse",
+        "retrieved_at": "2026-11-20T06:00:00Z",
+        "source_record_key": "4411250",
+        "source_date": "2026-11-12",
+        "content_sha256": "fa1c59738f564baeb3ab0186979d74ef3d019b6a35a6819436b2042ed6f74e4e"
+      },
+      "review": {"status": "auto_accepted", "method": "rule", "policy_version": "postings-v0"}
+    },
+    {
+      "posting_id": "post_01JWHX89GBMCC265CEG93XRN61",
+      "source_native": {"source_id": "src_ats_greenhouse", "external_id": "4411517"},
+      "duplicate_cluster_id": "pcl_01JWHX89GBMCC265CEG93XRN61",
+      "attribution": {
+        "status": "accepted",
+        "org_id": "org_01JXZQZ8G2HTRWXE8PA5ZKGESN",
+        "method": "ats_board_owner",
+        "name_as_written": "Quorvane",
+        "review": {"status": "auto_accepted", "method": "rule", "policy_version": "links-v0"}
+      },
+      "title_as_written": "Manufacturing Technician",
+      "engagement_as_stated": {"category": "paid", "determined_by": "stated_pay"},
+      "compensation": {"status": "stated", "min": 28, "max": 34, "currency": "USD", "period": "hour"},
+      "employment_types": ["full_time"],
+      "description": {
+        "status": "usable",
+        "language": "en",
+        "char_count": 3888,
+        "snapshot_sha256": "8d19fd44c5f215597392be7ac144bba8dd8421fe868b7bbae09dbc4958bda0e0"
+      },
+      "locations": [
+        {
+          "kind": "locality",
+          "text_as_written": "Boston, MA",
+          "locality": "Boston",
+          "region": "MA",
+          "country": "US"
+        }
+      ],
+      "dates": {
+        "first_observed_at": "2026-11-14T12:00:00Z",
+        "last_observed_at": "2026-11-27T06:00:00Z",
+        "source_posted_date": "2026-11-14"
+      },
+      "provenance": {
+        "source_id": "src_ats_greenhouse",
+        "retrieved_at": "2026-11-27T06:00:00Z",
+        "source_record_key": "4411517",
+        "source_date": "2026-11-14",
+        "content_sha256": "8d19fd44c5f215597392be7ac144bba8dd8421fe868b7bbae09dbc4958bda0e0"
+      },
+      "review": {"status": "auto_accepted", "method": "rule", "policy_version": "postings-v0"}
+    },
+    {
+      "posting_id": "post_01JATBDF6W7F3VJ5GECZE1AT13",
+      "source_native": {"source_id": "src_ats_greenhouse", "external_id": "4411803"},
+      "duplicate_cluster_id": "pcl_01JATBDF6W7F3VJ5GECZE1AT13",
+      "attribution": {
+        "status": "accepted",
+        "org_id": "org_01JXZQZ8G2HTRWXE8PA5ZKGESN",
+        "method": "ats_board_owner",
+        "name_as_written": "Quorvane",
+        "review": {"status": "auto_accepted", "method": "rule", "policy_version": "links-v0"}
+      },
+      "title_as_written": "Customer Success Lead",
+      "engagement_as_stated": {"category": "unknown", "determined_by": "not_determinable"},
+      "compensation": {"status": "not_stated"},
+      "employment_types": ["unknown"],
+      "description": {"status": "missing"},
+      "locations": [
+        {
+          "kind": "locality",
+          "text_as_written": "Boston, MA",
+          "locality": "Boston",
+          "region": "MA",
+          "country": "US"
+        }
+      ],
+      "dates": {"first_observed_at": "2026-11-18T12:00:00Z", "last_observed_at": "2026-11-27T06:00:00Z"},
+      "provenance": {
+        "source_id": "src_ats_greenhouse",
+        "retrieved_at": "2026-11-27T06:00:00Z",
+        "source_record_key": "4411803",
+        "source_date": "2026-11-18"
+      },
+      "review": {"status": "auto_accepted", "method": "rule", "policy_version": "postings-v0"}
+    }
+  ],
+  "posting_annotations": [
+    {
+      "annotation_id": "ann_01JEGQRYPS17DPKYR9GM59SJ8H",
+      "posting_id": "post_01JPM5XA24VVBBMZXAPW17AM71",
+      "task": "ai_work",
+      "annotator": {"kind": "model", "name": "ai-work-classifier", "version": "prompt-v3"},
+      "annotated_at": "2026-11-27T08:00:00Z",
+      "result": {
+        "status": "ai_signal_observed",
+        "labels": ["integrates_ai"],
+        "evidence_spans": [{"start": 120, "end": 188}]
+      },
+      "review": {"status": "auto_accepted", "method": "model", "policy_version": "annotations-v0"},
+      "confidence": 0.82
+    },
+    {
+      "annotation_id": "ann_01JMJ3W6QRJX8SKJZ139BYKVGP",
+      "posting_id": "post_01JEP8J8QKCF2V75J1ADSXNX85",
+      "task": "ai_work",
+      "annotator": {"kind": "model", "name": "ai-work-classifier", "version": "prompt-v3"},
+      "annotated_at": "2026-11-27T08:00:00Z",
+      "result": {
+        "status": "ai_signal_observed",
+        "labels": ["builds_ai"],
+        "evidence_spans": [{"start": 120, "end": 188}]
+      },
+      "review": {"status": "auto_accepted", "method": "model", "policy_version": "annotations-v0"},
+      "confidence": 0.94
+    },
+    {
+      "annotation_id": "ann_01JCFVQAB46BZRGQYS8BVM5ANX",
+      "posting_id": "post_01JNF2YYP7JM32ZZKVW8V0GFDB",
+      "task": "ai_work",
+      "annotator": {"kind": "model", "name": "ai-work-classifier", "version": "prompt-v3"},
+      "annotated_at": "2026-11-27T08:00:00Z",
+      "result": {
+        "status": "ai_signal_observed",
+        "labels": ["integrates_ai"],
+        "evidence_spans": [{"start": 120, "end": 188}]
+      },
+      "review": {"status": "auto_accepted", "method": "model", "policy_version": "annotations-v0"},
+      "confidence": 0.71
+    },
+    {
+      "annotation_id": "ann_01J799ND1YAM320F6NHGBDQVBD",
+      "posting_id": "post_01JA0YV79WWWX1FFDJS26QRW71",
+      "task": "ai_work",
+      "annotator": {"kind": "model", "name": "ai-work-classifier", "version": "prompt-v3"},
+      "annotated_at": "2026-11-27T08:00:00Z",
+      "result": {"status": "ai_signal_observed", "labels": ["uses_ai"], "evidence_spans": [{"start": 120, "end": 188}]},
+      "review": {"status": "auto_accepted", "method": "model", "policy_version": "annotations-v0"},
+      "confidence": 0.77
+    },
+    {
+      "annotation_id": "ann_01JECYVS17V680VBXEJ6W8PGF2",
+      "posting_id": "post_01JWHX89GBMCC265CEG93XRN61",
+      "task": "ai_work",
+      "annotator": {"kind": "model", "name": "ai-work-classifier", "version": "prompt-v3"},
+      "annotated_at": "2026-11-27T08:00:00Z",
+      "result": {"status": "ai_signal_observed", "labels": ["uses_ai"], "evidence_spans": [{"start": 120, "end": 188}]},
+      "review": {
+        "status": "rejected",
+        "method": "human",
+        "reviewer_id": "rvw_q3x9",
+        "reviewed_at": "2026-11-27T12:00:00Z",
+        "note": "'AI-guided torque tool' is equipment, not AI use in the role."
+      },
+      "confidence": 0.55
+    },
+    {
+      "annotation_id": "ann_01JM6FQHX90NKGAW2HFM87Z4TS",
+      "posting_id": "post_01JWHX89GBMCC265CEG93XRN61",
+      "task": "ai_work",
+      "annotator": {"kind": "human", "name": "rvw_q3x9", "version": "codebook-v1"},
+      "annotated_at": "2026-11-27T12:00:00Z",
+      "result": {"status": "no_ai_signal_observed", "labels": []},
+      "review": {
+        "status": "accepted",
+        "method": "human",
+        "reviewer_id": "rvw_m8d4",
+        "reviewed_at": "2026-11-27T13:00:00Z"
+      }
+    },
+    {
+      "annotation_id": "ann_01J1SNVKMQ4Q7MAKSPPR85YCG2",
+      "posting_id": "post_01JATBDF6W7F3VJ5GECZE1AT13",
+      "task": "ai_work",
+      "annotator": {"kind": "model", "name": "ai-work-classifier", "version": "prompt-v3"},
+      "annotated_at": "2026-11-27T08:00:00Z",
+      "result": {"status": "insufficient_description", "labels": []},
+      "review": {"status": "auto_accepted", "method": "model", "policy_version": "annotations-v0"}
+    },
+    {
+      "annotation_id": "ann_01J71S3ZP2FFA8DPY545KN2RBK",
+      "posting_id": "post_01JPM5XA24VVBBMZXAPW17AM71",
+      "task": "sponsorship_statement",
+      "annotator": {"kind": "rule", "name": "sponsorship-phrase-rules", "version": "v0.3"},
+      "annotated_at": "2026-11-27T08:00:00Z",
+      "result": {"status": "no_statement_observed"},
+      "review": {"status": "auto_accepted", "method": "rule", "policy_version": "annotations-v0"}
+    },
+    {
+      "annotation_id": "ann_01JSYYP63GHT878CTJ5C7M4VB7",
+      "posting_id": "post_01JEP8J8QKCF2V75J1ADSXNX85",
+      "task": "sponsorship_statement",
+      "annotator": {"kind": "rule", "name": "sponsorship-phrase-rules", "version": "v0.3"},
+      "annotated_at": "2026-11-27T08:00:00Z",
+      "result": {"status": "offers_sponsorship", "evidence_spans": [{"start": 900, "end": 960}]},
+      "review": {"status": "auto_accepted", "method": "rule", "policy_version": "annotations-v0"}
+    },
+    {
+      "annotation_id": "ann_01JDY7CVWFSTKS3XBH707TD6EZ",
+      "posting_id": "post_01JNF2YYP7JM32ZZKVW8V0GFDB",
+      "task": "sponsorship_statement",
+      "annotator": {"kind": "rule", "name": "sponsorship-phrase-rules", "version": "v0.3"},
+      "annotated_at": "2026-11-27T08:00:00Z",
+      "result": {"status": "will_not_sponsor", "evidence_spans": [{"start": 900, "end": 960}]},
+      "review": {"status": "auto_accepted", "method": "rule", "policy_version": "annotations-v0"}
+    },
+    {
+      "annotation_id": "ann_01JEN3C6EMC4RZWKTXM672FZ4B",
+      "posting_id": "post_01JA0YV79WWWX1FFDJS26QRW71",
+      "task": "sponsorship_statement",
+      "annotator": {"kind": "rule", "name": "sponsorship-phrase-rules", "version": "v0.3"},
+      "annotated_at": "2026-11-27T08:00:00Z",
+      "result": {"status": "requires_existing_authorization", "evidence_spans": [{"start": 900, "end": 960}]},
+      "review": {"status": "auto_accepted", "method": "rule", "policy_version": "annotations-v0"}
+    },
+    {
+      "annotation_id": "ann_01JB85N551DMESVA8QTN5PT2HW",
+      "posting_id": "post_01JWHX89GBMCC265CEG93XRN61",
+      "task": "sponsorship_statement",
+      "annotator": {"kind": "rule", "name": "sponsorship-phrase-rules", "version": "v0.3"},
+      "annotated_at": "2026-11-27T08:00:00Z",
+      "result": {"status": "no_statement_observed"},
+      "review": {"status": "auto_accepted", "method": "rule", "policy_version": "annotations-v0"}
+    },
+    {
+      "annotation_id": "ann_01J5W1PNW2KMHDEX2NDA82B1SH",
+      "posting_id": "post_01JATBDF6W7F3VJ5GECZE1AT13",
+      "task": "sponsorship_statement",
+      "annotator": {"kind": "rule", "name": "sponsorship-phrase-rules", "version": "v0.3"},
+      "annotated_at": "2026-11-27T08:00:00Z",
+      "result": {"status": "insufficient_description"},
+      "review": {"status": "auto_accepted", "method": "rule", "policy_version": "annotations-v0"}
+    },
+    {
+      "annotation_id": "ann_01JR4NV9WRKWH8V5YNSRT4QCB2",
+      "posting_id": "post_01JPM5XA24VVBBMZXAPW17AM71",
+      "task": "skills",
+      "annotator": {"kind": "rule", "name": "pipeline-ngram-skills", "version": "dp17-v1"},
+      "annotated_at": "2026-11-27T08:00:00Z",
+      "result": {
+        "mentions": [
+          {"scheme": "pipeline_ngram", "label": "ros", "requirement": "required"},
+          {"scheme": "pipeline_ngram", "label": "c++", "requirement": "required"},
+          {"scheme": "pipeline_ngram", "label": "motion planning", "requirement": "preferred"}
+        ]
+      },
+      "review": {"status": "auto_accepted", "method": "rule", "policy_version": "annotations-v0"}
+    },
+    {
+      "annotation_id": "ann_01JX6131CV6EDH18GNHV9BT5SQ",
+      "posting_id": "post_01JEP8J8QKCF2V75J1ADSXNX85",
+      "task": "skills",
+      "annotator": {"kind": "rule", "name": "pipeline-ngram-skills", "version": "dp17-v1"},
+      "annotated_at": "2026-11-27T08:00:00Z",
+      "result": {
+        "mentions": [
+          {"scheme": "pipeline_ngram", "label": "computer vision", "requirement": "required"},
+          {"scheme": "pipeline_ngram", "label": "pytorch", "requirement": "required"},
+          {"scheme": "pipeline_ngram", "label": "c++", "requirement": "preferred"}
+        ]
+      },
+      "review": {"status": "auto_accepted", "method": "rule", "policy_version": "annotations-v0"}
+    },
+    {
+      "annotation_id": "ann_01JD4EBSPJQKPYS3P7TS90W6HJ",
+      "posting_id": "post_01JNF2YYP7JM32ZZKVW8V0GFDB",
+      "task": "skills",
+      "annotator": {"kind": "rule", "name": "pipeline-ngram-skills", "version": "dp17-v1"},
+      "annotated_at": "2026-11-27T08:00:00Z",
+      "result": {
+        "mentions": [
+          {"scheme": "pipeline_ngram", "label": "ros", "requirement": "preferred"},
+          {"scheme": "pipeline_ngram", "label": "customer training", "requirement": "required"}
+        ]
+      },
+      "review": {"status": "auto_accepted", "method": "rule", "policy_version": "annotations-v0"}
+    },
+    {
+      "annotation_id": "ann_01J088KNTR0BC7SA689FEEYWX4",
+      "posting_id": "post_01JA0YV79WWWX1FFDJS26QRW71",
+      "task": "skills",
+      "annotator": {"kind": "rule", "name": "pipeline-ngram-skills", "version": "dp17-v1"},
+      "annotated_at": "2026-11-27T08:00:00Z",
+      "result": {"mentions": [{"scheme": "pipeline_ngram", "label": "technical writing", "requirement": "required"}]},
+      "review": {"status": "auto_accepted", "method": "rule", "policy_version": "annotations-v0"}
+    },
+    {
+      "annotation_id": "ann_01JKDG2MMHDDCYRGZQY6PJY6VZ",
+      "posting_id": "post_01JWHX89GBMCC265CEG93XRN61",
+      "task": "skills",
+      "annotator": {"kind": "rule", "name": "pipeline-ngram-skills", "version": "dp17-v1"},
+      "annotated_at": "2026-11-27T08:00:00Z",
+      "result": {
+        "mentions": [
+          {"scheme": "pipeline_ngram", "label": "soldering", "requirement": "required"},
+          {"scheme": "pipeline_ngram", "label": "ipc-a-610", "requirement": "preferred"}
+        ]
+      },
+      "review": {"status": "auto_accepted", "method": "rule", "policy_version": "annotations-v0"}
+    }
+  ],
+  "lca_cases": [
+    {
+      "lca_id": "lca_I-200-25087-000001",
+      "case_number": "I-200-25087-000001",
+      "visa_class": "H-1B",
+      "case_status": "certified",
+      "received_date": "2025-03-28",
+      "decision_date": "2025-04-04",
+      "disclosure_fiscal_year": 2025,
+      "employer_as_filed": {
+        "name": "QUORVANE ROBOTICS INC",
+        "fein": "00-1234567",
+        "address": {
+          "lines": ["100 Example Wharf"],
+          "locality": "Boston",
+          "region": "MA",
+          "postal_code": "02210",
+          "country": "US",
+          "address_role": "principal_place_of_business"
+        },
+        "naics_code": "541715"
+      },
+      "attribution": {
+        "status": "accepted",
+        "org_id": "org_01JXZQZ8G2HTRWXE8PA5ZKGESN",
+        "method": "exact_identifier",
+        "name_as_written": "QUORVANE ROBOTICS INC",
+        "identifiers_as_written": [{"scheme": "us_ein", "value": "00-1234567"}],
+        "review": {"status": "auto_accepted", "method": "rule", "policy_version": "links-v0"}
+      },
+      "job": {
+        "title_as_filed": "Perception Engineer II",
+        "soc_code": "15-1252.00",
+        "soc_title": "Software Developers",
+        "full_time": true,
+        "begin_date": "2025-09-01",
+        "end_date": "2028-08-31"
+      },
+      "total_worker_positions": 1,
+      "wage_offered": {"from": 150000, "to": 170000, "unit": "year", "currency": "USD"},
+      "prevailing_wage": {"amount": 132000, "unit": "year", "level": "II"},
+      "worksites": [
+        {
+          "address": {
+            "lines": ["1 Example Test Track Road"],
+            "locality": "Detroit",
+            "region": "MI",
+            "postal_code": "48201",
+            "country": "US",
+            "address_role": "worksite_as_filed"
+          },
+          "worker_positions": 1
+        }
+      ],
+      "provenance": {
+        "source_id": "src_dol_lca",
+        "retrieved_at": "2026-10-02T09:00:00Z",
+        "source_record_key": "I-200-25087-000001",
+        "source_date": "2025-04-04",
+        "data_vintage": "LCA disclosure FY2025 Q3"
+      },
+      "review": {"status": "auto_accepted", "method": "rule", "policy_version": "lca-load-v0"}
+    },
+    {
+      "lca_id": "lca_I-200-26020-000002",
+      "case_number": "I-200-26020-000002",
+      "visa_class": "H-1B",
+      "case_status": "withdrawn",
+      "received_date": "2026-01-20",
+      "disclosure_fiscal_year": 2026,
+      "employer_as_filed": {
+        "name": "QUORVANE ROBOTICS INC",
+        "fein": "00-1234567",
+        "address": {
+          "lines": ["100 Example Wharf"],
+          "locality": "Boston",
+          "region": "MA",
+          "postal_code": "02210",
+          "country": "US",
+          "address_role": "principal_place_of_business"
+        },
+        "naics_code": "541715"
+      },
+      "attribution": {
+        "status": "accepted",
+        "org_id": "org_01JXZQZ8G2HTRWXE8PA5ZKGESN",
+        "method": "exact_identifier",
+        "name_as_written": "QUORVANE ROBOTICS INC",
+        "identifiers_as_written": [{"scheme": "us_ein", "value": "00-1234567"}],
+        "review": {"status": "auto_accepted", "method": "rule", "policy_version": "links-v0"}
+      },
+      "job": {
+        "title_as_filed": "Robotics Software Engineer",
+        "soc_code": "15-1252.00",
+        "soc_title": "Software Developers",
+        "full_time": true
+      },
+      "total_worker_positions": 1,
+      "wage_offered": {"from": 140000, "to": null, "unit": "year", "currency": "USD"},
+      "worksites": [
+        {
+          "address": {
+            "lines": ["100 Example Wharf"],
+            "locality": "Boston",
+            "region": "MA",
+            "postal_code": "02210",
+            "country": "US",
+            "address_role": "worksite_as_filed"
+          },
+          "worker_positions": 1
+        }
+      ],
+      "provenance": {
+        "source_id": "src_dol_lca",
+        "retrieved_at": "2026-11-02T09:00:00Z",
+        "source_record_key": "I-200-26020-000002",
+        "source_date": "2026-01-20",
+        "data_vintage": "LCA disclosure FY2026 Q4"
+      },
+      "review": {"status": "auto_accepted", "method": "rule", "policy_version": "lca-load-v0"}
+    }
+  ],
+  "uscis_employer_years": [
+    {
+      "uscis_row_id": "uhy_01JZWBXDDNRSKQT5XBB1NT70E8",
+      "fiscal_year": 2025,
+      "employer_as_published": {"name": "QUORVANE ROBOTICS INC", "city": "BOSTON", "state": "MA", "zip": "02210", "naics_code": "33"},
+      "counts": {"initial_approvals": 1, "initial_denials": 0, "continuing_approvals": 2, "continuing_denials": 0},
+      "attribution": {
+        "status": "accepted",
+        "org_id": "org_01JXZQZ8G2HTRWXE8PA5ZKGESN",
+        "method": "deterministic_name_location",
+        "score": 0.97,
+        "name_as_written": "QUORVANE ROBOTICS INC",
+        "candidates": [{"org_id": "org_01JXZQZ8G2HTRWXE8PA5ZKGESN", "score": 0.97}],
+        "review": {
+          "status": "accepted",
+          "method": "human",
+          "reviewer_id": "rvw_q3x9",
+          "reviewed_at": "2026-10-03T11:00:00Z",
+          "note": "Name, city and ZIP match HQ; no tax id in this release."
+        }
+      },
+      "provenance": {
+        "source_id": "src_uscis_h1b_hub",
+        "retrieved_at": "2026-10-02T09:00:00Z",
+        "source_record_key": "FY2025:QUORVANE ROBOTICS INC:MA",
+        "data_vintage": "Employer Data Hub FY2025"
+      },
+      "review": {"status": "auto_accepted", "method": "rule", "policy_version": "uscis-load-v0"}
+    }
+  ],
+  "funding_filings": [],
+  "tax_exempt_records": [],
+  "registry_records": [
+    {
+      "record_id": "reg_01JS6WDXVCDM2FFA4JM8PMPD3H",
+      "registry": "us_state_business_registry",
+      "jurisdiction": "US-DE",
+      "entity_number": "0000001",
+      "name_as_registered": "Quorvane Robotics, Inc.",
+      "legal_form_as_registered": "Corporation",
+      "registry_status": {"as_written": "Good Standing", "normalized": "active"},
+      "registered_date": "2021-02",
+      "addresses": [
+        {
+          "lines": ["1000 Example Agent Way"],
+          "locality": "Wilmington",
+          "region": "DE",
+          "postal_code": "19801",
+          "country": "US",
+          "address_role": "registered_agent"
+        }
+      ],
+      "attribution": {
+        "status": "accepted",
+        "org_id": "org_01JXZQZ8G2HTRWXE8PA5ZKGESN",
+        "method": "manual",
+        "name_as_written": "Quorvane Robotics, Inc.",
+        "review": {
+          "status": "accepted",
+          "method": "human",
+          "reviewer_id": "rvw_k7m2",
+          "reviewed_at": "2026-11-20T15:00:00Z"
+        }
+      },
+      "provenance": {
+        "source_id": "src_us_de_registry",
+        "retrieved_at": "2026-11-20T14:40:00Z",
+        "source_record_key": "0000001"
+      },
+      "review": {
+        "status": "accepted",
+        "method": "human",
+        "reviewer_id": "rvw_k7m2",
+        "reviewed_at": "2026-11-20T15:00:00Z"
+      }
+    }
+  ],
+  "careers_page_checks": [
+    {
+      "check_id": "cpc_01JXZQZ8G2HTRWXE8PA5ZKGESN",
+      "org_id": "org_01JXZQZ8G2HTRWXE8PA5ZKGESN",
+      "url": "https://quorvane.example/careers",
+      "checked_at": "2026-11-27T06:00:00Z",
+      "domain_verified_for_org": true,
+      "page_kind": "specific_role_listings",
+      "specific_listings_observed": 6,
+      "provenance": {
+        "source_id": "src_org_website",
+        "retrieved_at": "2026-11-27T06:00:00Z",
+        "source_url": "https://quorvane.example/careers"
+      },
+      "review": {"status": "auto_accepted", "method": "rule", "policy_version": "careers-v0"}
+    }
+  ],
+  "role_evidence": [
+    {
+      "role_evidence_id": "rol_01J84S9HQ1M9XDHRF1WRNAY4PH",
+      "org_id": "org_01JXZQZ8G2HTRWXE8PA5ZKGESN",
+      "role_title": "Senior Robotics Software Engineer",
+      "basis": {"record_type": "posting", "record_id": "post_01JPM5XA24VVBBMZXAPW17AM71"},
+      "engagement": {"category": "paid", "determined_by": "stated_pay"},
+      "specificity": {"is_specific_role": true, "pooled_or_evergreen": false},
+      "evidence_period": {"first_date": "2026-11-03", "last_date": "2026-11-27"},
+      "verification": {
+        "status": "verified",
+        "checks": {"source_authentic": true, "attribution_confirmed": true, "role_is_specific": true},
+        "review": {"status": "auto_accepted", "method": "rule", "policy_version": "roles-v0"}
+      }
+    },
+    {
+      "role_evidence_id": "rol_01J2PAC1MXSXHJHGPQ642DVQZV",
+      "org_id": "org_01JXZQZ8G2HTRWXE8PA5ZKGESN",
+      "role_title": "Machine Learning Engineer, Perception",
+      "basis": {"record_type": "posting", "record_id": "post_01JEP8J8QKCF2V75J1ADSXNX85"},
+      "engagement": {"category": "paid", "determined_by": "stated_pay"},
+      "specificity": {"is_specific_role": true, "pooled_or_evergreen": false},
+      "evidence_period": {"first_date": "2026-11-05", "last_date": "2026-11-27"},
+      "verification": {
+        "status": "verified",
+        "checks": {"source_authentic": true, "attribution_confirmed": true, "role_is_specific": true},
+        "review": {"status": "auto_accepted", "method": "rule", "policy_version": "roles-v0"}
+      }
+    },
+    {
+      "role_evidence_id": "rol_01J080Q0KA476BNM9QN8DWTJX2",
+      "org_id": "org_01JXZQZ8G2HTRWXE8PA5ZKGESN",
+      "role_title": "Field Applications Engineer",
+      "basis": {"record_type": "posting", "record_id": "post_01JNF2YYP7JM32ZZKVW8V0GFDB"},
+      "engagement": {
+        "category": "paid",
+        "determined_by": "stated_employment_relationship",
+        "note": "Full-time employee with benefits; pay not stated."
+      },
+      "specificity": {"is_specific_role": true, "pooled_or_evergreen": false},
+      "evidence_period": {"first_date": "2026-11-10", "last_date": "2026-11-26"},
+      "verification": {
+        "status": "verified",
+        "checks": {"source_authentic": true, "attribution_confirmed": true, "role_is_specific": true},
+        "review": {"status": "auto_accepted", "method": "rule", "policy_version": "roles-v0"}
+      }
+    },
+    {
+      "role_evidence_id": "rol_01JYF88TBJVETVZFD8B6AWEZ31",
+      "org_id": "org_01JXZQZ8G2HTRWXE8PA5ZKGESN",
+      "role_title": "Technical Writer (Contract)",
+      "basis": {"record_type": "posting", "record_id": "post_01JA0YV79WWWX1FFDJS26QRW71"},
+      "engagement": {"category": "paid", "determined_by": "stated_pay"},
+      "specificity": {"is_specific_role": true, "pooled_or_evergreen": false},
+      "evidence_period": {"first_date": "2026-11-12", "last_date": "2026-11-20"},
+      "verification": {
+        "status": "verified",
+        "checks": {"source_authentic": true, "attribution_confirmed": true, "role_is_specific": true},
+        "review": {"status": "auto_accepted", "method": "rule", "policy_version": "roles-v0"}
+      }
+    },
+    {
+      "role_evidence_id": "rol_01JCCFXGFPBSGEDATJF54G6KBA",
+      "org_id": "org_01JXZQZ8G2HTRWXE8PA5ZKGESN",
+      "role_title": "Manufacturing Technician",
+      "basis": {"record_type": "posting", "record_id": "post_01JWHX89GBMCC265CEG93XRN61"},
+      "engagement": {"category": "paid", "determined_by": "stated_pay"},
+      "specificity": {"is_specific_role": true, "pooled_or_evergreen": false},
+      "evidence_period": {"first_date": "2026-11-14", "last_date": "2026-11-27"},
+      "verification": {
+        "status": "verified",
+        "checks": {"source_authentic": true, "attribution_confirmed": true, "role_is_specific": true},
+        "review": {"status": "auto_accepted", "method": "rule", "policy_version": "roles-v0"}
+      }
+    },
+    {
+      "role_evidence_id": "rol_01J5E7KASQK5T3ZSDT7A0AV9KG",
+      "org_id": "org_01JXZQZ8G2HTRWXE8PA5ZKGESN",
+      "role_title": "Customer Success Lead",
+      "basis": {"record_type": "posting", "record_id": "post_01JATBDF6W7F3VJ5GECZE1AT13"},
+      "engagement": {"category": "unknown", "determined_by": "not_determinable"},
+      "specificity": {"is_specific_role": true, "pooled_or_evergreen": false},
+      "evidence_period": {"first_date": "2026-11-18", "last_date": "2026-11-27"},
+      "verification": {
+        "status": "verified",
+        "checks": {"source_authentic": true, "attribution_confirmed": true, "role_is_specific": true},
+        "review": {"status": "auto_accepted", "method": "rule", "policy_version": "roles-v0"}
+      }
+    },
+    {
+      "role_evidence_id": "rol_01JRVCFR5VPAG75KQB7F0M4A55",
+      "org_id": "org_01JXZQZ8G2HTRWXE8PA5ZKGESN",
+      "role_title": "Perception Engineer II",
+      "basis": {"record_type": "lca_case", "record_id": "lca_I-200-25087-000001"},
+      "engagement": {"category": "paid", "determined_by": "regulatory_wage_attestation"},
+      "specificity": {"is_specific_role": true, "pooled_or_evergreen": false},
+      "evidence_period": {"first_date": "2025-03-28", "last_date": "2025-04-04"},
+      "verification": {
+        "status": "verified",
+        "checks": {"source_authentic": true, "attribution_confirmed": true, "role_is_specific": true},
+        "review": {"status": "auto_accepted", "method": "rule", "policy_version": "roles-v0"}
+      }
+    }
+  ],
+  "source_coverage": [
+    {
+      "coverage_id": "cov_01JNWP7KTH38013V6BHCK9HASH",
+      "org_id": "org_01JXZQZ8G2HTRWXE8PA5ZKGESN",
+      "source_id": "src_dol_lca",
+      "checked_at": "2026-11-02T09:00:00Z",
+      "outcome": "matched",
+      "vintage": {"label": "LCA disclosure FY2020–FY2026 Q4", "from": "2019-10-01", "to": "2026-09-30"},
+      "match_method": "FEIN, then reviewed name and address"
+    },
+    {
+      "coverage_id": "cov_01JS8TXC9A19Q5JG6QJAHPRNG0",
+      "org_id": "org_01JXZQZ8G2HTRWXE8PA5ZKGESN",
+      "source_id": "src_uscis_h1b_hub",
+      "checked_at": "2026-10-02T09:00:00Z",
+      "outcome": "matched",
+      "vintage": {"label": "Employer Data Hub FY2009–FY2025"},
+      "match_method": "name + city + ZIP, human-reviewed"
+    },
+    {
+      "coverage_id": "cov_01J0GJA4B1YMBMQERSNY9YRS23",
+      "org_id": "org_01JXZQZ8G2HTRWXE8PA5ZKGESN",
+      "source_id": "src_sec_form_d",
+      "checked_at": "2026-11-20T15:00:00Z",
+      "outcome": "no_match_found",
+      "vintage": {"label": "EDGAR Form D 2008–2026-11"},
+      "match_method": "legal name + state of incorporation",
+      "note": "Not finding a Form D says nothing about whether the company raised money."
+    },
+    {
+      "coverage_id": "cov_01JFB6M6VR1H9A3EAJ276PJX7P",
+      "org_id": "org_01JXZQZ8G2HTRWXE8PA5ZKGESN",
+      "source_id": "src_irs_eo_bmf",
+      "checked_at": "2026-11-20T15:00:00Z",
+      "outcome": "not_applicable",
+      "note": "Business corporation."
+    },
+    {
+      "coverage_id": "cov_01JS6WDXVCDM2FFA4JM8PMPD3H",
+      "org_id": "org_01JXZQZ8G2HTRWXE8PA5ZKGESN",
+      "source_id": "src_us_de_registry",
+      "checked_at": "2026-11-20T14:40:00Z",
+      "outcome": "matched",
+      "vintage": {"label": "Delaware entity search, 2026-11-20"},
+      "match_method": "entity number"
+    },
+    {
+      "coverage_id": "cov_01JFEZVXEX91HXZZN1P62FE22V",
+      "org_id": "org_01JXZQZ8G2HTRWXE8PA5ZKGESN",
+      "source_id": "src_ats_greenhouse",
+      "checked_at": "2026-11-27T06:00:00Z",
+      "outcome": "matched",
+      "vintage": {"label": "Daily board crawl"},
+      "match_method": "ats_board identifier"
+    }
+  ],
+  "disputes": [
+    {
+      "dispute_id": "dsp_01JSEQ3FBQMNH14HSRYTQB669H",
+      "subject": {
+        "record_type": "organization",
+        "record_id": "org_01JXZQZ8G2HTRWXE8PA5ZKGESN",
+        "field": "classification.industry"
+      },
+      "positions": [
+        {
+          "summary": "NAICS 541715 (R&D), as the employer filed on its LCA.",
+          "supported_by": [{"record_type": "attribute_claim", "record_id": "clm_01J6EKMFKAFDWTF7DE7YME99A3"}],
+          "held_by": "src_dol_lca"
+        },
+        {
+          "summary": "NAICS sector 33 (manufacturing), as USCIS published it.",
+          "supported_by": [{"record_type": "attribute_claim", "record_id": "clm_01JHXEE84W04XTFA82PCAKY1SA"}],
+          "held_by": "src_uscis_h1b_hub"
+        }
+      ],
+      "status": "open",
+      "opened_at": "2026-11-21T10:00:00Z"
+    }
+  ],
+  "map_pins": [
+    {
+      "pin_id": "pin_01JY9NJ0GYDJCB8HGMRKQ8KD9F",
+      "site_id": "site_01JY9NJ0GYDJCB8HGMRKQ8KD9F",
+      "org_id": "org_01JXZQZ8G2HTRWXE8PA5ZKGESN",
+      "lat": 40.4443,
+      "lon": -79.9532,
+      "precision": "street_address",
+      "profile_path": "/org/org_01JXZQZ8G2HTRWXE8PA5ZKGESN",
+      "establishing_evidence_kinds": ["official_location_listing"],
+      "label": "Quorvane Robotics · Pittsburgh perception lab",
+      "derived_at": "2026-11-28T00:00:00Z",
+      "policy_version": "pins-v0"
+    },
+    {
+      "pin_id": "pin_01JZ35VN3HQMH4ZN7QQ7J15ZH4",
+      "site_id": "site_01JZ35VN3HQMH4ZN7QQ7J15ZH4",
+      "org_id": "org_01JXZQZ8G2HTRWXE8PA5ZKGESN",
+      "lat": 42.3486,
+      "lon": -71.0405,
+      "precision": "street_address",
+      "profile_path": "/org/org_01JXZQZ8G2HTRWXE8PA5ZKGESN",
+      "establishing_evidence_kinds": ["official_location_listing"],
+      "label": "Quorvane Robotics · Boston headquarters",
+      "derived_at": "2026-11-28T00:00:00Z",
+      "policy_version": "pins-v0"
+    }
+  ],
+  "org_month_stats": [
+    {
+      "org_id": "org_01JXZQZ8G2HTRWXE8PA5ZKGESN",
+      "month": "2026-11",
+      "window_basis": "first_observed_in_month",
+      "counting_unit": "duplicate_cluster",
+      "postings_observed": 6,
+      "postings_usable_description": 5,
+      "ai_work": {
+        "builds_ai": 1,
+        "integrates_ai": 2,
+        "uses_ai": 1,
+        "no_ai_signal_observed": 1,
+        "insufficient_description": 1,
+        "unannotated": 0
+      },
+      "sponsorship_statements": {
+        "offers_sponsorship": 1,
+        "will_not_sponsor": 1,
+        "requires_existing_authorization": 1,
+        "mentions_visa_without_commitment": 0,
+        "no_statement_observed": 2,
+        "insufficient_description": 1,
+        "unannotated": 0
+      },
+      "derived_at": "2026-11-28T00:00:00Z",
+      "policy_version": "posting-stats-v0"
+    }
+  ],
+  "org_search_summaries": [
+    {
+      "org_id": "org_01JXZQZ8G2HTRWXE8PA5ZKGESN",
+      "derived_at": "2026-11-28T00:00:00Z",
+      "policy_versions": {
+        "eligibility": "eligibility-v0",
+        "pins": "pins-v0",
+        "hiring_now": "hiring-now-v0",
+        "posting_stats": "posting-stats-v0"
+      },
+      "search_names": ["quorvane", "quorvane robotics"],
+      "filters": {
+        "organization_type": "company",
+        "ownership": "privately_held",
+        "operating_status": "operating",
+        "headquarters_country": "US",
+        "tax_status_codes": ["US:us_federal_income_tax:taxable"],
+        "industry_codes": ["naics_2022:33", "naics_2022:541715"],
+        "countries_with_sites": ["US"],
+        "disputed_fields": ["industry"]
+      },
+      "map": {"pin_ids": ["pin_01JY9NJ0GYDJCB8HGMRKQ8KD9F", "pin_01JZ35VN3HQMH4ZN7QQ7J15ZH4"]},
+      "jobs_eligibility": {
+        "in_default_results": true,
+        "paid": {
+          "status": "verified_evidence",
+          "first_date": "2025-03-28",
+          "last_date": "2026-11-27",
+          "role_evidence_ids": [
+            "rol_01J080Q0KA476BNM9QN8DWTJX2",
+            "rol_01J2PAC1MXSXHJHGPQ642DVQZV",
+            "rol_01J84S9HQ1M9XDHRF1WRNAY4PH",
+            "rol_01JCCFXGFPBSGEDATJF54G6KBA",
+            "rol_01JRVCFR5VPAG75KQB7F0M4A55",
+            "rol_01JYF88TBJVETVZFD8B6AWEZ31"
+          ]
+        },
+        "volunteer": {"status": "no_verified_evidence", "role_evidence_ids": []},
+        "unknown_compensation_roles": 1,
+        "unpaid_other_roles": 0
+      },
+      "hiring_now": {
+        "status": "open_qualifying_role_observed",
+        "as_of": "2026-11-28T00:00:00Z",
+        "open_paid_roles": 4,
+        "open_volunteer_roles": 0,
+        "open_unknown_compensation_roles": 1,
+        "max_days_since_seen": 14
+      },
+      "skills": {
+        "window_from": "2025-12",
+        "window_to": "2026-11",
+        "postings_with_skill_annotation": 5,
+        "top": [
+          {"scheme": "pipeline_ngram", "label": "c++", "postings": 2},
+          {"scheme": "pipeline_ngram", "label": "ros", "postings": 2},
+          {"scheme": "pipeline_ngram", "label": "computer vision", "postings": 1},
+          {"scheme": "pipeline_ngram", "label": "customer training", "postings": 1},
+          {"scheme": "pipeline_ngram", "label": "ipc-a-610", "postings": 1},
+          {"scheme": "pipeline_ngram", "label": "motion planning", "postings": 1},
+          {"scheme": "pipeline_ngram", "label": "pytorch", "postings": 1},
+          {"scheme": "pipeline_ngram", "label": "soldering", "postings": 1},
+          {"scheme": "pipeline_ngram", "label": "technical writing", "postings": 1}
+        ]
+      },
+      "ai_work": {
+        "ever": {"builds_ai": "observed", "integrates_ai": "observed", "uses_ai": "observed"},
+        "months": ["2026-11"]
+      },
+      "sponsorship": {
+        "job_ad_statements": {
+          "offers_sponsorship": 1,
+          "will_not_sponsor": 1,
+          "requires_existing_authorization": 1,
+          "mentions_visa_without_commitment": 0,
+          "no_statement_observed": 2,
+          "insufficient_description": 1
+        },
+        "dol_lca": {
+          "coverage": "matched",
+          "counted_cases": 1,
+          "counted_positions": 1,
+          "other_status_cases": 1,
+          "fiscal_years": [2025],
+          "latest_decision_date": "2025-04-04"
+        },
+        "uscis": {
+          "coverage": "matched",
+          "fiscal_years": [2025],
+          "initial_approvals": 1,
+          "initial_denials": 0,
+          "continuing_approvals": 2,
+          "continuing_denials": 0
+        }
+      },
+      "other_evidence": {"sec_form_d": "not_observed", "irs_exempt_record": "not_applicable", "business_registry": "observed"},
+      "open_disputes": 1
+    }
+  ]
+}

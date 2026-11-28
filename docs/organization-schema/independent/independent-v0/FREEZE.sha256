@@ -1,0 +1,8 @@
+# Independent proposal v0, frozen 2026-11-28T21:39:18Z before reading paper/dataset-author-review
+3e5bbd987e5e5d1968095351aefedf73d5c7ae035229b0259457d486c1de38bf  ./DESIGN.md
+2a6752beafe78e5b39c62a8abf6a10f2c3138a0bfc9b16a4b4e0caba552604f5  ./SELFTEST_OUTPUT.txt
+21308e780d69d071cd3746091b1c64932c8cb85e244456348008f3a2d97d65e2  ./examples/A-multisite-paid-employer.json
+66301041a6541ecfd57f555a389e3931b076e575a2faddd76136db34fb1076e8  ./examples/B-foreign-volunteer-nonprofit.json
+40ccae7ecf7b7cc65405a6e3a9d84cfb78bda43b42eec62f1614f8b127822c4d  ./examples/C-registry-only.json
+d06148921d280a47e5ff9e4fe6023a0aac096652fae002d1a458309061adeaee  ./schema/ai-jobs-map.schema.json
+d9f08331e0e3da8e243d7fa8e4bebb9852d4ee1d3b999ddfac4a361f8713a994  ./tools/ajm_check.py

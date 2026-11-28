@@ -20,6 +20,10 @@
 - **Current openings:** a narrower filter. Use confirmed open-as-observed role evidence with a freshness policy at implementation. Historical eligibility does not imply hiring now.
 - **Pins:** only for relevant independently verified operating sites, never for individual jobs, remote ads or generic postal addresses. All pins open the same employer profile and count once in totals. Eligible organizations without a mappable site remain searchable.
 
+## Independent design and pilot
+
+[Claude’s frozen design and validator](independent/README.md) are retained for comparison and regression testing. The [first company work-shape pilot](../company-work-shape/README.md) uses a small reviewed board-and-site cohort without changing the live map.
+
 ## Validation and migration
 
 This is a proposed interchange schema, not a production migration. It validates structure, controlled values, evidence references being present on assertions and the eligibility rule. Import validation must additionally verify evidence IDs exist and refer to appropriate sources, uniqueness and relationships across records, real country/jurisdiction codes, start/end order, and matching postings not exceeding eligible postings. A coordinate is not proof of operating presence. Do not migrate the current historical firm profiles without an explicit crosswalk and match review.

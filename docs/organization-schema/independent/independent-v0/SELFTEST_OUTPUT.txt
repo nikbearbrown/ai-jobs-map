@@ -1,0 +1,38 @@
+valid examples
+  PASS  A-multisite-paid-employer.json
+  Quorvane Robotics: pins=2 default_jobs=True paid=verified_evidence volunteer=no_verified_evidence unknown_pay_roles=1 hiring_now=open_qualifying_role_observed
+    2 of 5 postings with usable descriptions asked for AI integration in November 2026 (6 observed)
+    ads: offers=1 will_not=1 | DOL LCA: matched (1 counted cases) | USCIS: matched (1 initial approvals)
+  PASS  B-foreign-volunteer-nonprofit.json
+  Association Plumevive: pins=1 default_jobs=True paid=no_verified_evidence volunteer=verified_evidence unknown_pay_roles=0 hiring_now=open_qualifying_role_observed
+    0 of 1 postings with usable descriptions asked for AI integration in June 2026 (1 observed)
+    0 of 1 postings with usable descriptions asked for AI integration in October 2026 (1 observed)
+    ads: offers=0 will_not=0 | DOL LCA: no_match_found (0 counted cases) | USCIS: not_checked (0 initial approvals)
+  PASS  C-registry-only.json
+  Tessivar Analytics: pins=0 default_jobs=False paid=no_verified_evidence volunteer=no_verified_evidence unknown_pay_roles=1 hiring_now=no_open_qualifying_role_observed
+    1 of 1 postings with usable descriptions asked for AI integration in November 2026 (1 observed)
+    ads: offers=0 will_not=0 | DOL LCA: no_match_found (0 counted cases) | USCIS: no_match_found (0 initial approvals)
+
+seeded violations (each must be rejected)
+  PASS  city-only posting -> verified site (shape)
+        rejected with: schema: $.sites[2].verification.evidence[0].address_precision: 'locality' is not one of ['street_address', 'building', 'campus']
+  PASS  city-only posting -> candidate site claiming street precision
+        rejected with: cross-record: site site_01J0000000000000000000DEN0: cites posting post_01JNF2YYP7JM32ZZKVW8V0GFDB as street-address evidence, but that posting's locations are ['locality']; a remote or city-only posting cannot support a site
+  PASS  remote posting -> pin at locality precision
+        rejected with: schema: $.map_pins[0].precision: 'locality' is not one of ['rooftop', 'building', 'campus', 'street_address']
+  PASS  remote posting -> pin claiming street precision
+        rejected with: cross-record: map_pin pin_01JEVK3SDE3AFECAXH5AZ5DY23: site site_01JEVK3SDE3AFECAXH5AZ5DY23 is candidate, not verified
+  PASS  remote posting location carrying a geocode
+        rejected with: schema: $.postings[0].locations[0]: matches a forbidden shape (not)
+  PASS  LCA worksite used as site evidence
+        rejected with: schema: $.sites[2].verification.evidence[0].evidence_kind: 'lca_worksite' is not one of ['official_location_listing', 'government_facility_registry', 'on_site_verification', 'job_posting_street_address', 'regulatory_principal_office', 'third_party_directory']
+  PASS  registry-only org forced into default Jobs results
+        rejected with: cross-record: org_search_summaries org_01JD05FRDNCWCETH4RNHCZEJ8C: stored value differs from recomputation in ['jobs_eligibility']
+  PASS  unknown compensation relabelled as paid
+        rejected with: schema: $.role_evidence[0].engagement.determined_by: 'not_determinable' is not one of ['stated_pay', 'stated_employment_relationship', 'regulatory_wage_attestation']
+  PASS  pin opens a different profile
+        rejected with: cross-record: map_pin pin_01JY9NJ0GYDJCB8HGMRKQ8KD9F: opens /org/org_01JMSR8MNBSZQQF9N25V9EP07T, but its site belongs to /org/org_01JXZQZ8G2HTRWXE8PA5ZKGESN
+  PASS  name-only USCIS match accepted without a person
+        rejected with: schema: $.uscis_employer_years[0].attribution.review.status: must be 'accepted', got 'auto_accepted'
+
+all checks passed

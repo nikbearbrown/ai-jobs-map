@@ -1,0 +1,2426 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:ai-jobs-map:schema:independent-v0",
+  "title": "AI Jobs Map: organizations, sites and evidence (independent proposal v0)",
+  "description": "A bundle holds arrays of records, one array per table. In storage each table is a JSONL file; the bundle form is for fixtures and interchange. x-* keywords are annotations read by tools/ajm_check.py for keys and relationships.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["bundle_meta"],
+  "properties": {
+    "bundle_meta": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "schema_version": {"const": "independent-v0"},
+        "as_of": {"$ref": "#/$defs/datetime"},
+        "fictional": {"type": "boolean"},
+        "description": {"type": "string", "minLength": 1}
+      },
+      "required": ["schema_version", "as_of", "fictional"]
+    },
+    "organizations": {"type": "array", "items": {"$ref": "#/$defs/organization"}},
+    "org_identifiers": {"type": "array", "items": {"$ref": "#/$defs/org_identifier"}},
+    "org_relationships": {"type": "array", "items": {"$ref": "#/$defs/org_relationship"}},
+    "attribute_claims": {"type": "array", "items": {"$ref": "#/$defs/attribute_claim"}},
+    "sites": {"type": "array", "items": {"$ref": "#/$defs/site"}},
+    "sources": {"type": "array", "items": {"$ref": "#/$defs/source"}},
+    "postings": {"type": "array", "items": {"$ref": "#/$defs/posting"}},
+    "posting_annotations": {"type": "array", "items": {"$ref": "#/$defs/posting_annotation"}},
+    "lca_cases": {"type": "array", "items": {"$ref": "#/$defs/lca_case"}},
+    "uscis_employer_years": {"type": "array", "items": {"$ref": "#/$defs/uscis_employer_year"}},
+    "funding_filings": {"type": "array", "items": {"$ref": "#/$defs/funding_filing"}},
+    "tax_exempt_records": {"type": "array", "items": {"$ref": "#/$defs/tax_exempt_record"}},
+    "registry_records": {"type": "array", "items": {"$ref": "#/$defs/registry_record"}},
+    "careers_page_checks": {"type": "array", "items": {"$ref": "#/$defs/careers_page_check"}},
+    "role_evidence": {"type": "array", "items": {"$ref": "#/$defs/role_evidence"}},
+    "source_coverage": {"type": "array", "items": {"$ref": "#/$defs/source_coverage"}},
+    "disputes": {"type": "array", "items": {"$ref": "#/$defs/dispute"}},
+    "map_pins": {"type": "array", "items": {"$ref": "#/$defs/map_pin"}},
+    "org_month_stats": {"type": "array", "items": {"$ref": "#/$defs/org_month_stats"}},
+    "org_search_summaries": {"type": "array", "items": {"$ref": "#/$defs/org_search_summary"}}
+  },
+  "x-tables": {
+    "organizations": "organization",
+    "org_identifiers": "org_identifier",
+    "org_relationships": "org_relationship",
+    "attribute_claims": "attribute_claim",
+    "sites": "site",
+    "sources": "source",
+    "postings": "posting",
+    "posting_annotations": "posting_annotation",
+    "lca_cases": "lca_case",
+    "uscis_employer_years": "uscis_employer_year",
+    "funding_filings": "funding_filing",
+    "tax_exempt_records": "tax_exempt_record",
+    "registry_records": "registry_record",
+    "careers_page_checks": "careers_page_check",
+    "role_evidence": "role_evidence",
+    "source_coverage": "source_coverage",
+    "disputes": "dispute",
+    "map_pins": "map_pin",
+    "org_month_stats": "org_month_stats",
+    "org_search_summaries": "org_search_summary"
+  },
+  "x-policy-constants": {
+    "establishing_site_evidence": ["official_location_listing", "government_facility_registry", "on_site_verification"],
+    "pin_precisions": ["rooftop", "building", "campus", "street_address"],
+    "strong_link_methods": ["exact_identifier", "ats_board_owner", "verified_domain"],
+    "qualifying_engagement": ["paid", "volunteer"],
+    "lca_statuses_counted": ["certified", "certified_withdrawn"]
+  },
+  "$defs": {
+    "date_partial": {
+      "type": "string",
+      "pattern": "^\\d{4}(-(0[1-9]|1[0-2])(-(0[1-9]|[12]\\d|3[01]))?)?$",
+      "description": "ISO 8601 date at the precision the source gives (YYYY, YYYY-MM or YYYY-MM-DD). Never pad a year to a full date."
+    },
+    "date": {"type": "string", "pattern": "^\\d{4}-(0[1-9]|1[0-2])-(0[1-9]|[12]\\d|3[01])$"},
+    "datetime": {
+      "type": "string",
+      "pattern": "^\\d{4}-(0[1-9]|1[0-2])-(0[1-9]|[12]\\d|3[01])T([01]\\d|2[0-3]):[0-5]\\d:[0-5]\\d(\\.\\d+)?Z$",
+      "description": "UTC timestamp ending in Z."
+    },
+    "month": {"type": "string", "pattern": "^\\d{4}-(0[1-9]|1[0-2])$"},
+    "country": {
+      "type": "string",
+      "pattern": "^[A-Z]{2}$",
+      "description": "ISO 3166-1 alpha-2. List membership is a separate check."
+    },
+    "subdivision": {"type": "string", "pattern": "^[A-Z]{2}-[A-Z0-9]{1,3}$", "description": "ISO 3166-2, e.g. US-MA."},
+    "currency": {"type": "string", "pattern": "^[A-Z]{3}$", "description": "ISO 4217."},
+    "language": {"type": "string", "pattern": "^[a-z]{2,3}(-[A-Za-z0-9]{2,8})*$", "description": "BCP 47 tag."},
+    "sha256": {"type": "string", "pattern": "^[0-9a-f]{64}$"},
+    "url": {"type": "string", "pattern": "^https?://\\S+$"},
+    "domain": {
+      "type": "string",
+      "pattern": "^([a-z0-9]([a-z0-9-]*[a-z0-9])?\\.)+[a-z]{2,}$",
+      "description": "Registrable domain, lowercase, no scheme or path."
+    },
+    "reviewer_id": {
+      "type": "string",
+      "pattern": "^rvw_[a-z0-9]{4,32}$",
+      "description": "Pseudonymous reviewer or rater id; the roster maps it to a person."
+    },
+    "source_id": {"type": "string", "pattern": "^src_[a-z0-9_]{2,60}$"},
+    "span": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {"start": {"type": "integer", "minimum": 0}, "end": {"type": "integer", "minimum": 0}},
+      "required": ["start", "end"],
+      "description": "Character offsets into the ad-text snapshot named by the posting's description.snapshot_sha256. Ad text itself is never stored here."
+    },
+    "record_ref": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "record_type": {
+          "enum": [
+            "organization",
+            "org_identifier",
+            "org_relationship",
+            "attribute_claim",
+            "site",
+            "source",
+            "posting",
+            "posting_annotation",
+            "lca_case",
+            "uscis_employer_year",
+            "funding_filing",
+            "tax_exempt_record",
+            "registry_record",
+            "careers_page_check",
+            "role_evidence",
+            "source_coverage",
+            "dispute"
+          ]
+        },
+        "record_id": {"type": "string", "minLength": 1}
+      },
+      "required": ["record_type", "record_id"],
+      "description": "Pointer to any record by table and primary key."
+    },
+    "review": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "status": {
+          "enum": ["unreviewed", "auto_accepted", "accepted", "rejected", "disputed"],
+          "description": "accepted means a person accepted it; auto_accepted means a rule or model did, under policy_version."
+        },
+        "method": {"enum": ["none", "rule", "model", "human"]},
+        "reviewer_id": {"$ref": "#/$defs/reviewer_id"},
+        "reviewed_at": {"$ref": "#/$defs/datetime"},
+        "policy_version": {"type": "string", "minLength": 1},
+        "dispute_id": {"type": "string", "pattern": "^dsp_[0-9A-HJKMNP-TV-Z]{26}$"},
+        "note": {"type": "string", "maxLength": 2000}
+      },
+      "required": ["status", "method"],
+      "allOf": [
+        {
+          "if": {"required": ["method"], "properties": {"method": {"const": "human"}}},
+          "then": {"required": ["reviewer_id", "reviewed_at"]}
+        },
+        {
+          "if": {"required": ["status"], "properties": {"status": {"const": "unreviewed"}}},
+          "then": {"properties": {"method": {"const": "none"}}}
+        },
+        {
+          "if": {"required": ["status"], "properties": {"status": {"const": "auto_accepted"}}},
+          "then": {"required": ["policy_version"], "properties": {"method": {"enum": ["rule", "model"]}}}
+        },
+        {
+          "if": {"required": ["status"], "properties": {"status": {"const": "accepted"}}},
+          "then": {"properties": {"method": {"const": "human"}}}
+        },
+        {
+          "if": {"required": ["status"], "properties": {"status": {"const": "disputed"}}},
+          "then": {"required": ["dispute_id"]}
+        }
+      ]
+    },
+    "provenance": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "source_id": {"$ref": "#/$defs/source_id"},
+        "source_record_key": {
+          "type": "string",
+          "minLength": 1,
+          "description": "The source's own key: case number, accession number, ATS job id, registry number."
+        },
+        "source_url": {"$ref": "#/$defs/url"},
+        "retrieved_at": {"$ref": "#/$defs/datetime"},
+        "source_date": {"$ref": "#/$defs/date_partial"},
+        "data_vintage": {
+          "type": "string",
+          "minLength": 1,
+          "description": "Release the record came from, e.g. 'LCA disclosure FY2025 Q4'."
+        },
+        "content_sha256": {"$ref": "#/$defs/sha256"},
+        "extracted_by": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {"tool": {"type": "string", "minLength": 1}, "version": {"type": "string", "minLength": 1}},
+          "required": ["tool", "version"]
+        }
+      },
+      "required": ["source_id", "retrieved_at"],
+      "anyOf": [{"required": ["source_record_key"]}, {"required": ["source_url"]}]
+    },
+    "attribution": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "status": {"enum": ["accepted", "candidate", "rejected", "unresolved"]},
+        "org_id": {"type": "string", "pattern": "^org_[0-9A-HJKMNP-TV-Z]{26}$"},
+        "method": {
+          "enum": [
+            "exact_identifier",
+            "ats_board_owner",
+            "verified_domain",
+            "deterministic_name_location",
+            "probabilistic",
+            "manual",
+            "none"
+          ],
+          "description": "The first three are strong links. Name-based links need human acceptance before they can affect eligibility."
+        },
+        "score": {"type": "number", "minimum": 0, "maximum": 1},
+        "name_as_written": {"type": "string", "minLength": 1},
+        "identifiers_as_written": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "properties": {"scheme": {"type": "string", "minLength": 1}, "value": {"type": "string", "minLength": 1}},
+            "required": ["scheme", "value"]
+          }
+        },
+        "candidates": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "properties": {
+              "org_id": {"type": "string", "pattern": "^org_[0-9A-HJKMNP-TV-Z]{26}$"},
+              "score": {"type": "number", "minimum": 0, "maximum": 1}
+            },
+            "required": ["org_id", "score"]
+          }
+        },
+        "review": {"$ref": "#/$defs/review"}
+      },
+      "required": ["status", "method", "name_as_written", "review"],
+      "description": "Which organization a source record is about, and how we know.",
+      "allOf": [
+        {
+          "if": {"required": ["status"], "properties": {"status": {"enum": ["accepted", "candidate"]}}},
+          "then": {"required": ["org_id"]}
+        },
+        {
+          "if": {"required": ["status"], "properties": {"status": {"const": "accepted"}}},
+          "then": {"properties": {"review": {"properties": {"status": {"enum": ["accepted", "auto_accepted"]}}}}}
+        },
+        {
+          "if": {"required": ["status"], "properties": {"status": {"const": "unresolved"}}},
+          "then": {"not": {"required": ["org_id"]}}
+        },
+        {
+          "if": {
+            "required": ["status", "method"],
+            "properties": {
+              "status": {"const": "accepted"},
+              "method": {"enum": ["deterministic_name_location", "probabilistic"]}
+            }
+          },
+          "then": {"properties": {"review": {"properties": {"status": {"const": "accepted"}}}}}
+        }
+      ]
+    },
+    "address": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "lines": {"type": "array", "items": {"type": "string"}, "maxItems": 4},
+        "locality": {"type": "string", "minLength": 1},
+        "region": {"type": "string", "minLength": 1},
+        "postal_code": {"type": "string", "minLength": 1},
+        "country": {"$ref": "#/$defs/country"},
+        "address_role": {
+          "enum": [
+            "physical_site",
+            "mailing",
+            "registered_office",
+            "registered_agent",
+            "principal_place_of_business",
+            "worksite_as_filed",
+            "unspecified"
+          ],
+          "description": "What the address is FOR. Only physical_site addresses can belong to a site."
+        },
+        "text_as_written": {"type": "string", "minLength": 1}
+      },
+      "required": ["country", "address_role"]
+    },
+    "geocode": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "lat": {"type": "number", "minimum": -90, "maximum": 90},
+        "lon": {"type": "number", "minimum": -180, "maximum": 180},
+        "precision": {
+          "enum": ["rooftop", "building", "campus", "street_address", "postal_code", "locality", "region", "country"]
+        },
+        "method": {"enum": ["geocoder", "manual", "source_provided"]},
+        "geocoder": {"type": "string", "minLength": 1},
+        "geocoded_at": {"$ref": "#/$defs/datetime"}
+      },
+      "required": ["lat", "lon", "precision", "method"]
+    },
+    "engagement": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "category": {"enum": ["paid", "volunteer", "unpaid_other", "unknown"]},
+        "determined_by": {
+          "enum": [
+            "stated_pay",
+            "stated_employment_relationship",
+            "regulatory_wage_attestation",
+            "stated_volunteer",
+            "stated_unpaid",
+            "not_determinable"
+          ]
+        },
+        "note": {"type": "string", "minLength": 1}
+      },
+      "required": ["category", "determined_by"],
+      "description": "Whether a role is paid or volunteer, kept apart from how much it pays.",
+      "allOf": [
+        {
+          "if": {"required": ["category"], "properties": {"category": {"const": "paid"}}},
+          "then": {
+            "properties": {
+              "determined_by": {"enum": ["stated_pay", "stated_employment_relationship", "regulatory_wage_attestation"]}
+            }
+          }
+        },
+        {
+          "if": {"required": ["category"], "properties": {"category": {"const": "volunteer"}}},
+          "then": {"properties": {"determined_by": {"const": "stated_volunteer"}}}
+        },
+        {
+          "if": {"required": ["category"], "properties": {"category": {"const": "unpaid_other"}}},
+          "then": {"properties": {"determined_by": {"const": "stated_unpaid"}}}
+        },
+        {
+          "if": {"required": ["category"], "properties": {"category": {"const": "unknown"}}},
+          "then": {"properties": {"determined_by": {"const": "not_determinable"}}}
+        }
+      ]
+    },
+    "legal_form_value": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "jurisdiction": {"anyOf": [{"$ref": "#/$defs/country"}, {"$ref": "#/$defs/subdivision"}]},
+        "local_name": {
+          "type": "string",
+          "minLength": 1,
+          "description": "Legal form as the jurisdiction names it, e.g. 'association déclarée (loi 1901)'."
+        },
+        "iso20275_elf": {
+          "type": "string",
+          "pattern": "^[A-Z0-9]{4}$",
+          "description": "ISO 20275 Entity Legal Form code, when looked up."
+        }
+      },
+      "required": ["jurisdiction", "local_name"]
+    },
+    "tax_status_value": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "jurisdiction": {"$ref": "#/$defs/country"},
+        "scheme": {
+          "type": "string",
+          "minLength": 1,
+          "description": "e.g. us_irc_501c, us_federal_income_tax, fr_interet_general"
+        },
+        "code": {"type": "string", "minLength": 1},
+        "label": {"type": "string", "minLength": 1}
+      },
+      "required": ["jurisdiction", "scheme", "code"]
+    },
+    "industry_value": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "scheme": {"enum": ["naics_2022", "naics_2017", "isic_rev4", "isic_rev5", "nace_rev2", "ntee", "other"]},
+        "code": {"type": "string", "minLength": 1},
+        "label": {"type": "string", "minLength": 1},
+        "role": {"enum": ["primary", "secondary"]}
+      },
+      "required": ["scheme", "code"]
+    },
+    "name_value": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "name": {"type": "string", "minLength": 1},
+        "name_type": {"enum": ["legal", "trade", "former", "short", "transliteration", "translation", "as_filed_variant"]},
+        "lang": {"$ref": "#/$defs/language"}
+      },
+      "required": ["name", "name_type"]
+    },
+    "organization": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "org_id": {
+          "type": "string",
+          "pattern": "^org_[0-9A-HJKMNP-TV-Z]{26}$",
+          "description": "Opaque, minted once, never reused or derived from a name or tax id."
+        },
+        "record_status": {"enum": ["active", "merged", "withdrawn"]},
+        "merged_into_org_id": {"type": "string", "pattern": "^org_[0-9A-HJKMNP-TV-Z]{26}$"},
+        "withdrawn_reason": {"type": "string", "minLength": 1},
+        "display_name": {"type": "string", "minLength": 1},
+        "names": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "properties": {
+              "name": {"type": "string", "minLength": 1},
+              "name_type": {
+                "enum": ["legal", "trade", "former", "short", "transliteration", "translation", "as_filed_variant"]
+              },
+              "lang": {"$ref": "#/$defs/language"},
+              "valid_from": {"$ref": "#/$defs/date_partial"},
+              "valid_to": {"$ref": "#/$defs/date_partial"},
+              "basis_claim_ids": {"type": "array", "items": {"type": "string", "pattern": "^clm_[0-9A-HJKMNP-TV-Z]{26}$"}}
+            },
+            "required": ["name", "name_type"]
+          }
+        },
+        "classification": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "organization_type": {
+              "type": "object",
+              "additionalProperties": false,
+              "properties": {
+                "status": {"enum": ["resolved", "disputed", "unknown"]},
+                "value": {
+                  "enum": [
+                    "company",
+                    "nonprofit_organization",
+                    "higher_education",
+                    "k12_school",
+                    "hospital_health_system",
+                    "research_institute",
+                    "government_agency",
+                    "intergovernmental_organization",
+                    "religious_organization",
+                    "other"
+                  ]
+                },
+                "basis_claim_ids": {
+                  "type": "array",
+                  "items": {"type": "string", "pattern": "^clm_[0-9A-HJKMNP-TV-Z]{26}$"},
+                  "uniqueItems": true
+                }
+              },
+              "required": ["status", "basis_claim_ids"],
+              "description": "What kind of institution it is. Not its legal form, owner or tax status.",
+              "allOf": [
+                {
+                  "if": {"required": ["status"], "properties": {"status": {"const": "resolved"}}},
+                  "then": {"required": ["value"], "properties": {"basis_claim_ids": {"minItems": 1}}}
+                },
+                {
+                  "if": {"required": ["status"], "properties": {"status": {"const": "disputed"}}},
+                  "then": {"properties": {"basis_claim_ids": {"minItems": 2}}}
+                },
+                {
+                  "if": {"required": ["status"], "properties": {"status": {"const": "unknown"}}},
+                  "then": {"not": {"required": ["value"]}}
+                }
+              ]
+            },
+            "legal_form": {
+              "type": "object",
+              "additionalProperties": false,
+              "properties": {
+                "status": {"enum": ["resolved", "disputed", "unknown"]},
+                "value": {"$ref": "#/$defs/legal_form_value"},
+                "basis_claim_ids": {
+                  "type": "array",
+                  "items": {"type": "string", "pattern": "^clm_[0-9A-HJKMNP-TV-Z]{26}$"},
+                  "uniqueItems": true
+                }
+              },
+              "required": ["status", "basis_claim_ids"],
+              "allOf": [
+                {
+                  "if": {"required": ["status"], "properties": {"status": {"const": "resolved"}}},
+                  "then": {"required": ["value"], "properties": {"basis_claim_ids": {"minItems": 1}}}
+                },
+                {
+                  "if": {"required": ["status"], "properties": {"status": {"const": "disputed"}}},
+                  "then": {"properties": {"basis_claim_ids": {"minItems": 2}}}
+                },
+                {
+                  "if": {"required": ["status"], "properties": {"status": {"const": "unknown"}}},
+                  "then": {"not": {"required": ["value"]}}
+                }
+              ]
+            },
+            "ownership": {
+              "type": "object",
+              "additionalProperties": false,
+              "properties": {
+                "status": {"enum": ["resolved", "disputed", "unknown"]},
+                "value": {
+                  "enum": [
+                    "publicly_traded",
+                    "privately_held",
+                    "government",
+                    "state_owned_enterprise",
+                    "nonprofit_no_owners",
+                    "cooperative_member_owned",
+                    "employee_owned",
+                    "other"
+                  ]
+                },
+                "basis_claim_ids": {
+                  "type": "array",
+                  "items": {"type": "string", "pattern": "^clm_[0-9A-HJKMNP-TV-Z]{26}$"},
+                  "uniqueItems": true
+                }
+              },
+              "required": ["status", "basis_claim_ids"],
+              "allOf": [
+                {
+                  "if": {"required": ["status"], "properties": {"status": {"const": "resolved"}}},
+                  "then": {"required": ["value"], "properties": {"basis_claim_ids": {"minItems": 1}}}
+                },
+                {
+                  "if": {"required": ["status"], "properties": {"status": {"const": "disputed"}}},
+                  "then": {"properties": {"basis_claim_ids": {"minItems": 2}}}
+                },
+                {
+                  "if": {"required": ["status"], "properties": {"status": {"const": "unknown"}}},
+                  "then": {"not": {"required": ["value"]}}
+                }
+              ]
+            },
+            "tax_status": {
+              "type": "object",
+              "additionalProperties": false,
+              "properties": {
+                "status": {"enum": ["resolved", "disputed", "unknown"]},
+                "values": {"type": "array", "items": {"$ref": "#/$defs/tax_status_value"}, "minItems": 1},
+                "basis_claim_ids": {
+                  "type": "array",
+                  "items": {"type": "string", "pattern": "^clm_[0-9A-HJKMNP-TV-Z]{26}$"},
+                  "uniqueItems": true
+                }
+              },
+              "required": ["status", "basis_claim_ids"],
+              "allOf": [
+                {
+                  "if": {"required": ["status"], "properties": {"status": {"const": "resolved"}}},
+                  "then": {"required": ["values"], "properties": {"basis_claim_ids": {"minItems": 1}}}
+                },
+                {
+                  "if": {"required": ["status"], "properties": {"status": {"const": "disputed"}}},
+                  "then": {"properties": {"basis_claim_ids": {"minItems": 2}}}
+                },
+                {
+                  "if": {"required": ["status"], "properties": {"status": {"const": "unknown"}}},
+                  "then": {"not": {"required": ["values"]}}
+                }
+              ]
+            },
+            "industry": {
+              "type": "object",
+              "additionalProperties": false,
+              "properties": {
+                "status": {"enum": ["resolved", "disputed", "unknown"]},
+                "values": {"type": "array", "items": {"$ref": "#/$defs/industry_value"}, "minItems": 1},
+                "basis_claim_ids": {
+                  "type": "array",
+                  "items": {"type": "string", "pattern": "^clm_[0-9A-HJKMNP-TV-Z]{26}$"},
+                  "uniqueItems": true
+                }
+              },
+              "required": ["status", "basis_claim_ids"],
+              "allOf": [
+                {
+                  "if": {"required": ["status"], "properties": {"status": {"const": "resolved"}}},
+                  "then": {"required": ["values"], "properties": {"basis_claim_ids": {"minItems": 1}}}
+                },
+                {
+                  "if": {"required": ["status"], "properties": {"status": {"const": "disputed"}}},
+                  "then": {"properties": {"basis_claim_ids": {"minItems": 2}}}
+                },
+                {
+                  "if": {"required": ["status"], "properties": {"status": {"const": "unknown"}}},
+                  "then": {"not": {"required": ["values"]}}
+                }
+              ]
+            },
+            "operating_status": {
+              "type": "object",
+              "additionalProperties": false,
+              "properties": {
+                "status": {"enum": ["resolved", "disputed", "unknown"]},
+                "value": {"enum": ["operating", "dormant", "closed"]},
+                "basis_claim_ids": {
+                  "type": "array",
+                  "items": {"type": "string", "pattern": "^clm_[0-9A-HJKMNP-TV-Z]{26}$"},
+                  "uniqueItems": true
+                }
+              },
+              "required": ["status", "basis_claim_ids"],
+              "allOf": [
+                {
+                  "if": {"required": ["status"], "properties": {"status": {"const": "resolved"}}},
+                  "then": {"required": ["value"], "properties": {"basis_claim_ids": {"minItems": 1}}}
+                },
+                {
+                  "if": {"required": ["status"], "properties": {"status": {"const": "disputed"}}},
+                  "then": {"properties": {"basis_claim_ids": {"minItems": 2}}}
+                },
+                {
+                  "if": {"required": ["status"], "properties": {"status": {"const": "unknown"}}},
+                  "then": {"not": {"required": ["value"]}}
+                }
+              ]
+            },
+            "headquarters_country": {
+              "type": "object",
+              "additionalProperties": false,
+              "properties": {
+                "status": {"enum": ["resolved", "disputed", "unknown"]},
+                "value": {"$ref": "#/$defs/country"},
+                "basis_claim_ids": {
+                  "type": "array",
+                  "items": {"type": "string", "pattern": "^clm_[0-9A-HJKMNP-TV-Z]{26}$"},
+                  "uniqueItems": true
+                }
+              },
+              "required": ["status", "basis_claim_ids"],
+              "description": "An attribute, not a site. Never produces a pin.",
+              "allOf": [
+                {
+                  "if": {"required": ["status"], "properties": {"status": {"const": "resolved"}}},
+                  "then": {"required": ["value"], "properties": {"basis_claim_ids": {"minItems": 1}}}
+                },
+                {
+                  "if": {"required": ["status"], "properties": {"status": {"const": "disputed"}}},
+                  "then": {"properties": {"basis_claim_ids": {"minItems": 2}}}
+                },
+                {
+                  "if": {"required": ["status"], "properties": {"status": {"const": "unknown"}}},
+                  "then": {"not": {"required": ["value"]}}
+                }
+              ]
+            }
+          },
+          "required": [
+            "organization_type",
+            "legal_form",
+            "ownership",
+            "tax_status",
+            "industry",
+            "operating_status",
+            "headquarters_country"
+          ]
+        },
+        "primary_domain": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "status": {"enum": ["resolved", "disputed", "unknown"]},
+            "value": {"$ref": "#/$defs/domain"},
+            "basis_claim_ids": {
+              "type": "array",
+              "items": {"type": "string", "pattern": "^clm_[0-9A-HJKMNP-TV-Z]{26}$"},
+              "uniqueItems": true
+            }
+          },
+          "required": ["status", "basis_claim_ids"],
+          "allOf": [
+            {
+              "if": {"required": ["status"], "properties": {"status": {"const": "resolved"}}},
+              "then": {"required": ["value"], "properties": {"basis_claim_ids": {"minItems": 1}}}
+            },
+            {
+              "if": {"required": ["status"], "properties": {"status": {"const": "disputed"}}},
+              "then": {"properties": {"basis_claim_ids": {"minItems": 2}}}
+            },
+            {
+              "if": {"required": ["status"], "properties": {"status": {"const": "unknown"}}},
+              "then": {"not": {"required": ["value"]}}
+            }
+          ]
+        },
+        "created_at": {"$ref": "#/$defs/datetime"},
+        "updated_at": {"$ref": "#/$defs/datetime"},
+        "notes": {"type": "string", "minLength": 1}
+      },
+      "required": ["org_id", "record_status", "display_name", "created_at", "updated_at"],
+      "description": "The canonical organization. Identity plus resolved classification, each value pointing at the claims behind it. No counts, no time series, no eligibility flags.",
+      "allOf": [
+        {
+          "if": {"required": ["record_status"], "properties": {"record_status": {"const": "merged"}}},
+          "then": {"required": ["merged_into_org_id"]},
+          "else": {"not": {"required": ["merged_into_org_id"]}}
+        },
+        {
+          "if": {"required": ["record_status"], "properties": {"record_status": {"const": "withdrawn"}}},
+          "then": {"required": ["withdrawn_reason"]}
+        },
+        {
+          "if": {"required": ["record_status"], "properties": {"record_status": {"const": "active"}}},
+          "then": {"required": ["classification", "names"]}
+        }
+      ],
+      "x-table": "organizations",
+      "x-layer": "entity",
+      "x-primary-key": "org_id",
+      "x-foreign-keys": [
+        {"field": "merged_into_org_id", "references": "organization"},
+        {"field": "names[].basis_claim_ids[]", "references": "attribute_claim"},
+        {"field": "classification.*.basis_claim_ids[]", "references": "attribute_claim"},
+        {"field": "primary_domain.basis_claim_ids[]", "references": "attribute_claim"}
+      ]
+    },
+    "org_identifier": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "identifier_id": {"type": "string", "pattern": "^idf_[0-9A-HJKMNP-TV-Z]{26}$"},
+        "org_id": {"type": "string", "pattern": "^org_[0-9A-HJKMNP-TV-Z]{26}$"},
+        "scheme": {
+          "enum": [
+            "us_ein",
+            "us_sec_cik",
+            "us_sam_uei",
+            "us_ipeds_unitid",
+            "us_npi",
+            "us_cms_ccn",
+            "us_state_entity",
+            "gleif_lei",
+            "ror",
+            "wikidata",
+            "opencorporates",
+            "uk_companies_house",
+            "uk_charity_commission",
+            "fr_siren",
+            "fr_rna",
+            "ca_business_number",
+            "web_domain",
+            "ats_board",
+            "other"
+          ]
+        },
+        "value": {"type": "string", "minLength": 1},
+        "jurisdiction": {"anyOf": [{"$ref": "#/$defs/country"}, {"$ref": "#/$defs/subdivision"}]},
+        "scheme_label": {"type": "string", "minLength": 1, "description": "Required when scheme is other."},
+        "status": {"enum": ["active", "retired", "disputed"]},
+        "valid_from": {"$ref": "#/$defs/date_partial"},
+        "valid_to": {"$ref": "#/$defs/date_partial"},
+        "provenance": {"$ref": "#/$defs/provenance"},
+        "review": {"$ref": "#/$defs/review"}
+      },
+      "required": ["identifier_id", "org_id", "scheme", "value", "status", "provenance", "review"],
+      "description": "External identifiers. (scheme, value, jurisdiction) is unique among active identifiers across all organizations.",
+      "allOf": [
+        {
+          "if": {"required": ["scheme"], "properties": {"scheme": {"const": "us_ein"}}},
+          "then": {"properties": {"value": {"pattern": "^\\d{2}-\\d{7}$"}}}
+        },
+        {
+          "if": {"required": ["scheme"], "properties": {"scheme": {"const": "us_sec_cik"}}},
+          "then": {"properties": {"value": {"pattern": "^\\d{10}$"}}}
+        },
+        {
+          "if": {"required": ["scheme"], "properties": {"scheme": {"const": "us_sam_uei"}}},
+          "then": {"properties": {"value": {"pattern": "^[A-Z0-9]{12}$"}}}
+        },
+        {
+          "if": {"required": ["scheme"], "properties": {"scheme": {"const": "us_ipeds_unitid"}}},
+          "then": {"properties": {"value": {"pattern": "^\\d{6}$"}}}
+        },
+        {
+          "if": {"required": ["scheme"], "properties": {"scheme": {"const": "us_npi"}}},
+          "then": {"properties": {"value": {"pattern": "^\\d{10}$"}}}
+        },
+        {
+          "if": {"required": ["scheme"], "properties": {"scheme": {"const": "us_cms_ccn"}}},
+          "then": {"properties": {"value": {"pattern": "^[0-9A-Z]{6}$"}}}
+        },
+        {
+          "if": {"required": ["scheme"], "properties": {"scheme": {"const": "gleif_lei"}}},
+          "then": {"properties": {"value": {"pattern": "^[A-Z0-9]{18}\\d{2}$"}}}
+        },
+        {
+          "if": {"required": ["scheme"], "properties": {"scheme": {"const": "ror"}}},
+          "then": {"properties": {"value": {"pattern": "^0[a-z0-9]{6}\\d{2}$"}}}
+        },
+        {
+          "if": {"required": ["scheme"], "properties": {"scheme": {"const": "wikidata"}}},
+          "then": {"properties": {"value": {"pattern": "^Q\\d+$"}}}
+        },
+        {
+          "if": {"required": ["scheme"], "properties": {"scheme": {"const": "opencorporates"}}},
+          "then": {"properties": {"value": {"pattern": "^[a-z]{2}(_[a-z]{2})?/\\S+$"}}}
+        },
+        {
+          "if": {"required": ["scheme"], "properties": {"scheme": {"const": "uk_companies_house"}}},
+          "then": {"properties": {"value": {"pattern": "^[A-Z0-9]{8}$"}}}
+        },
+        {
+          "if": {"required": ["scheme"], "properties": {"scheme": {"const": "uk_charity_commission"}}},
+          "then": {"properties": {"value": {"pattern": "^\\d{6,7}$"}}}
+        },
+        {
+          "if": {"required": ["scheme"], "properties": {"scheme": {"const": "fr_siren"}}},
+          "then": {"properties": {"value": {"pattern": "^\\d{9}$"}}}
+        },
+        {
+          "if": {"required": ["scheme"], "properties": {"scheme": {"const": "fr_rna"}}},
+          "then": {"properties": {"value": {"pattern": "^W\\d{9}$"}}}
+        },
+        {
+          "if": {"required": ["scheme"], "properties": {"scheme": {"const": "ca_business_number"}}},
+          "then": {"properties": {"value": {"pattern": "^\\d{9}$"}}}
+        },
+        {
+          "if": {"required": ["scheme"], "properties": {"scheme": {"const": "web_domain"}}},
+          "then": {"properties": {"value": {"pattern": "^([a-z0-9]([a-z0-9-]*[a-z0-9])?\\.)+[a-z]{2,}$"}}}
+        },
+        {
+          "if": {"required": ["scheme"], "properties": {"scheme": {"const": "ats_board"}}},
+          "then": {"properties": {"value": {"pattern": "^[a-z0-9_-]+:[A-Za-z0-9_.-]+$"}}}
+        },
+        {
+          "if": {"required": ["scheme"], "properties": {"scheme": {"const": "us_state_entity"}}},
+          "then": {"required": ["jurisdiction"], "properties": {"jurisdiction": {"pattern": "^US-[A-Z]{2}$"}}}
+        },
+        {
+          "if": {"required": ["scheme"], "properties": {"scheme": {"const": "other"}}},
+          "then": {"required": ["scheme_label"]}
+        }
+      ],
+      "x-table": "org_identifiers",
+      "x-layer": "entity",
+      "x-primary-key": "identifier_id",
+      "x-foreign-keys": [{"field": "org_id", "references": "organization"}],
+      "x-unique-when-active": ["scheme", "value", "jurisdiction"]
+    },
+    "org_relationship": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "relationship_id": {"type": "string", "pattern": "^rel_[0-9A-HJKMNP-TV-Z]{26}$"},
+        "subject_org_id": {"type": "string", "pattern": "^org_[0-9A-HJKMNP-TV-Z]{26}$"},
+        "predicate": {
+          "enum": [
+            "subsidiary_of",
+            "unit_of",
+            "acquired_by",
+            "merged_into",
+            "member_of_system",
+            "fiscally_sponsored_by",
+            "affiliated_with"
+          ]
+        },
+        "object_org_id": {"type": "string", "pattern": "^org_[0-9A-HJKMNP-TV-Z]{26}$"},
+        "ownership_share": {"type": "number", "minimum": 0, "maximum": 1},
+        "valid_from": {"$ref": "#/$defs/date_partial"},
+        "valid_to": {"$ref": "#/$defs/date_partial"},
+        "provenance": {"$ref": "#/$defs/provenance"},
+        "review": {"$ref": "#/$defs/review"}
+      },
+      "required": ["relationship_id", "subject_org_id", "predicate", "object_org_id", "provenance", "review"],
+      "description": "Dated links between organizations. Evidence stays on the entity it names; roll-ups are a search option, never inherited eligibility.",
+      "x-table": "org_relationships",
+      "x-layer": "entity",
+      "x-primary-key": "relationship_id",
+      "x-foreign-keys": [
+        {"field": "subject_org_id", "references": "organization"},
+        {"field": "object_org_id", "references": "organization"}
+      ]
+    },
+    "attribute_claim": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "claim_id": {"type": "string", "pattern": "^clm_[0-9A-HJKMNP-TV-Z]{26}$"},
+        "org_id": {"type": "string", "pattern": "^org_[0-9A-HJKMNP-TV-Z]{26}$"},
+        "attribute": {
+          "enum": [
+            "name",
+            "organization_type",
+            "legal_form",
+            "ownership",
+            "tax_status",
+            "industry",
+            "operating_status",
+            "headquarters_country",
+            "primary_domain",
+            "founded"
+          ]
+        },
+        "value": {"description": "Typed by attribute; see allOf."},
+        "valid_from": {"$ref": "#/$defs/date_partial"},
+        "valid_to": {"$ref": "#/$defs/date_partial"},
+        "derived_from": {"$ref": "#/$defs/record_ref"},
+        "provenance": {"$ref": "#/$defs/provenance"},
+        "review": {"$ref": "#/$defs/review"}
+      },
+      "required": ["claim_id", "org_id", "attribute", "value", "provenance", "review"],
+      "description": "One source's assertion about one attribute. Conflicting claims coexist; the organization record says which it shows and whether that is disputed.",
+      "allOf": [
+        {
+          "if": {"required": ["attribute"], "properties": {"attribute": {"const": "name"}}},
+          "then": {"properties": {"value": {"$ref": "#/$defs/name_value"}}}
+        },
+        {
+          "if": {"required": ["attribute"], "properties": {"attribute": {"const": "organization_type"}}},
+          "then": {
+            "properties": {
+              "value": {
+                "enum": [
+                  "company",
+                  "nonprofit_organization",
+                  "higher_education",
+                  "k12_school",
+                  "hospital_health_system",
+                  "research_institute",
+                  "government_agency",
+                  "intergovernmental_organization",
+                  "religious_organization",
+                  "other"
+                ]
+              }
+            }
+          }
+        },
+        {
+          "if": {"required": ["attribute"], "properties": {"attribute": {"const": "legal_form"}}},
+          "then": {"properties": {"value": {"$ref": "#/$defs/legal_form_value"}}}
+        },
+        {
+          "if": {"required": ["attribute"], "properties": {"attribute": {"const": "ownership"}}},
+          "then": {
+            "properties": {
+              "value": {
+                "enum": [
+                  "publicly_traded",
+                  "privately_held",
+                  "government",
+                  "state_owned_enterprise",
+                  "nonprofit_no_owners",
+                  "cooperative_member_owned",
+                  "employee_owned",
+                  "other"
+                ]
+              }
+            }
+          }
+        },
+        {
+          "if": {"required": ["attribute"], "properties": {"attribute": {"const": "tax_status"}}},
+          "then": {"properties": {"value": {"$ref": "#/$defs/tax_status_value"}}}
+        },
+        {
+          "if": {"required": ["attribute"], "properties": {"attribute": {"const": "industry"}}},
+          "then": {"properties": {"value": {"$ref": "#/$defs/industry_value"}}}
+        },
+        {
+          "if": {"required": ["attribute"], "properties": {"attribute": {"const": "operating_status"}}},
+          "then": {"properties": {"value": {"enum": ["operating", "dormant", "closed"]}}}
+        },
+        {
+          "if": {"required": ["attribute"], "properties": {"attribute": {"const": "headquarters_country"}}},
+          "then": {"properties": {"value": {"$ref": "#/$defs/country"}}}
+        },
+        {
+          "if": {"required": ["attribute"], "properties": {"attribute": {"const": "primary_domain"}}},
+          "then": {"properties": {"value": {"$ref": "#/$defs/domain"}}}
+        },
+        {
+          "if": {"required": ["attribute"], "properties": {"attribute": {"const": "founded"}}},
+          "then": {"properties": {"value": {"$ref": "#/$defs/date_partial"}}}
+        }
+      ],
+      "x-table": "attribute_claims",
+      "x-layer": "evidence",
+      "x-primary-key": "claim_id",
+      "x-foreign-keys": [{"field": "org_id", "references": "organization"}],
+      "x-polymorphic-refs": ["derived_from"]
+    },
+    "site": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "site_id": {"type": "string", "pattern": "^site_[0-9A-HJKMNP-TV-Z]{26}$"},
+        "org_id": {"type": "string", "pattern": "^org_[0-9A-HJKMNP-TV-Z]{26}$"},
+        "site_name": {"type": "string", "minLength": 1},
+        "site_types": {
+          "type": "array",
+          "items": {
+            "enum": [
+              "headquarters",
+              "office",
+              "campus",
+              "research_lab",
+              "hospital_facility",
+              "clinic",
+              "field_office",
+              "plant_or_warehouse",
+              "retail_location",
+              "other"
+            ]
+          },
+          "minItems": 1,
+          "uniqueItems": true
+        },
+        "address": {"allOf": [{"$ref": "#/$defs/address"}, {"properties": {"address_role": {"const": "physical_site"}}}]},
+        "geocode": {"$ref": "#/$defs/geocode"},
+        "verification": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "status": {"enum": ["verified", "candidate", "rejected", "retired"]},
+            "evidence": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "additionalProperties": false,
+                "properties": {
+                  "evidence_kind": {
+                    "enum": [
+                      "official_location_listing",
+                      "government_facility_registry",
+                      "on_site_verification",
+                      "job_posting_street_address",
+                      "regulatory_principal_office",
+                      "third_party_directory"
+                    ],
+                    "description": "Establishing kinds can carry a site to a pin. Corroborating kinds cannot on their own. Registered-agent, mailing, LCA-worksite and city-only or remote posting locations are not site evidence at all."
+                  },
+                  "record_ref": {"$ref": "#/$defs/record_ref"},
+                  "url": {"$ref": "#/$defs/url"},
+                  "observed_at": {"$ref": "#/$defs/datetime"},
+                  "address_precision": {
+                    "enum": ["street_address", "building", "campus", "postal_code", "locality", "region", "country"]
+                  },
+                  "note": {"type": "string", "minLength": 1}
+                },
+                "required": ["evidence_kind", "observed_at", "address_precision"],
+                "allOf": [
+                  {"anyOf": [{"required": ["record_ref"]}, {"required": ["url"]}]},
+                  {
+                    "if": {
+                      "required": ["evidence_kind"],
+                      "properties": {"evidence_kind": {"const": "job_posting_street_address"}}
+                    },
+                    "then": {
+                      "required": ["record_ref"],
+                      "properties": {
+                        "record_ref": {"properties": {"record_type": {"const": "posting"}}},
+                        "address_precision": {"enum": ["street_address", "building", "campus"]}
+                      }
+                    }
+                  },
+                  {
+                    "if": {
+                      "required": ["evidence_kind"],
+                      "properties": {
+                        "evidence_kind": {
+                          "enum": [
+                            "official_location_listing",
+                            "government_facility_registry",
+                            "on_site_verification"
+                          ]
+                        }
+                      }
+                    },
+                    "then": {"properties": {"address_precision": {"enum": ["street_address", "building", "campus"]}}}
+                  }
+                ]
+              }
+            },
+            "review": {"$ref": "#/$defs/review"}
+          },
+          "required": ["status", "evidence", "review"]
+        },
+        "active_period": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {"from": {"$ref": "#/$defs/date_partial"}, "to": {"$ref": "#/$defs/date_partial"}}
+        },
+        "created_at": {"$ref": "#/$defs/datetime"},
+        "updated_at": {"$ref": "#/$defs/datetime"}
+      },
+      "required": ["site_id", "org_id", "site_types", "address", "geocode", "verification", "created_at"],
+      "description": "A physical place where the organization operates. One organization, many sites; a shared building is one site per organization.",
+      "allOf": [
+        {
+          "if": {
+            "required": ["verification"],
+            "properties": {"verification": {"required": ["status"], "properties": {"status": {"const": "verified"}}}}
+          },
+          "then": {
+            "properties": {
+              "geocode": {"properties": {"precision": {"enum": ["rooftop", "building", "campus", "street_address"]}}},
+              "verification": {
+                "properties": {
+                  "evidence": {
+                    "contains": {
+                      "required": ["evidence_kind"],
+                      "properties": {
+                        "evidence_kind": {
+                          "enum": [
+                            "official_location_listing",
+                            "government_facility_registry",
+                            "on_site_verification"
+                          ]
+                        }
+                      }
+                    }
+                  },
+                  "review": {"properties": {"status": {"enum": ["accepted", "auto_accepted"]}}}
+                }
+              }
+            }
+          }
+        }
+      ],
+      "x-table": "sites",
+      "x-layer": "entity",
+      "x-primary-key": "site_id",
+      "x-foreign-keys": [{"field": "org_id", "references": "organization"}],
+      "x-polymorphic-refs": ["verification.evidence[].record_ref"]
+    },
+    "source": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "source_id": {"$ref": "#/$defs/source_id"},
+        "name": {"type": "string", "minLength": 1},
+        "publisher": {"type": "string", "minLength": 1},
+        "url": {"$ref": "#/$defs/url"},
+        "license": {"type": "string", "minLength": 1},
+        "evidence_class": {
+          "enum": [
+            "role_listing",
+            "organization_self_published",
+            "sponsorship_filing",
+            "sponsorship_outcome",
+            "funding_filing",
+            "tax_registry",
+            "corporate_registry",
+            "location_registry",
+            "manual_review",
+            "aggregator"
+          ],
+          "description": "What this source can show. Only role_listing, organization_self_published and sponsorship_filing records can become role evidence."
+        },
+        "notes": {"type": "string", "minLength": 1}
+      },
+      "required": ["source_id", "name", "evidence_class"],
+      "x-table": "sources",
+      "x-layer": "evidence",
+      "x-primary-key": "source_id"
+    },
+    "posting_location": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "kind": {"enum": ["street_address", "locality", "region", "country", "remote", "hybrid", "unspecified"]},
+        "text_as_written": {"type": "string", "minLength": 1},
+        "locality": {"type": "string", "minLength": 1},
+        "region": {"type": "string", "minLength": 1},
+        "country": {"$ref": "#/$defs/country"},
+        "remote_scope": {
+          "type": "array",
+          "items": {"anyOf": [{"$ref": "#/$defs/country"}, {"const": "global"}]},
+          "minItems": 1
+        },
+        "address": {"$ref": "#/$defs/address"},
+        "geocode": {"$ref": "#/$defs/geocode"}
+      },
+      "required": ["kind", "text_as_written"],
+      "description": "Where an ad says the job is. A posting location is never a site; only a street_address location can be cited as corroborating site evidence.",
+      "allOf": [
+        {
+          "if": {
+            "required": ["kind"],
+            "properties": {"kind": {"enum": ["locality", "region", "country", "remote", "unspecified"]}}
+          },
+          "then": {"not": {"anyOf": [{"required": ["address"]}, {"required": ["geocode"]}]}}
+        },
+        {
+          "if": {"required": ["kind"], "properties": {"kind": {"const": "street_address"}}},
+          "then": {"required": ["address"]}
+        },
+        {
+          "if": {"required": ["kind"], "properties": {"kind": {"const": "remote"}}},
+          "then": {"required": ["remote_scope"]}
+        }
+      ]
+    },
+    "posting": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "posting_id": {"type": "string", "pattern": "^post_[0-9A-HJKMNP-TV-Z]{26}$"},
+        "source_native": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {"source_id": {"$ref": "#/$defs/source_id"}, "external_id": {"type": "string", "minLength": 1}},
+          "required": ["source_id", "external_id"]
+        },
+        "duplicate_cluster_id": {
+          "type": "string",
+          "pattern": "^pcl_[0-9A-HJKMNP-TV-Z]{26}$",
+          "description": "Same ad seen on several boards or reposted: one cluster, counted once."
+        },
+        "attribution": {"$ref": "#/$defs/attribution"},
+        "title_as_written": {"type": "string", "minLength": 1},
+        "engagement_as_stated": {"$ref": "#/$defs/engagement"},
+        "compensation": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "status": {"enum": ["stated", "not_stated"]},
+            "min": {"type": "number", "minimum": 0},
+            "max": {"type": "number", "minimum": 0},
+            "currency": {"$ref": "#/$defs/currency"},
+            "period": {"enum": ["hour", "day", "week", "month", "year", "total", "other"]}
+          },
+          "required": ["status"],
+          "allOf": [
+            {
+              "if": {"required": ["status"], "properties": {"status": {"const": "stated"}}},
+              "then": {"required": ["currency", "period"], "anyOf": [{"required": ["min"]}, {"required": ["max"]}]},
+              "else": {"not": {"anyOf": [{"required": ["min"]}, {"required": ["max"]}]}}
+            }
+          ]
+        },
+        "employment_types": {
+          "type": "array",
+          "items": {
+            "enum": [
+              "full_time",
+              "part_time",
+              "contract",
+              "temporary",
+              "internship",
+              "apprenticeship",
+              "fellowship",
+              "volunteer_shift",
+              "other",
+              "unknown"
+            ]
+          },
+          "uniqueItems": true
+        },
+        "description": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "status": {"enum": ["usable", "partial", "missing", "boilerplate_only", "unreadable"]},
+            "language": {"$ref": "#/$defs/language"},
+            "char_count": {"type": "integer", "minimum": 0},
+            "snapshot_sha256": {"$ref": "#/$defs/sha256"}
+          },
+          "required": ["status"],
+          "allOf": [
+            {
+              "if": {
+                "required": ["status"],
+                "properties": {"status": {"enum": ["usable", "partial", "boilerplate_only"]}}
+              },
+              "then": {"required": ["snapshot_sha256", "language"]}
+            }
+          ]
+        },
+        "locations": {"type": "array", "items": {"$ref": "#/$defs/posting_location"}, "minItems": 1},
+        "dates": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "source_posted_date": {"$ref": "#/$defs/date_partial"},
+            "first_observed_at": {"$ref": "#/$defs/datetime"},
+            "last_observed_at": {"$ref": "#/$defs/datetime"},
+            "closed_observed_at": {"$ref": "#/$defs/datetime"},
+            "valid_through": {"$ref": "#/$defs/date"}
+          },
+          "required": ["first_observed_at", "last_observed_at"]
+        },
+        "provenance": {"$ref": "#/$defs/provenance"},
+        "review": {"$ref": "#/$defs/review"}
+      },
+      "required": [
+        "posting_id",
+        "source_native",
+        "duplicate_cluster_id",
+        "attribution",
+        "title_as_written",
+        "engagement_as_stated",
+        "compensation",
+        "description",
+        "locations",
+        "dates",
+        "provenance",
+        "review"
+      ],
+      "description": "One job or volunteer ad as observed on one source. Facts as stated; interpretation lives in posting_annotation.",
+      "x-table": "postings",
+      "x-layer": "evidence",
+      "x-primary-key": "posting_id",
+      "x-unique": [["source_native.source_id", "source_native.external_id"]],
+      "x-foreign-keys": [
+        {"field": "attribution.org_id", "references": "organization"},
+        {"field": "source_native.source_id", "references": "source"},
+        {"field": "provenance.source_id", "references": "source"}
+      ]
+    },
+    "ai_work_result": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "status": {"enum": ["ai_signal_observed", "no_ai_signal_observed", "insufficient_description"]},
+        "labels": {"type": "array", "items": {"enum": ["builds_ai", "integrates_ai", "uses_ai"]}, "uniqueItems": true},
+        "evidence_spans": {"type": "array", "items": {"$ref": "#/$defs/span"}}
+      },
+      "required": ["status", "labels"],
+      "allOf": [
+        {
+          "if": {"required": ["status"], "properties": {"status": {"const": "ai_signal_observed"}}},
+          "then": {"required": ["evidence_spans"], "properties": {"labels": {"minItems": 1}}},
+          "else": {"properties": {"labels": {"maxItems": 0}}}
+        }
+      ]
+    },
+    "skills_result": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "mentions": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "properties": {
+              "scheme": {"enum": ["esco", "onet", "lightcast_open", "pipeline_ngram", "other"]},
+              "code": {"type": "string", "minLength": 1},
+              "label": {"type": "string", "minLength": 1},
+              "requirement": {"enum": ["required", "preferred", "mentioned"]},
+              "span": {"$ref": "#/$defs/span"}
+            },
+            "required": ["scheme", "label", "requirement"]
+          }
+        }
+      },
+      "required": ["mentions"]
+    },
+    "sponsorship_result": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "status": {
+          "enum": [
+            "offers_sponsorship",
+            "will_not_sponsor",
+            "requires_existing_authorization",
+            "mentions_visa_without_commitment",
+            "no_statement_observed",
+            "insufficient_description"
+          ]
+        },
+        "evidence_spans": {"type": "array", "items": {"$ref": "#/$defs/span"}}
+      },
+      "required": ["status"],
+      "description": "What the AD says about visas. Not a filing, not an outcome.",
+      "allOf": [
+        {
+          "if": {
+            "required": ["status"],
+            "properties": {
+              "status": {
+                "enum": [
+                  "offers_sponsorship",
+                  "will_not_sponsor",
+                  "requires_existing_authorization",
+                  "mentions_visa_without_commitment"
+                ]
+              }
+            }
+          },
+          "then": {"required": ["evidence_spans"]}
+        }
+      ]
+    },
+    "posting_annotation": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "annotation_id": {"type": "string", "pattern": "^ann_[0-9A-HJKMNP-TV-Z]{26}$"},
+        "posting_id": {"type": "string", "pattern": "^post_[0-9A-HJKMNP-TV-Z]{26}$"},
+        "task": {"enum": ["ai_work", "skills", "sponsorship_statement"]},
+        "annotator": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "kind": {"enum": ["rule", "model", "human"]},
+            "name": {"type": "string", "minLength": 1},
+            "version": {"type": "string", "minLength": 1}
+          },
+          "required": ["kind", "name", "version"]
+        },
+        "annotated_at": {"$ref": "#/$defs/datetime"},
+        "result": {"type": "object"},
+        "confidence": {"type": "number", "minimum": 0, "maximum": 1},
+        "supersedes_annotation_id": {"type": "string", "pattern": "^ann_[0-9A-HJKMNP-TV-Z]{26}$"},
+        "review": {"$ref": "#/$defs/review"}
+      },
+      "required": ["annotation_id", "posting_id", "task", "annotator", "annotated_at", "result", "review"],
+      "description": "One reading of one posting by one rule, model or person. Several can exist and disagree.",
+      "allOf": [
+        {
+          "if": {"required": ["task"], "properties": {"task": {"const": "ai_work"}}},
+          "then": {"properties": {"result": {"$ref": "#/$defs/ai_work_result"}}}
+        },
+        {
+          "if": {"required": ["task"], "properties": {"task": {"const": "skills"}}},
+          "then": {"properties": {"result": {"$ref": "#/$defs/skills_result"}}}
+        },
+        {
+          "if": {"required": ["task"], "properties": {"task": {"const": "sponsorship_statement"}}},
+          "then": {"properties": {"result": {"$ref": "#/$defs/sponsorship_result"}}}
+        }
+      ],
+      "x-table": "posting_annotations",
+      "x-layer": "evidence",
+      "x-primary-key": "annotation_id",
+      "x-foreign-keys": [
+        {"field": "posting_id", "references": "posting"},
+        {"field": "supersedes_annotation_id", "references": "posting_annotation"}
+      ]
+    },
+    "lca_case": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "lca_id": {
+          "type": "string",
+          "pattern": "^lca_I-\\d{3}-\\d{5}-\\d{6}$",
+          "description": "lca_ + DOL case number."
+        },
+        "case_number": {"type": "string", "pattern": "^I-\\d{3}-\\d{5}-\\d{6}$"},
+        "visa_class": {"enum": ["H-1B", "H-1B1 Chile", "H-1B1 Singapore", "E-3 Australian"]},
+        "case_status": {"enum": ["certified", "certified_withdrawn", "withdrawn", "denied"]},
+        "received_date": {"$ref": "#/$defs/date"},
+        "decision_date": {"$ref": "#/$defs/date"},
+        "disclosure_fiscal_year": {"type": "integer", "minimum": 2000, "maximum": 2100},
+        "employer_as_filed": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "name": {"type": "string", "minLength": 1},
+            "trade_name_dba": {"type": "string", "minLength": 1},
+            "fein": {"type": "string", "pattern": "^\\d{2}-\\d{7}$"},
+            "address": {"$ref": "#/$defs/address"},
+            "naics_code": {"type": "string", "pattern": "^\\d{2,6}$"}
+          },
+          "required": ["name"]
+        },
+        "attribution": {"$ref": "#/$defs/attribution"},
+        "job": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "title_as_filed": {"type": "string", "minLength": 1},
+            "soc_code": {"type": "string", "pattern": "^\\d{2}-\\d{4}(\\.\\d{2})?$"},
+            "soc_title": {"type": "string", "minLength": 1},
+            "full_time": {"type": "boolean"},
+            "begin_date": {"$ref": "#/$defs/date"},
+            "end_date": {"$ref": "#/$defs/date"}
+          },
+          "required": ["title_as_filed", "soc_code"]
+        },
+        "total_worker_positions": {"type": ["integer", "null"], "minimum": 1},
+        "wage_offered": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "from": {"type": "number", "minimum": 0},
+            "to": {"type": ["number", "null"], "minimum": 0},
+            "unit": {"enum": ["hour", "week", "bi_weekly", "month", "year"]},
+            "currency": {"const": "USD"}
+          },
+          "required": ["from", "unit", "currency"]
+        },
+        "prevailing_wage": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "amount": {"type": "number", "minimum": 0},
+            "unit": {"enum": ["hour", "week", "bi_weekly", "month", "year"]},
+            "level": {"enum": ["I", "II", "III", "IV", "not_applicable"]}
+          },
+          "required": ["amount", "unit"]
+        },
+        "worksites": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "properties": {
+              "address": {
+                "allOf": [
+                  {"$ref": "#/$defs/address"},
+                  {"properties": {"address_role": {"const": "worksite_as_filed"}}}
+                ]
+              },
+              "worker_positions": {"type": ["integer", "null"], "minimum": 1}
+            },
+            "required": ["address"]
+          },
+          "minItems": 1
+        },
+        "provenance": {"$ref": "#/$defs/provenance"},
+        "review": {"$ref": "#/$defs/review"}
+      },
+      "required": [
+        "lca_id",
+        "case_number",
+        "visa_class",
+        "case_status",
+        "received_date",
+        "disclosure_fiscal_year",
+        "employer_as_filed",
+        "attribution",
+        "job",
+        "wage_offered",
+        "worksites",
+        "provenance",
+        "review"
+      ],
+      "description": "A DOL Labor Condition Application: an employer's attestation for a specific position and wage. Not a petition, not a hire. Worksites are where the worker was to work, which may be a client's premises, so they are never site evidence.",
+      "x-table": "lca_cases",
+      "x-layer": "evidence",
+      "x-primary-key": "lca_id",
+      "x-foreign-keys": [
+        {"field": "attribution.org_id", "references": "organization"},
+        {"field": "provenance.source_id", "references": "source"}
+      ]
+    },
+    "uscis_employer_year": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "uscis_row_id": {"type": "string", "pattern": "^uhy_[0-9A-HJKMNP-TV-Z]{26}$"},
+        "fiscal_year": {"type": "integer", "minimum": 2009, "maximum": 2100},
+        "employer_as_published": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "name": {"type": "string", "minLength": 1},
+            "tax_id_fragment": {"type": "string", "pattern": "^\\d{1,4}$"},
+            "city": {"type": "string", "minLength": 1},
+            "state": {"type": "string", "pattern": "^[A-Z]{2}$"},
+            "zip": {"type": "string", "pattern": "^\\d{5}$"},
+            "naics_code": {"type": "string", "minLength": 1}
+          },
+          "required": ["name"]
+        },
+        "counts": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "initial_approvals": {"type": "integer", "minimum": 0},
+            "initial_denials": {"type": "integer", "minimum": 0},
+            "continuing_approvals": {"type": "integer", "minimum": 0},
+            "continuing_denials": {"type": "integer", "minimum": 0}
+          },
+          "required": ["initial_approvals", "initial_denials", "continuing_approvals", "continuing_denials"]
+        },
+        "attribution": {"$ref": "#/$defs/attribution"},
+        "provenance": {"$ref": "#/$defs/provenance"},
+        "review": {"$ref": "#/$defs/review"}
+      },
+      "required": [
+        "uscis_row_id",
+        "fiscal_year",
+        "employer_as_published",
+        "counts",
+        "attribution",
+        "provenance",
+        "review"
+      ],
+      "description": "One row of USCIS H-1B Employer Data Hub: petition decisions by employer and fiscal year, as published. Counts are decisions on petitions, not people or roles.",
+      "x-table": "uscis_employer_years",
+      "x-layer": "evidence",
+      "x-primary-key": "uscis_row_id",
+      "x-foreign-keys": [
+        {"field": "attribution.org_id", "references": "organization"},
+        {"field": "provenance.source_id", "references": "source"}
+      ]
+    },
+    "funding_filing": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "filing_id": {"type": "string", "pattern": "^fdg_[0-9A-HJKMNP-TV-Z]{26}$"},
+        "accession_number": {"type": "string", "pattern": "^\\d{10}-\\d{2}-\\d{6}$"},
+        "cik": {"type": "string", "pattern": "^\\d{10}$"},
+        "form_type": {"enum": ["D", "D/A"]},
+        "filed_date": {"$ref": "#/$defs/date"},
+        "issuer_as_filed": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "name": {"type": "string", "minLength": 1},
+            "entity_type": {"type": "string", "minLength": 1},
+            "jurisdiction_of_incorporation": {"type": "string", "minLength": 1},
+            "year_of_incorporation": {"type": "string", "pattern": "^\\d{4}$"},
+            "address": {
+              "allOf": [
+                {"$ref": "#/$defs/address"},
+                {"properties": {"address_role": {"const": "principal_place_of_business"}}}
+              ]
+            }
+          },
+          "required": ["name"]
+        },
+        "industry_group_as_filed": {"type": "string", "minLength": 1},
+        "offering": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "total_offering_amount": {"type": ["number", "null"], "minimum": 0},
+            "indefinite": {"type": "boolean"},
+            "total_amount_sold": {"type": "number", "minimum": 0},
+            "date_of_first_sale": {"$ref": "#/$defs/date_partial"}
+          }
+        },
+        "attribution": {"$ref": "#/$defs/attribution"},
+        "provenance": {"$ref": "#/$defs/provenance"},
+        "review": {"$ref": "#/$defs/review"}
+      },
+      "required": [
+        "filing_id",
+        "accession_number",
+        "cik",
+        "form_type",
+        "filed_date",
+        "issuer_as_filed",
+        "attribution",
+        "provenance",
+        "review"
+      ],
+      "description": "SEC Form D. Evidence of existence and fundraising, never of hiring.",
+      "x-table": "funding_filings",
+      "x-layer": "evidence",
+      "x-primary-key": "filing_id",
+      "x-foreign-keys": [
+        {"field": "attribution.org_id", "references": "organization"},
+        {"field": "provenance.source_id", "references": "source"}
+      ]
+    },
+    "tax_exempt_record": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "record_id": {"type": "string", "pattern": "^txr_[0-9A-HJKMNP-TV-Z]{26}$"},
+        "record_kind": {"enum": ["eo_bmf", "pub78", "form_990", "revocation_list"]},
+        "ein": {"type": "string", "pattern": "^\\d{2}-\\d{7}$"},
+        "subsection_code": {"type": "string", "pattern": "^\\d{2}$"},
+        "foundation_code": {"type": "string", "minLength": 1},
+        "ntee_code": {"type": "string", "minLength": 1},
+        "ruling_date": {"$ref": "#/$defs/date_partial"},
+        "tax_period": {"$ref": "#/$defs/month"},
+        "employees_reported": {"type": ["integer", "null"], "minimum": 0},
+        "volunteers_reported": {"type": ["integer", "null"], "minimum": 0},
+        "address": {"$ref": "#/$defs/address"},
+        "attribution": {"$ref": "#/$defs/attribution"},
+        "provenance": {"$ref": "#/$defs/provenance"},
+        "review": {"$ref": "#/$defs/review"}
+      },
+      "required": ["record_id", "record_kind", "ein", "attribution", "provenance", "review"],
+      "description": "IRS exempt-organization records. Evidence of tax status; head counts here are not role evidence.",
+      "x-table": "tax_exempt_records",
+      "x-layer": "evidence",
+      "x-primary-key": "record_id",
+      "x-foreign-keys": [
+        {"field": "attribution.org_id", "references": "organization"},
+        {"field": "provenance.source_id", "references": "source"}
+      ]
+    },
+    "registry_record": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "record_id": {"type": "string", "pattern": "^reg_[0-9A-HJKMNP-TV-Z]{26}$"},
+        "registry": {
+          "enum": [
+            "us_state_business_registry",
+            "uk_companies_house",
+            "fr_rna",
+            "fr_sirene",
+            "gleif",
+            "opencorporates",
+            "charity_register",
+            "startup_directory",
+            "other"
+          ]
+        },
+        "jurisdiction": {"anyOf": [{"$ref": "#/$defs/country"}, {"$ref": "#/$defs/subdivision"}]},
+        "entity_number": {"type": "string", "minLength": 1},
+        "name_as_registered": {"type": "string", "minLength": 1},
+        "legal_form_as_registered": {"type": "string", "minLength": 1},
+        "registry_status": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "as_written": {"type": "string", "minLength": 1},
+            "normalized": {"enum": ["active", "inactive", "dissolved", "unknown"]}
+          },
+          "required": ["as_written", "normalized"]
+        },
+        "registered_date": {"$ref": "#/$defs/date_partial"},
+        "addresses": {"type": "array", "items": {"$ref": "#/$defs/address"}},
+        "attribution": {"$ref": "#/$defs/attribution"},
+        "provenance": {"$ref": "#/$defs/provenance"},
+        "review": {"$ref": "#/$defs/review"}
+      },
+      "required": [
+        "record_id",
+        "registry",
+        "jurisdiction",
+        "entity_number",
+        "name_as_registered",
+        "registry_status",
+        "attribution",
+        "provenance",
+        "review"
+      ],
+      "description": "A business or charity registry entry. Registration is not evidence of work, and a registered office or agent is not a site.",
+      "x-table": "registry_records",
+      "x-layer": "evidence",
+      "x-primary-key": "record_id",
+      "x-foreign-keys": [
+        {"field": "attribution.org_id", "references": "organization"},
+        {"field": "provenance.source_id", "references": "source"}
+      ]
+    },
+    "careers_page_check": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "check_id": {"type": "string", "pattern": "^cpc_[0-9A-HJKMNP-TV-Z]{26}$"},
+        "org_id": {"type": "string", "pattern": "^org_[0-9A-HJKMNP-TV-Z]{26}$"},
+        "url": {"$ref": "#/$defs/url"},
+        "checked_at": {"$ref": "#/$defs/datetime"},
+        "domain_verified_for_org": {"type": "boolean"},
+        "page_kind": {
+          "enum": [
+            "specific_role_listings",
+            "generic_hiring_statement",
+            "talent_pool_signup",
+            "specific_volunteer_listings",
+            "generic_volunteer_statement",
+            "no_careers_page_found",
+            "unreachable"
+          ]
+        },
+        "specific_listings_observed": {"type": "integer", "minimum": 0},
+        "provenance": {"$ref": "#/$defs/provenance"},
+        "review": {"$ref": "#/$defs/review"}
+      },
+      "required": [
+        "check_id",
+        "org_id",
+        "url",
+        "checked_at",
+        "domain_verified_for_org",
+        "page_kind",
+        "specific_listings_observed",
+        "provenance",
+        "review"
+      ],
+      "description": "What an organization's own careers or volunteer page showed when checked. Never role evidence by itself; specific listings become posting records.",
+      "allOf": [
+        {
+          "if": {
+            "required": ["page_kind"],
+            "properties": {"page_kind": {"enum": ["specific_role_listings", "specific_volunteer_listings"]}}
+          },
+          "then": {"properties": {"specific_listings_observed": {"minimum": 1}}},
+          "else": {"properties": {"specific_listings_observed": {"maximum": 0}}}
+        }
+      ],
+      "x-table": "careers_page_checks",
+      "x-layer": "evidence",
+      "x-primary-key": "check_id",
+      "x-foreign-keys": [
+        {"field": "org_id", "references": "organization"},
+        {"field": "provenance.source_id", "references": "source"}
+      ]
+    },
+    "role_evidence": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "role_evidence_id": {"type": "string", "pattern": "^rol_[0-9A-HJKMNP-TV-Z]{26}$"},
+        "org_id": {"type": "string", "pattern": "^org_[0-9A-HJKMNP-TV-Z]{26}$"},
+        "role_title": {"type": "string", "minLength": 1},
+        "basis": {
+          "allOf": [{"$ref": "#/$defs/record_ref"}, {"properties": {"record_type": {"enum": ["posting", "lca_case"]}}}]
+        },
+        "engagement": {"$ref": "#/$defs/engagement"},
+        "specificity": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {"is_specific_role": {"type": "boolean"}, "pooled_or_evergreen": {"type": "boolean"}},
+          "required": ["is_specific_role", "pooled_or_evergreen"]
+        },
+        "evidence_period": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {"first_date": {"$ref": "#/$defs/date_partial"}, "last_date": {"$ref": "#/$defs/date_partial"}},
+          "required": ["first_date", "last_date"]
+        },
+        "verification": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "status": {"enum": ["verified", "unverified", "rejected", "disputed"]},
+            "checks": {
+              "type": "object",
+              "additionalProperties": false,
+              "properties": {
+                "source_authentic": {"type": "boolean"},
+                "attribution_confirmed": {"type": "boolean"},
+                "role_is_specific": {"type": "boolean"}
+              },
+              "required": ["source_authentic", "attribution_confirmed", "role_is_specific"]
+            },
+            "review": {"$ref": "#/$defs/review"}
+          },
+          "required": ["status", "checks", "review"]
+        }
+      },
+      "required": [
+        "role_evidence_id",
+        "org_id",
+        "role_title",
+        "basis",
+        "engagement",
+        "specificity",
+        "evidence_period",
+        "verification"
+      ],
+      "description": "The unit the Jobs eligibility rule counts: one specific role, at one organization, from one posting or LCA, with paid/volunteer status kept separate from verification.",
+      "allOf": [
+        {
+          "if": {
+            "required": ["verification"],
+            "properties": {"verification": {"required": ["status"], "properties": {"status": {"const": "verified"}}}}
+          },
+          "then": {
+            "properties": {
+              "specificity": {"properties": {"is_specific_role": {"const": true}}},
+              "verification": {
+                "properties": {
+                  "checks": {
+                    "properties": {
+                      "source_authentic": {"const": true},
+                      "attribution_confirmed": {"const": true},
+                      "role_is_specific": {"const": true}
+                    }
+                  },
+                  "review": {"properties": {"status": {"enum": ["accepted", "auto_accepted"]}}}
+                }
+              }
+            }
+          }
+        }
+      ],
+      "x-table": "role_evidence",
+      "x-layer": "evidence",
+      "x-primary-key": "role_evidence_id",
+      "x-foreign-keys": [{"field": "org_id", "references": "organization"}],
+      "x-polymorphic-refs": ["basis"]
+    },
+    "source_coverage": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "coverage_id": {"type": "string", "pattern": "^cov_[0-9A-HJKMNP-TV-Z]{26}$"},
+        "org_id": {"type": "string", "pattern": "^org_[0-9A-HJKMNP-TV-Z]{26}$"},
+        "source_id": {"$ref": "#/$defs/source_id"},
+        "checked_at": {"$ref": "#/$defs/datetime"},
+        "vintage": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "label": {"type": "string", "minLength": 1},
+            "from": {"$ref": "#/$defs/date_partial"},
+            "to": {"$ref": "#/$defs/date_partial"}
+          },
+          "required": ["label"]
+        },
+        "outcome": {"enum": ["matched", "no_match_found", "ambiguous_candidates", "not_attempted", "not_applicable"]},
+        "match_method": {"type": "string", "minLength": 1},
+        "note": {"type": "string", "minLength": 1}
+      },
+      "required": ["coverage_id", "org_id", "source_id", "checked_at", "outcome"],
+      "description": "Whether a source was searched for this organization. This is what lets a profile say 'not found in X' instead of implying 'none'.",
+      "allOf": [
+        {
+          "if": {
+            "required": ["outcome"],
+            "properties": {"outcome": {"enum": ["matched", "no_match_found", "ambiguous_candidates"]}}
+          },
+          "then": {"required": ["vintage", "match_method"]}
+        }
+      ],
+      "x-table": "source_coverage",
+      "x-layer": "evidence",
+      "x-primary-key": "coverage_id",
+      "x-foreign-keys": [{"field": "org_id", "references": "organization"}, {"field": "source_id", "references": "source"}]
+    },
+    "dispute": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "dispute_id": {"type": "string", "pattern": "^dsp_[0-9A-HJKMNP-TV-Z]{26}$"},
+        "subject": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "record_type": {
+              "enum": [
+                "organization",
+                "org_identifier",
+                "org_relationship",
+                "attribute_claim",
+                "site",
+                "source",
+                "posting",
+                "posting_annotation",
+                "lca_case",
+                "uscis_employer_year",
+                "funding_filing",
+                "tax_exempt_record",
+                "registry_record",
+                "careers_page_check",
+                "role_evidence",
+                "source_coverage",
+                "dispute"
+              ]
+            },
+            "record_id": {"type": "string", "minLength": 1},
+            "field": {"type": "string", "minLength": 1}
+          },
+          "required": ["record_type", "record_id"]
+        },
+        "positions": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "properties": {
+              "summary": {"type": "string", "minLength": 1},
+              "supported_by": {"type": "array", "items": {"$ref": "#/$defs/record_ref"}, "minItems": 1},
+              "held_by": {"type": "string", "minLength": 1}
+            },
+            "required": ["summary", "supported_by"]
+          },
+          "minItems": 2
+        },
+        "status": {"enum": ["open", "resolved", "unresolvable"]},
+        "opened_at": {"$ref": "#/$defs/datetime"},
+        "resolution": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "note": {"type": "string", "minLength": 1},
+            "resolved_by": {"$ref": "#/$defs/reviewer_id"},
+            "resolved_at": {"$ref": "#/$defs/datetime"},
+            "adopted_position": {"type": "integer", "minimum": 0}
+          },
+          "required": ["note", "resolved_at"]
+        }
+      },
+      "required": ["dispute_id", "subject", "positions", "status", "opened_at"],
+      "description": "A recorded disagreement. Resolving it never deletes the losing position.",
+      "allOf": [
+        {
+          "if": {"required": ["status"], "properties": {"status": {"enum": ["resolved", "unresolvable"]}}},
+          "then": {"required": ["resolution"]}
+        }
+      ],
+      "x-table": "disputes",
+      "x-layer": "evidence",
+      "x-primary-key": "dispute_id",
+      "x-polymorphic-refs": ["positions[].supported_by[]"]
+    },
+    "map_pin": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "pin_id": {
+          "type": "string",
+          "pattern": "^pin_[0-9A-HJKMNP-TV-Z]{26}$",
+          "description": "pin_ + the site's ULID."
+        },
+        "site_id": {"type": "string", "pattern": "^site_[0-9A-HJKMNP-TV-Z]{26}$"},
+        "org_id": {
+          "type": "string",
+          "pattern": "^org_[0-9A-HJKMNP-TV-Z]{26}$",
+          "description": "Canonical (post-merge) organization."
+        },
+        "lat": {"type": "number", "minimum": -90, "maximum": 90},
+        "lon": {"type": "number", "minimum": -180, "maximum": 180},
+        "precision": {"enum": ["rooftop", "building", "campus", "street_address"]},
+        "profile_path": {"type": "string", "pattern": "^/org/org_[0-9A-HJKMNP-TV-Z]{26}$"},
+        "establishing_evidence_kinds": {
+          "type": "array",
+          "items": {"enum": ["official_location_listing", "government_facility_registry", "on_site_verification"]},
+          "minItems": 1,
+          "uniqueItems": true
+        },
+        "label": {"type": "string", "minLength": 1},
+        "derived_at": {"$ref": "#/$defs/datetime"},
+        "policy_version": {"type": "string", "minLength": 1}
+      },
+      "required": [
+        "pin_id",
+        "site_id",
+        "org_id",
+        "lat",
+        "lon",
+        "precision",
+        "profile_path",
+        "establishing_evidence_kinds",
+        "derived_at",
+        "policy_version"
+      ],
+      "description": "DERIVED. One pin per verified site. It carries no posting reference, so a posting cannot be a pin's basis.",
+      "x-table": "map_pins",
+      "x-layer": "derived",
+      "x-primary-key": "pin_id",
+      "x-foreign-keys": [{"field": "site_id", "references": "site"}, {"field": "org_id", "references": "organization"}]
+    },
+    "org_month_stats": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "org_id": {"type": "string", "pattern": "^org_[0-9A-HJKMNP-TV-Z]{26}$"},
+        "month": {"$ref": "#/$defs/month"},
+        "window_basis": {"enum": ["first_observed_in_month", "open_during_month"]},
+        "counting_unit": {"const": "duplicate_cluster"},
+        "postings_observed": {"type": "integer", "minimum": 0},
+        "postings_usable_description": {"type": "integer", "minimum": 0},
+        "ai_work": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "builds_ai": {"type": "integer", "minimum": 0},
+            "integrates_ai": {"type": "integer", "minimum": 0},
+            "uses_ai": {"type": "integer", "minimum": 0},
+            "no_ai_signal_observed": {"type": "integer", "minimum": 0},
+            "insufficient_description": {"type": "integer", "minimum": 0},
+            "unannotated": {"type": "integer", "minimum": 0}
+          },
+          "required": [
+            "builds_ai",
+            "integrates_ai",
+            "uses_ai",
+            "no_ai_signal_observed",
+            "insufficient_description",
+            "unannotated"
+          ]
+        },
+        "sponsorship_statements": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "offers_sponsorship": {"type": "integer", "minimum": 0},
+            "will_not_sponsor": {"type": "integer", "minimum": 0},
+            "requires_existing_authorization": {"type": "integer", "minimum": 0},
+            "mentions_visa_without_commitment": {"type": "integer", "minimum": 0},
+            "no_statement_observed": {"type": "integer", "minimum": 0},
+            "insufficient_description": {"type": "integer", "minimum": 0},
+            "unannotated": {"type": "integer", "minimum": 0}
+          },
+          "required": [
+            "offers_sponsorship",
+            "will_not_sponsor",
+            "requires_existing_authorization",
+            "mentions_visa_without_commitment",
+            "no_statement_observed",
+            "insufficient_description",
+            "unannotated"
+          ]
+        },
+        "derived_at": {"$ref": "#/$defs/datetime"},
+        "policy_version": {"type": "string", "minLength": 1}
+      },
+      "required": [
+        "org_id",
+        "month",
+        "window_basis",
+        "counting_unit",
+        "postings_observed",
+        "postings_usable_description",
+        "ai_work",
+        "sponsorship_statements",
+        "derived_at",
+        "policy_version"
+      ],
+      "description": "DERIVED. Monthly posting counts with their denominators, e.g. 'ai_work.integrates_ai of postings_usable_description'.",
+      "x-table": "org_month_stats",
+      "x-layer": "derived",
+      "x-primary-key": ["org_id", "month"],
+      "x-foreign-keys": [{"field": "org_id", "references": "organization"}]
+    },
+    "org_search_summary": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "org_id": {"type": "string", "pattern": "^org_[0-9A-HJKMNP-TV-Z]{26}$"},
+        "derived_at": {"$ref": "#/$defs/datetime"},
+        "policy_versions": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "eligibility": {"type": "string", "minLength": 1},
+            "pins": {"type": "string", "minLength": 1},
+            "hiring_now": {"type": "string", "minLength": 1},
+            "posting_stats": {"type": "string", "minLength": 1}
+          },
+          "required": ["eligibility", "pins", "hiring_now", "posting_stats"]
+        },
+        "search_names": {"type": "array", "items": {"type": "string", "minLength": 1}, "minItems": 1},
+        "filters": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "organization_type": {"type": ["string", "null"]},
+            "ownership": {"type": ["string", "null"]},
+            "operating_status": {"type": ["string", "null"]},
+            "headquarters_country": {"type": ["string", "null"]},
+            "tax_status_codes": {"type": "array", "items": {"type": "string", "minLength": 1}},
+            "industry_codes": {"type": "array", "items": {"type": "string", "minLength": 1}},
+            "countries_with_sites": {"type": "array", "items": {"$ref": "#/$defs/country"}},
+            "disputed_fields": {"type": "array", "items": {"type": "string", "minLength": 1}}
+          },
+          "required": [
+            "organization_type",
+            "ownership",
+            "operating_status",
+            "headquarters_country",
+            "tax_status_codes",
+            "industry_codes",
+            "countries_with_sites",
+            "disputed_fields"
+          ]
+        },
+        "map": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "pin_ids": {"type": "array", "items": {"type": "string", "pattern": "^pin_[0-9A-HJKMNP-TV-Z]{26}$"}}
+          },
+          "required": ["pin_ids"]
+        },
+        "jobs_eligibility": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "in_default_results": {"type": "boolean"},
+            "paid": {
+              "type": "object",
+              "additionalProperties": false,
+              "properties": {
+                "status": {"enum": ["verified_evidence", "no_verified_evidence"]},
+                "first_date": {"$ref": "#/$defs/date_partial"},
+                "last_date": {"$ref": "#/$defs/date_partial"},
+                "role_evidence_ids": {"type": "array", "items": {"type": "string", "pattern": "^rol_[0-9A-HJKMNP-TV-Z]{26}$"}}
+              },
+              "required": ["status", "role_evidence_ids"],
+              "allOf": [
+                {
+                  "if": {"required": ["status"], "properties": {"status": {"const": "verified_evidence"}}},
+                  "then": {
+                    "required": ["first_date", "last_date"],
+                    "properties": {"role_evidence_ids": {"minItems": 1}}
+                  },
+                  "else": {"properties": {"role_evidence_ids": {"maxItems": 0}}}
+                }
+              ]
+            },
+            "volunteer": {
+              "type": "object",
+              "additionalProperties": false,
+              "properties": {
+                "status": {"enum": ["verified_evidence", "no_verified_evidence"]},
+                "first_date": {"$ref": "#/$defs/date_partial"},
+                "last_date": {"$ref": "#/$defs/date_partial"},
+                "role_evidence_ids": {"type": "array", "items": {"type": "string", "pattern": "^rol_[0-9A-HJKMNP-TV-Z]{26}$"}}
+              },
+              "required": ["status", "role_evidence_ids"],
+              "allOf": [
+                {
+                  "if": {"required": ["status"], "properties": {"status": {"const": "verified_evidence"}}},
+                  "then": {
+                    "required": ["first_date", "last_date"],
+                    "properties": {"role_evidence_ids": {"minItems": 1}}
+                  },
+                  "else": {"properties": {"role_evidence_ids": {"maxItems": 0}}}
+                }
+              ]
+            },
+            "unknown_compensation_roles": {"type": "integer", "minimum": 0},
+            "unpaid_other_roles": {"type": "integer", "minimum": 0}
+          },
+          "required": ["in_default_results", "paid", "volunteer", "unknown_compensation_roles", "unpaid_other_roles"],
+          "allOf": [
+            {
+              "if": {"required": ["in_default_results"], "properties": {"in_default_results": {"const": true}}},
+              "then": {
+                "anyOf": [
+                  {"properties": {"paid": {"properties": {"status": {"const": "verified_evidence"}}}}},
+                  {"properties": {"volunteer": {"properties": {"status": {"const": "verified_evidence"}}}}}
+                ]
+              },
+              "else": {
+                "properties": {
+                  "paid": {"properties": {"status": {"const": "no_verified_evidence"}}},
+                  "volunteer": {"properties": {"status": {"const": "no_verified_evidence"}}}
+                }
+              }
+            }
+          ]
+        },
+        "hiring_now": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "status": {"enum": ["open_qualifying_role_observed", "no_open_qualifying_role_observed", "not_monitored"]},
+            "as_of": {"$ref": "#/$defs/datetime"},
+            "open_paid_roles": {"type": "integer", "minimum": 0},
+            "open_volunteer_roles": {"type": "integer", "minimum": 0},
+            "open_unknown_compensation_roles": {"type": "integer", "minimum": 0},
+            "max_days_since_seen": {"type": "integer", "minimum": 0}
+          },
+          "required": [
+            "status",
+            "as_of",
+            "open_paid_roles",
+            "open_volunteer_roles",
+            "open_unknown_compensation_roles",
+            "max_days_since_seen"
+          ]
+        },
+        "skills": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "window_from": {"$ref": "#/$defs/month"},
+            "window_to": {"$ref": "#/$defs/month"},
+            "postings_with_skill_annotation": {"type": "integer", "minimum": 0},
+            "top": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "additionalProperties": false,
+                "properties": {
+                  "scheme": {"type": "string", "minLength": 1},
+                  "code": {"type": "string", "minLength": 1},
+                  "label": {"type": "string", "minLength": 1},
+                  "postings": {"type": "integer", "minimum": 0}
+                },
+                "required": ["scheme", "label", "postings"]
+              }
+            }
+          },
+          "required": ["window_from", "window_to", "postings_with_skill_annotation", "top"]
+        },
+        "ai_work": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "ever": {
+              "type": "object",
+              "additionalProperties": false,
+              "properties": {
+                "builds_ai": {"enum": ["observed", "not_observed_in_annotated_postings", "no_annotated_postings"]},
+                "integrates_ai": {"enum": ["observed", "not_observed_in_annotated_postings", "no_annotated_postings"]},
+                "uses_ai": {"enum": ["observed", "not_observed_in_annotated_postings", "no_annotated_postings"]}
+              },
+              "required": ["builds_ai", "integrates_ai", "uses_ai"]
+            },
+            "months": {"type": "array", "items": {"$ref": "#/$defs/month"}}
+          },
+          "required": ["ever", "months"]
+        },
+        "sponsorship": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "job_ad_statements": {
+              "type": "object",
+              "additionalProperties": false,
+              "properties": {
+                "offers_sponsorship": {"type": "integer", "minimum": 0},
+                "will_not_sponsor": {"type": "integer", "minimum": 0},
+                "requires_existing_authorization": {"type": "integer", "minimum": 0},
+                "mentions_visa_without_commitment": {"type": "integer", "minimum": 0},
+                "no_statement_observed": {"type": "integer", "minimum": 0},
+                "insufficient_description": {"type": "integer", "minimum": 0}
+              },
+              "required": [
+                "offers_sponsorship",
+                "will_not_sponsor",
+                "requires_existing_authorization",
+                "mentions_visa_without_commitment",
+                "no_statement_observed",
+                "insufficient_description"
+              ]
+            },
+            "dol_lca": {
+              "type": "object",
+              "additionalProperties": false,
+              "properties": {
+                "coverage": {
+                  "enum": ["matched", "no_match_found", "ambiguous_candidates", "not_checked", "not_applicable"]
+                },
+                "counted_cases": {"type": "integer", "minimum": 0},
+                "counted_positions": {"type": "integer", "minimum": 0},
+                "other_status_cases": {"type": "integer", "minimum": 0},
+                "fiscal_years": {"type": "array", "items": {"type": "integer"}},
+                "latest_decision_date": {"$ref": "#/$defs/date"}
+              },
+              "required": ["coverage", "counted_cases", "counted_positions", "other_status_cases", "fiscal_years"]
+            },
+            "uscis": {
+              "type": "object",
+              "additionalProperties": false,
+              "properties": {
+                "coverage": {
+                  "enum": ["matched", "no_match_found", "ambiguous_candidates", "not_checked", "not_applicable"]
+                },
+                "fiscal_years": {"type": "array", "items": {"type": "integer"}},
+                "initial_approvals": {"type": "integer", "minimum": 0},
+                "initial_denials": {"type": "integer", "minimum": 0},
+                "continuing_approvals": {"type": "integer", "minimum": 0},
+                "continuing_denials": {"type": "integer", "minimum": 0}
+              },
+              "required": [
+                "coverage",
+                "fiscal_years",
+                "initial_approvals",
+                "initial_denials",
+                "continuing_approvals",
+                "continuing_denials"
+              ]
+            }
+          },
+          "required": ["job_ad_statements", "dol_lca", "uscis"]
+        },
+        "other_evidence": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "sec_form_d": {"enum": ["observed", "not_observed", "ambiguous", "not_checked", "not_applicable"]},
+            "irs_exempt_record": {"enum": ["observed", "not_observed", "ambiguous", "not_checked", "not_applicable"]},
+            "business_registry": {"enum": ["observed", "not_observed", "ambiguous", "not_checked", "not_applicable"]}
+          },
+          "required": ["sec_form_d", "irs_exempt_record", "business_registry"]
+        },
+        "open_disputes": {"type": "integer", "minimum": 0}
+      },
+      "required": [
+        "org_id",
+        "derived_at",
+        "policy_versions",
+        "search_names",
+        "filters",
+        "map",
+        "jobs_eligibility",
+        "hiring_now",
+        "skills",
+        "ai_work",
+        "sponsorship",
+        "other_evidence",
+        "open_disputes"
+      ],
+      "description": "DERIVED. Everything search and the profile header need, recomputed from linked records. Never hand-edited.",
+      "x-table": "org_search_summaries",
+      "x-layer": "derived",
+      "x-primary-key": "org_id",
+      "x-foreign-keys": [
+        {"field": "org_id", "references": "organization"},
+        {"field": "map.pin_ids[]", "references": "map_pin"},
+        {"field": "jobs_eligibility.paid.role_evidence_ids[]", "references": "role_evidence"},
+        {"field": "jobs_eligibility.volunteer.role_evidence_ids[]", "references": "role_evidence"}
+      ]
+    }
+  }
+}

@@ -1,0 +1,913 @@
+{
+  "version": "0.1",
+  "postings_snapshot": "open-postings-2026-11-11.jsonl",
+  "postings_snapshot_sha256": "8d948b14837766089cb4c04d53927180b13630a0cabb0ae2a788f6b2f315dac5",
+  "organizations": [
+    {
+      "name": "Form Energy",
+      "id": "form-energy",
+      "description_capture_at": "2026-11-12T02:39:55+00:00",
+      "description_capture_sha256": "e4f649486bd4f2308798c5956ababa9f08e36cb2a5daf48cc0745152ee074ee5",
+      "postings_observed": 205,
+      "usable_descriptions": 205,
+      "postings_with_detected_sections": 204,
+      "duty_units": 1634,
+      "diagnostic_units": 1074,
+      "unresolved_units": 560,
+      "multi_phase_units": 391,
+      "phase_equivalents": {
+        "Understand": 81.233,
+        "Plan": 205.233,
+        "Produce": 203.65,
+        "Check": 179.317,
+        "Sustain": 234.583,
+        "Coordinate": 169.983
+      },
+      "named_ai_postings": 1,
+      "tool_mentions": {
+        "Python": {
+          "category": "language",
+          "postings": 20,
+          "by_section": {
+            "duties": 3,
+            "requirements": 19,
+            "preferred": 1,
+            "explicit_stack": 0
+          }
+        },
+        "Jira": {
+          "category": "operations",
+          "postings": 15,
+          "by_section": {
+            "duties": 4,
+            "requirements": 12,
+            "preferred": 1,
+            "explicit_stack": 0
+          }
+        },
+        "Microsoft Excel": {
+          "category": "business",
+          "postings": 12,
+          "by_section": {
+            "duties": 1,
+            "requirements": 11,
+            "preferred": 0,
+            "explicit_stack": 0
+          }
+        },
+        "SolidWorks": {
+          "category": "engineering",
+          "postings": 11,
+          "by_section": {
+            "duties": 1,
+            "requirements": 11,
+            "preferred": 0,
+            "explicit_stack": 0
+          }
+        },
+        "MATLAB": {
+          "category": "engineering",
+          "postings": 10,
+          "by_section": {
+            "duties": 0,
+            "requirements": 9,
+            "preferred": 1,
+            "explicit_stack": 0
+          }
+        },
+        "AutoCAD": {
+          "category": "engineering",
+          "postings": 9,
+          "by_section": {
+            "duties": 0,
+            "requirements": 9,
+            "preferred": 0,
+            "explicit_stack": 0
+          }
+        },
+        "SQL": {
+          "category": "language",
+          "postings": 9,
+          "by_section": {
+            "duties": 3,
+            "requirements": 8,
+            "preferred": 0,
+            "explicit_stack": 0
+          }
+        },
+        "AWS": {
+          "category": "cloud",
+          "postings": 5,
+          "by_section": {
+            "duties": 3,
+            "requirements": 3,
+            "preferred": 0,
+            "explicit_stack": 0
+          }
+        },
+        "Rockwell Studio 5000": {
+          "category": "engineering",
+          "postings": 5,
+          "by_section": {
+            "duties": 0,
+            "requirements": 5,
+            "preferred": 0,
+            "explicit_stack": 0
+          }
+        },
+        "Slack": {
+          "category": "business",
+          "postings": 5,
+          "by_section": {
+            "duties": 2,
+            "requirements": 2,
+            "preferred": 1,
+            "explicit_stack": 0
+          }
+        },
+        "Kubernetes": {
+          "category": "operations",
+          "postings": 3,
+          "by_section": {
+            "duties": 1,
+            "requirements": 3,
+            "preferred": 0,
+            "explicit_stack": 0
+          }
+        },
+        "Oracle ERP": {
+          "category": "business",
+          "postings": 3,
+          "by_section": {
+            "duties": 1,
+            "requirements": 2,
+            "preferred": 0,
+            "explicit_stack": 0
+          }
+        },
+        "Siemens TIA Portal": {
+          "category": "engineering",
+          "postings": 2,
+          "by_section": {
+            "duties": 0,
+            "requirements": 2,
+            "preferred": 0,
+            "explicit_stack": 0
+          }
+        },
+        "Snowflake": {
+          "category": "data",
+          "postings": 2,
+          "by_section": {
+            "duties": 1,
+            "requirements": 0,
+            "preferred": 2,
+            "explicit_stack": 0
+          }
+        },
+        "Azure": {
+          "category": "cloud",
+          "postings": 1,
+          "by_section": {
+            "duties": 1,
+            "requirements": 1,
+            "preferred": 0,
+            "explicit_stack": 0
+          }
+        },
+        "Microsoft Copilot": {
+          "category": "ai",
+          "postings": 1,
+          "by_section": {
+            "duties": 0,
+            "requirements": 0,
+            "preferred": 1,
+            "explicit_stack": 0
+          }
+        },
+        "Rust": {
+          "category": "language",
+          "postings": 1,
+          "by_section": {
+            "duties": 0,
+            "requirements": 1,
+            "preferred": 0,
+            "explicit_stack": 0
+          }
+        },
+        "Terraform": {
+          "category": "operations",
+          "postings": 1,
+          "by_section": {
+            "duties": 1,
+            "requirements": 1,
+            "preferred": 0,
+            "explicit_stack": 0
+          }
+        },
+        "TypeScript": {
+          "category": "language",
+          "postings": 1,
+          "by_section": {
+            "duties": 1,
+            "requirements": 1,
+            "preferred": 0,
+            "explicit_stack": 0
+          }
+        }
+      },
+      "tools_by_department": {
+        "Engineering": {
+          "usable_descriptions": 57,
+          "tool_postings": {
+            "AutoCAD": 7,
+            "Jira": 9,
+            "MATLAB": 10,
+            "Python": 13,
+            "SQL": 1,
+            "Slack": 1,
+            "SolidWorks": 9
+          }
+        },
+        "Manufacturing Development": {
+          "usable_descriptions": 25,
+          "tool_postings": {
+            "AutoCAD": 1,
+            "Jira": 3,
+            "Kubernetes": 1,
+            "Microsoft Excel": 2,
+            "Python": 2,
+            "Rockwell Studio 5000": 2,
+            "Rust": 1,
+            "SQL": 2
+          }
+        },
+        "Manufacturing Operations": {
+          "usable_descriptions": 34,
+          "tool_postings": {
+            "AWS": 2,
+            "Jira": 1,
+            "Microsoft Excel": 2,
+            "Python": 2,
+            "Rockwell Studio 5000": 2,
+            "SQL": 4,
+            "Siemens TIA Portal": 1
+          }
+        },
+        "Operations": {
+          "usable_descriptions": 56,
+          "tool_postings": {
+            "AWS": 1,
+            "AutoCAD": 1,
+            "Azure": 1,
+            "Jira": 1,
+            "Microsoft Copilot": 1,
+            "Microsoft Excel": 8,
+            "Oracle ERP": 3,
+            "Slack": 2,
+            "SolidWorks": 1
+          }
+        },
+        "Quality": {
+          "usable_descriptions": 10,
+          "tool_postings": {}
+        }
+      },
+      "ai_activity_candidates": {
+        "build": 1,
+        "integrate": 3,
+        "use": 2
+      },
+      "workplace_as_reported": {
+        "Unstated": 26,
+        "hybrid": 29,
+        "onsite": 145,
+        "remote": 5
+      },
+      "departments_as_reported_top": {
+        "Engineering": 57,
+        "Operations": 56,
+        "Manufacturing Operations": 34,
+        "Manufacturing Development": 25,
+        "Quality": 10,
+        "Commercial Operations": 8,
+        "Research & Development": 7,
+        "Software & Analytics": 6,
+        "No Department": 2
+      }
+    },
+    {
+      "name": "HubSpot",
+      "id": "hubspot",
+      "description_capture_at": "2026-11-12T02:40:08+00:00",
+      "description_capture_sha256": "95dfe1e91f7ed27b342c77235dd7b58289d09d4c7bbec28ece19ee68494fe2ea",
+      "postings_observed": 124,
+      "usable_descriptions": 121,
+      "postings_with_detected_sections": 91,
+      "duty_units": 537,
+      "diagnostic_units": 193,
+      "unresolved_units": 344,
+      "multi_phase_units": 35,
+      "phase_equivalents": {
+        "Understand": 37.667,
+        "Plan": 10.5,
+        "Produce": 65.833,
+        "Check": 17.667,
+        "Sustain": 15.667,
+        "Coordinate": 45.667
+      },
+      "named_ai_postings": 5,
+      "tool_mentions": {
+        "LinkedIn Sales Navigator": {
+          "category": "business",
+          "postings": 14,
+          "by_section": {
+            "duties": 2,
+            "requirements": 1,
+            "preferred": 0,
+            "explicit_stack": 11
+          }
+        },
+        "Slack": {
+          "category": "business",
+          "postings": 11,
+          "by_section": {
+            "duties": 0,
+            "requirements": 0,
+            "preferred": 0,
+            "explicit_stack": 11
+          }
+        },
+        "Claude": {
+          "category": "ai",
+          "postings": 5,
+          "by_section": {
+            "duties": 2,
+            "requirements": 3,
+            "preferred": 0,
+            "explicit_stack": 0
+          }
+        },
+        "SQL": {
+          "category": "language",
+          "postings": 4,
+          "by_section": {
+            "duties": 2,
+            "requirements": 3,
+            "preferred": 0,
+            "explicit_stack": 0
+          }
+        },
+        "ChatGPT": {
+          "category": "ai",
+          "postings": 3,
+          "by_section": {
+            "duties": 0,
+            "requirements": 3,
+            "preferred": 0,
+            "explicit_stack": 0
+          }
+        },
+        "Microsoft Excel": {
+          "category": "business",
+          "postings": 3,
+          "by_section": {
+            "duties": 1,
+            "requirements": 2,
+            "preferred": 0,
+            "explicit_stack": 0
+          }
+        },
+        "Tableau": {
+          "category": "data",
+          "postings": 3,
+          "by_section": {
+            "duties": 0,
+            "requirements": 3,
+            "preferred": 0,
+            "explicit_stack": 0
+          }
+        },
+        "Gemini": {
+          "category": "ai",
+          "postings": 2,
+          "by_section": {
+            "duties": 0,
+            "requirements": 2,
+            "preferred": 0,
+            "explicit_stack": 0
+          }
+        },
+        "Salesforce": {
+          "category": "business",
+          "postings": 1,
+          "by_section": {
+            "duties": 0,
+            "requirements": 1,
+            "preferred": 0,
+            "explicit_stack": 0
+          }
+        }
+      },
+      "tools_by_department": {
+        "Sales": {
+          "usable_descriptions": 105,
+          "tool_postings": {
+            "Claude": 2,
+            "LinkedIn Sales Navigator": 14,
+            "Microsoft Excel": 1,
+            "SQL": 1,
+            "Slack": 11
+          }
+        }
+      },
+      "ai_activity_candidates": {
+        "evaluate-govern": 1
+      },
+      "workplace_as_reported": {
+        "Unstated": 124
+      },
+      "departments_as_reported_top": {
+        "Sales": 107,
+        "Account Management": 5,
+        "Operations": 4,
+        "Engineering": 2,
+        "Customer Support": 2,
+        "Finance": 2,
+        "Services": 1,
+        "Legal": 1
+      }
+    },
+    {
+      "name": "Cloudflare",
+      "id": "cloudflare",
+      "description_capture_at": "2026-11-12T02:36:29+00:00",
+      "description_capture_sha256": "3fa24657f6b9bae7d34c460a381c4d65cc9726305bc470a2f36d4bd0b6a446f9",
+      "postings_observed": 473,
+      "usable_descriptions": 468,
+      "postings_with_detected_sections": 465,
+      "duty_units": 6560,
+      "diagnostic_units": 3147,
+      "unresolved_units": 3413,
+      "multi_phase_units": 814,
+      "phase_equivalents": {
+        "Understand": 350.617,
+        "Plan": 603.033,
+        "Produce": 879.867,
+        "Check": 151.2,
+        "Sustain": 550.917,
+        "Coordinate": 611.367
+      },
+      "named_ai_postings": 10,
+      "tool_mentions": {
+        "Python": {
+          "category": "language",
+          "postings": 116,
+          "by_section": {
+            "duties": 14,
+            "requirements": 51,
+            "preferred": 57,
+            "explicit_stack": 0
+          }
+        },
+        "Salesforce": {
+          "category": "business",
+          "postings": 91,
+          "by_section": {
+            "duties": 23,
+            "requirements": 7,
+            "preferred": 68,
+            "explicit_stack": 0
+          }
+        },
+        "JavaScript": {
+          "category": "language",
+          "postings": 90,
+          "by_section": {
+            "duties": 11,
+            "requirements": 46,
+            "preferred": 39,
+            "explicit_stack": 0
+          }
+        },
+        "Tableau": {
+          "category": "data",
+          "postings": 74,
+          "by_section": {
+            "duties": 7,
+            "requirements": 9,
+            "preferred": 58,
+            "explicit_stack": 0
+          }
+        },
+        "Terraform": {
+          "category": "operations",
+          "postings": 66,
+          "by_section": {
+            "duties": 9,
+            "requirements": 43,
+            "preferred": 18,
+            "explicit_stack": 0
+          }
+        },
+        "Rust": {
+          "category": "language",
+          "postings": 61,
+          "by_section": {
+            "duties": 21,
+            "requirements": 8,
+            "preferred": 48,
+            "explicit_stack": 0
+          }
+        },
+        "TypeScript": {
+          "category": "language",
+          "postings": 57,
+          "by_section": {
+            "duties": 17,
+            "requirements": 8,
+            "preferred": 43,
+            "explicit_stack": 0
+          }
+        },
+        "SQL": {
+          "category": "language",
+          "postings": 51,
+          "by_section": {
+            "duties": 13,
+            "requirements": 7,
+            "preferred": 36,
+            "explicit_stack": 0
+          }
+        },
+        "Kubernetes": {
+          "category": "operations",
+          "postings": 46,
+          "by_section": {
+            "duties": 19,
+            "requirements": 5,
+            "preferred": 33,
+            "explicit_stack": 0
+          }
+        },
+        "AWS": {
+          "category": "cloud",
+          "postings": 32,
+          "by_section": {
+            "duties": 3,
+            "requirements": 4,
+            "preferred": 25,
+            "explicit_stack": 0
+          }
+        },
+        "Google Cloud": {
+          "category": "cloud",
+          "postings": 31,
+          "by_section": {
+            "duties": 3,
+            "requirements": 4,
+            "preferred": 24,
+            "explicit_stack": 0
+          }
+        },
+        "Azure": {
+          "category": "cloud",
+          "postings": 28,
+          "by_section": {
+            "duties": 3,
+            "requirements": 4,
+            "preferred": 21,
+            "explicit_stack": 0
+          }
+        },
+        "Jira": {
+          "category": "operations",
+          "postings": 18,
+          "by_section": {
+            "duties": 6,
+            "requirements": 2,
+            "preferred": 13,
+            "explicit_stack": 0
+          }
+        },
+        "Microsoft Excel": {
+          "category": "business",
+          "postings": 17,
+          "by_section": {
+            "duties": 4,
+            "requirements": 3,
+            "preferred": 10,
+            "explicit_stack": 0
+          }
+        },
+        "OpenCode": {
+          "category": "ai",
+          "postings": 9,
+          "by_section": {
+            "duties": 2,
+            "requirements": 3,
+            "preferred": 5,
+            "explicit_stack": 0
+          }
+        },
+        "LinkedIn Sales Navigator": {
+          "category": "business",
+          "postings": 5,
+          "by_section": {
+            "duties": 2,
+            "requirements": 0,
+            "preferred": 5,
+            "explicit_stack": 0
+          }
+        },
+        "Snowflake": {
+          "category": "data",
+          "postings": 4,
+          "by_section": {
+            "duties": 0,
+            "requirements": 1,
+            "preferred": 3,
+            "explicit_stack": 0
+          }
+        },
+        "Claude": {
+          "category": "ai",
+          "postings": 3,
+          "by_section": {
+            "duties": 2,
+            "requirements": 2,
+            "preferred": 0,
+            "explicit_stack": 0
+          }
+        },
+        "Gemini": {
+          "category": "ai",
+          "postings": 3,
+          "by_section": {
+            "duties": 2,
+            "requirements": 2,
+            "preferred": 0,
+            "explicit_stack": 0
+          }
+        },
+        "Oracle ERP": {
+          "category": "business",
+          "postings": 3,
+          "by_section": {
+            "duties": 1,
+            "requirements": 1,
+            "preferred": 1,
+            "explicit_stack": 0
+          }
+        },
+        "Slack": {
+          "category": "business",
+          "postings": 3,
+          "by_section": {
+            "duties": 3,
+            "requirements": 0,
+            "preferred": 2,
+            "explicit_stack": 0
+          }
+        },
+        "AutoCAD": {
+          "category": "engineering",
+          "postings": 1,
+          "by_section": {
+            "duties": 0,
+            "requirements": 0,
+            "preferred": 1,
+            "explicit_stack": 0
+          }
+        },
+        "ChatGPT": {
+          "category": "ai",
+          "postings": 1,
+          "by_section": {
+            "duties": 1,
+            "requirements": 0,
+            "preferred": 0,
+            "explicit_stack": 0
+          }
+        },
+        "Figma": {
+          "category": "design",
+          "postings": 1,
+          "by_section": {
+            "duties": 1,
+            "requirements": 0,
+            "preferred": 0,
+            "explicit_stack": 0
+          }
+        }
+      },
+      "tools_by_department": {
+        "Accounting and Finance": {
+          "usable_descriptions": 12,
+          "tool_postings": {
+            "Google Cloud": 1,
+            "Microsoft Excel": 3,
+            "Oracle ERP": 1,
+            "Python": 2,
+            "SQL": 3,
+            "Salesforce": 2,
+            "Tableau": 1,
+            "TypeScript": 1
+          }
+        },
+        "BDR": {
+          "usable_descriptions": 13,
+          "tool_postings": {
+            "LinkedIn Sales Navigator": 3,
+            "Salesforce": 12
+          }
+        },
+        "Customer Support": {
+          "usable_descriptions": 14,
+          "tool_postings": {
+            "AWS": 5,
+            "Azure": 5,
+            "Google Cloud": 5,
+            "JavaScript": 11,
+            "Kubernetes": 3,
+            "Python": 8,
+            "SQL": 12,
+            "Salesforce": 1,
+            "Terraform": 3
+          }
+        },
+        "Developer Relations": {
+          "usable_descriptions": 15,
+          "tool_postings": {
+            "AWS": 5,
+            "Azure": 5,
+            "Google Cloud": 5,
+            "JavaScript": 3,
+            "Kubernetes": 4,
+            "OpenCode": 4,
+            "Python": 1,
+            "Rust": 5,
+            "SQL": 3,
+            "Salesforce": 4,
+            "Snowflake": 3,
+            "Tableau": 1,
+            "Terraform": 1,
+            "TypeScript": 9
+          }
+        },
+        "Emerging Technology and Incubation": {
+          "usable_descriptions": 31,
+          "tool_postings": {
+            "AWS": 2,
+            "Azure": 2,
+            "Figma": 1,
+            "Google Cloud": 1,
+            "JavaScript": 14,
+            "Kubernetes": 6,
+            "Python": 5,
+            "Rust": 18,
+            "SQL": 3,
+            "Terraform": 1,
+            "TypeScript": 19
+          }
+        },
+        "Engineering": {
+          "usable_descriptions": 64,
+          "tool_postings": {
+            "AWS": 1,
+            "Azure": 1,
+            "Google Cloud": 1,
+            "JavaScript": 3,
+            "Jira": 3,
+            "Kubernetes": 20,
+            "Microsoft Excel": 2,
+            "Oracle ERP": 2,
+            "Python": 18,
+            "Rust": 34,
+            "SQL": 14,
+            "Salesforce": 1,
+            "Terraform": 5,
+            "TypeScript": 14
+          }
+        },
+        "Field Sales": {
+          "usable_descriptions": 63,
+          "tool_postings": {
+            "Salesforce": 27,
+            "Tableau": 28
+          }
+        },
+        "Infrastructure": {
+          "usable_descriptions": 23,
+          "tool_postings": {
+            "AWS": 2,
+            "AutoCAD": 1,
+            "Azure": 2,
+            "Google Cloud": 3,
+            "Jira": 8,
+            "Kubernetes": 3,
+            "Microsoft Excel": 5,
+            "OpenCode": 1,
+            "Python": 11,
+            "Rust": 2,
+            "SQL": 4,
+            "Terraform": 2,
+            "TypeScript": 2
+          }
+        },
+        "Mid Market": {
+          "usable_descriptions": 39,
+          "tool_postings": {
+            "AWS": 1,
+            "Salesforce": 17,
+            "Tableau": 27
+          }
+        },
+        "People & Places": {
+          "usable_descriptions": 14,
+          "tool_postings": {
+            "Microsoft Excel": 4
+          }
+        },
+        "Professional Services": {
+          "usable_descriptions": 10,
+          "tool_postings": {
+            "AWS": 2,
+            "Azure": 2,
+            "Google Cloud": 2,
+            "JavaScript": 1,
+            "Jira": 2,
+            "Python": 2,
+            "Salesforce": 2,
+            "Slack": 1,
+            "Terraform": 5
+          }
+        },
+        "Sales": {
+          "usable_descriptions": 24,
+          "tool_postings": {
+            "Azure": 1,
+            "JavaScript": 1,
+            "LinkedIn Sales Navigator": 2,
+            "Python": 2,
+            "Salesforce": 15,
+            "Tableau": 15,
+            "Terraform": 2
+          }
+        },
+        "Security": {
+          "usable_descriptions": 11,
+          "tool_postings": {
+            "AWS": 2,
+            "Azure": 1,
+            "Google Cloud": 2,
+            "JavaScript": 1,
+            "Jira": 1,
+            "Kubernetes": 4,
+            "Microsoft Excel": 1,
+            "Python": 6,
+            "Rust": 2,
+            "SQL": 3,
+            "Terraform": 5,
+            "TypeScript": 5
+          }
+        },
+        "Solution Engineering": {
+          "usable_descriptions": 65,
+          "tool_postings": {
+            "AWS": 6,
+            "Azure": 6,
+            "Google Cloud": 5,
+            "JavaScript": 52,
+            "OpenCode": 2,
+            "Python": 52,
+            "Slack": 2,
+            "Terraform": 41,
+            "TypeScript": 2
+          }
+        }
+      },
+      "ai_activity_candidates": {
+        "build": 6,
+        "evaluate-govern": 20,
+        "integrate": 23,
+        "use": 129
+      },
+      "workplace_as_reported": {
+        "Unstated": 473
+      },
+      "departments_as_reported_top": {
+        "Field Sales": 66,
+        "Engineering": 65,
+        "Solution Engineering": 65,
+        "Mid Market": 39,
+        "Emerging Technology and Incubation": 31,
+        "Sales": 24,
+        "Infrastructure": 23,
+        "Developer Relations": 15,
+        "People & Places": 14,
+        "Customer Support": 14
+      }
+    }
+  ]
+}
