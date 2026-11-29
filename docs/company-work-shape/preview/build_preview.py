@@ -7,7 +7,7 @@ from html import escape as h
 from pathlib import Path
 from xml.sax.saxutils import escape as xml
 
-from finance_charts import figures, money
+from finance_charts import MIX_LABELS, figures, mix_shares, mix_takeaway, money
 
 HERE = Path(__file__).resolve().parent
 PHASES = ("Understand", "Plan", "Produce", "Check", "Sustain", "Coordinate")
@@ -52,6 +52,10 @@ def reported_departments(o):
     return pairs
 
 
+def takeaway(message, element="p"):
+    return f'<{element} class="takeaway"><strong>What it shows:</strong> {h(message)}</{element}>'
+
+
 def tool_table(o):
     def rows(items, denominator):
         return [(name, f"{n:,} of {denominator:,}") for name, n in items]
@@ -69,6 +73,9 @@ def tool_table(o):
         all_company += f'<h3>{title}</h3>' + bars(
             [(label, count, ranked[i][1]['postings']) for i, (label, count) in enumerate(top)],
             ranked[0][1]['postings'])
+        best, value = top[0]
+        tie = sum(v["postings"] == ranked[0][1]["postings"] for _,v in ranked) > 1
+        all_company += takeaway(f"{best} {'tied for the most mentions' if tie else 'had the most mentions'} ({value} readable ads).")
         all_company += '<details><summary>All results and section counts</summary>' + table(
             ['Tool', 'Ads naming it', 'Duty section', 'Qualifications', 'Preferred', 'Stack'],
             [(name, count, *[v['by_section'][s] for s in ('duties', 'requirements', 'preferred', 'explicit_stack')])
@@ -115,12 +122,21 @@ def profile(o, c, snapshot, filings=""):
         phase_rows.append((phase, sample, n, bounds, f'{ns:.1%}' if classified else 'Unavailable',
                            f'{pooled:.1%}' if pooled is not None else 'Unavailable'))
     if state == "shown":
-        phase_display = bars([r[:3] for r in phase_rows], classified)
+        high = max(r[2] for r in phase_rows)
+        leaders = ", ".join(r[0] for r in phase_rows if r[2] == high)
+        phase_display = bars([r[:3] for r in phase_rows], classified) + takeaway(
+            f"{leaders} led the six phases, appearing in {high} of {classified} classifiable ads.")
     else:
         phase_display = '<p class="callout"><strong>Headline bars withheld.</strong> Too few readable ads had duties the rules could classify. The methods table shows the exploratory counts and how much entirely unclassified ads could change them.</p>'
     public_rows = [(a,b,d,e,f) for a,b,_,d,e,f in phase_rows]
     departments = reported_departments(o)
     mix = [(name, f"{n} of {observed} ({n/observed:.1%})", n) for name,n in departments]
+    known = [row for row in mix if row[0] != "Other or unreported departments"]
+    if known:
+        name, count, _ = max(known, key=lambda row:row[2])
+        dept_summary = takeaway(f"{name} was the largest separately shown department ({count} postings).")
+    else:
+        dept_summary = takeaway("No departments are shown individually in this export.")
     cities = " · ".join(h(s["city"]) for s in c["sites"])
     ai_example = ('<p><strong>Separate example, checked November 29:</strong> A Cloudflare revenue-operations posting explicitly describes using AI to write and review SQL and speed up reconciliations. The posting separately asks for prior fluency and lists building automations as a bonus. It does not name an AI product in those duties. <a href="https://job-boards.greenhouse.io/cloudflare/jobs/8301509">Read the posting</a>. This later observation is separate from the November 11 counts.</p>' if o["id"] == "cloudflare" else "")
     facet_example = ("""<p><strong>One illustrative reading, not a validated tag:</strong> The same later Cloudflare ad asks the hire to check AI results for accuracy. That is a candidate for the Metacognitive &amp; Supervisory facet. The ad’s SQL work and the verification of results should be coded as distinct acts where the annotation protocol supports separating them.</p>""" if o["id"] == "cloudflare" else "")
@@ -142,7 +158,7 @@ def profile(o, c, snapshot, filings=""):
     {o["diagnostic_units"]:,} of {o["duty_units"]:,} duty units matched at least one phase rule. Headline display uses a provisional gate of 70% coverage and at least 30 classifiable ads, not a validation result.</p></details></section>
     <section class="card"><h2>Work facets</h2><p>Facet estimates are not available yet. The six phases above classify what the ad asks people to do; they are not measures of <a href="https://github.com/nikbearbrown/irreducibly-human-facets">the seven facets</a>.</p>{facet_example}</section>
     <section class="card"><h2>Open postings by reported department</h2>
-    <p>Counts describe this board, not the workforce. Each ad has one reported label in this export.</p>{bars(mix,observed)}</section>
+    <p>Counts describe this board, not the workforce. Each ad has one reported label in this export.</p>{bars(mix,observed)}{dept_summary}</section>
     {filings or gaps}</article>'''
 
 
@@ -286,9 +302,14 @@ def board_panel(receipts, cohort):
     rows = [(day, *[n if n is not None else 'No comparable read' for n in counts])
             for day, _, counts in series]
     sources = ' · '.join(f'<a href="{h(url)}">{h(day)}</a>' for day,url,_ in series if url)
+    changes = [(org["name"], series[0][2][i], series[-1][2][i])
+               for i,org in enumerate(cohort.values())
+               if series[0][2][i] is not None and series[-1][2][i] is not None]
+    board_summary = "; ".join(f"{name}: {a} to {b}" for name,a,b in changes)
+    board_summary = f"First to last snapshot: {board_summary}." if changes else "No board has comparable first and last reads."
     return f'''<div class="board-history"><p class="eyebrow">Observed · weekly collector receipts</p>
     <h3>Postings returned by each board</h3>
-    <img class="board-chart" src="data:image/svg+xml;base64,{encode_svg(board_chart(receipts, cohort))}" alt="Four observed weeks of open posting counts. Exact values follow.">
+    <figure><img class="board-chart" src="data:image/svg+xml;base64,{encode_svg(board_chart(receipts, cohort))}" alt="Four observed weeks of open posting counts. Exact values follow.">{takeaway(board_summary,"figcaption")}</figure>
     {table(['Snapshot', *[org['name'] for org in cohort.values()]], rows)}
     <p>These count open postings returned on the snapshot dates. They don’t show new openings, hires or changes in duties or tools.</p>
     <p class="muted">Dated board receipts: {sources}</p></div>'''
@@ -306,7 +327,7 @@ def trends(organizations, snapshot, board_history=""):
             f'><h3>{phase}: {flag:+.1f} points since the prior fictional week</h3>'
             + line_chart(points,phase) +
             '<p class="legend"><strong>Solid:</strong> observed mix in the fictional data. <strong>Dashed:</strong> fixed Week 1 role mix.</p>'
-            + f'<p>Week 1 to Week 4: {delta:+.1f} points raw, {adjusted:+.1f} with role mix held fixed.</p>'
+            + takeaway(f"In this fictional example, {phase} changed {delta:+.1f} percentage points from Week 1 to Week 4, or {adjusted:+.1f} points with the role mix held fixed.")
             + table(['Window','Ads describing phase','Raw share','Fixed-mix share'],
                      [(a, f'{b} of {c}',f'{d:.1f}%',f'{e:.1f}%') for a,b,c,d,e in points])+'</div>')
     return f'''<section class="card primary" id="changes"><p class="eyebrow">Changes over time</p><h2>How the advertised shape changes</h2>
@@ -371,6 +392,31 @@ def finance_panel(key, d, charts):
          "investment", table(["Quarter","R&D expense","Property and equipment cash purchases"],
                              [(q,f(rd),f(ppe)) for q,rd,ppe,_ in d["trend"]]) + f"<p>Quarter sources: {source_links}</p>")
     ]
+    u = "B" if d["unit"] == "USD billions" else "M"
+    display = lambda v: money(d,v,2)+u
+    first_q, first_rd, first_ppe, _ = d["trend"][0]
+    last_q, last_rd, last_ppe, _ = d["trend"][-1]
+    result = d["operating_result"]
+    cash_result = d["free_cash_flow"]
+    summaries = {
+        "revenue": (f"Of {display(d['revenue'])} in revenue, {display(d['expenses'][0][1])} went to cost of revenues, "
+                    f"the largest expense line. Operating profit was {display(result)}." if result >= 0 else
+                    f"Costs and expenses exceeded {display(d['revenue'])} in revenue, leaving a {display(abs(result))} operating loss."),
+        "cash": (f"Reported net income was {display(d['net_income'])} and operating cash was {display(d['operating_cash'])}. "
+                  f"Capital purchases exceeded operating cash, leaving free cash flow of {display(cash_result)}." if key == "alphabet" else
+                  f"After property and equipment purchases and capitalized internal-use software, "
+                  f"{display(d['operating_cash'])} of operating cash left {display(cash_result)} of free cash flow."),
+        "investment": (f"From {first_q} to {last_q}, property and equipment cash purchases went from "
+                       f"{display(first_ppe)} to {display(last_ppe)}. Reported R&D expense went from {display(first_rd)} to {display(last_rd)}."),
+    }
+    if "expense_mix" in d:
+        mix = mix_shares(d)
+        links = " · ".join(f'<a href="{h(url)}">{h(q)}</a>' for q,_,url in mix)
+        sections.insert(2, ("How the spending mix changed",
+                            "Every quarter sums to 100% of reported revenue. Amber bands are expenses; green is operating profit. Capital purchases are shown separately below.",
+                            "expense-mix", table(["Quarter",*MIX_LABELS],
+                             [(q,*[f"{share:.1f}%" for share in shares]) for q,shares,_ in mix]) + f"<p>Quarter sources: {links}</p>"))
+        summaries["expense-mix"] = mix_takeaway(d)
     panels = []
     for title, note, stem, data in sections:
         chart = charts[f"{key}-{stem}.svg"]
@@ -379,7 +425,7 @@ def finance_panel(key, d, charts):
             extra = "<h3>Selected investing and financing lines</h3>" + table(
                 ["Cash line","Statement section",d["unit"]],[(k,t,f(v)) for k,t,v in d["cash_uses"]]) + "<p>Selected lines and subtotals can overlap; do not add them together.</p>"
         panels.append(f'''<section class="card"><h2>{h(title)}</h2><p>{h(note)}</p>
-        <figure><img class="finance-chart" src="data:image/svg+xml;base64,{encode_svg(chart)}" alt="{h(title)} for {h(d["name"])}. Exact values in the table below."></figure>
+        <figure><img class="finance-chart" src="data:image/svg+xml;base64,{encode_svg(chart)}" alt="{h(title)} for {h(d["name"])}. Exact values in the table below.">{takeaway(summaries[stem],"figcaption")}</figure>
         <details><summary>Exact values and notes</summary>{data}</details>{extra}</section>''')
     balance = table(["September 30, 2026",d["unit"]],
                     [(k,f(v)) for k,v in zip(("Total assets","Total liabilities","Stockholders’ equity",

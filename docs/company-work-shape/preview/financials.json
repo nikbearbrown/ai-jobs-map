@@ -24,6 +24,16 @@
     "cash_purchases": [["Property and equipment", -51355]],
     "free_cash_flow": -9065,
     "cash_uses": [["Property and equipment", "Investing", -51355], ["Acquisitions and intangible purchases, net", "Investing", -406], ["Dividends paid", "Financing", -2936], ["Share repurchases", "Financing", 0], ["Debt repayments", "Financing", -3626]],
+    "expense_mix": [
+      ["Q4 2024", 96469, 40613, 13116, 7363, 4405, 30972, "https://www.sec.gov/Archives/edgar/data/1652044/000165204426000012/googexhibit991q42025.htm"],
+      ["Q1 2025", 90234, 36361, 13556, 6172, 3539, 30606, "https://www.sec.gov/Archives/edgar/data/1652044/000165204426000043/googexhibit991q12026.htm"],
+      ["Q2 2025", 96428, 39039, 13808, 7101, 5209, 31271, "https://www.sec.gov/Archives/edgar/data/1652044/000165204426000066/googexhibit991q22026.htm"],
+      ["Q3 2025", 102346, 41369, 15151, 7205, 7393, 31228, "https://www.sec.gov/Archives/edgar/data/1652044/000165204426000080/googexhibit991q32026.htm"],
+      ["Q4 2025", 113828, 45766, 18572, 8215, 5341, 35934, "https://www.sec.gov/Archives/edgar/data/1652044/000165204426000012/googexhibit991q42025.htm"],
+      ["Q1 2026", 109896, 41271, 17032, 7606, 4291, 39696, "https://www.sec.gov/Archives/edgar/data/1652044/000165204426000043/googexhibit991q12026.htm"],
+      ["Q2 2026", 119796, 45943, 18219, 8403, 6461, 40770, "https://www.sec.gov/Archives/edgar/data/1652044/000165204426000066/googexhibit991q22026.htm"],
+      ["Q3 2026", 127577, 51419, 20640, 8804, 6138, 40576, "https://www.sec.gov/Archives/edgar/data/1652044/000165204426000080/googexhibit991q32026.htm"]
+    ],
     "trend": [
       ["Q4 2025", 18572, 27851, "https://www.sec.gov/Archives/edgar/data/1652044/000165204426000012/googexhibit991q42025.htm"],
       ["Q1 2026", 17032, 35674, "https://www.sec.gov/Archives/edgar/data/1652044/000165204426000043/googexhibit991q12026.htm"],

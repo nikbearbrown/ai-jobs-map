@@ -1,6 +1,6 @@
 # AI Jobs Map: A Searchable Map of Employers Annotated from Job Listings and Public Records
 
-*Version 0.3 · November 29, 2026 · Rough draft for author review. This revision adds the company-shape pilot and a filing-backed financial view. It does not announce a joined dataset release or report completed human validation.*
+*Version 0.4 · November 29, 2026 · Rough draft for author review. This revision adds an eight-quarter spending-mix figure and a plain-language takeaway for every graph. It does not announce a joined dataset release or report completed human validation.*
 
 ## Abstract
 
@@ -130,6 +130,8 @@ The [September 30, 2026 Form 10-Q](https://www.sec.gov/Archives/edgar/data/14773
 
 ![Figure 6. Cloudflare revenue to GAAP operating loss, Q3 2026](../docs/company-work-shape/preview/cloudflare-revenue.svg)
 
+**Figure 6.** Cloudflare’s $782.513 million in revenue did not cover its reported costs and expenses, leaving a $67.926 million operating loss. Sales and marketing was the largest expense line.
+
 ![Figure 7. Cloudflare operating cash to issuer-defined free cash flow, Q3 2026](../docs/company-work-shape/preview/cloudflare-cash.svg)
 
 **Figure 7.** $215.365 million operating cash less $121.809 million of property and equipment purchases and $11.476 million of capitalized internal-use software gives $82.080 million of issuer-defined free cash flow. This does not reconcile the ending cash balance or imply that the investments were exclusively AI-related.
@@ -144,7 +146,7 @@ Alphabet illustrates a richer reporting structure. Google Services, Google Cloud
 
 ![Figure 9. Alphabet consolidated revenue sources, expenses and operating income, Q3 2026](../docs/company-work-shape/preview/alphabet-revenue.svg)
 
-**Figure 9.** Both sides reconcile to $127.577 billion of revenue. The middle pools revenue so the visual does not imply that any one revenue source paid for a particular expense. The Sankey uses accrual accounts, not cash outflows.
+**Figure 9.** Alphabet reported $127.577 billion in revenue, $51.419 billion in cost of revenues (the largest expense line), and $40.576 billion in operating profit. Both sides reconcile to the same revenue total. The middle pools revenue so the visual does not imply that any one revenue source paid for a particular expense. The Sankey uses accrual accounts, not cash outflows.
 
 ![Figure 10. Alphabet net income to operating cash and issuer-defined free cash flow, Q3 2026](../docs/company-work-shape/preview/alphabet-cash.svg)
 
@@ -152,7 +154,11 @@ Alphabet illustrates a richer reporting structure. Google Services, Google Cloud
 
 ![Figure 11. Alphabet reported R&D expense and property and equipment cash purchases, Q4 2025 through Q3 2026](../docs/company-work-shape/preview/alphabet-investment.svg)
 
-**Figure 11.** R&D expense and capital purchases are shown in separate panels on a common scale. Neither series identifies total AI investment, and the two series are not added. The [preview](../docs/company-work-shape/preview/README.md) links each quarterly source and provides exact-value tables. A missing filing profile is unavailable, not an estimate of zero spending.
+**Figure 11.** Between Q4 2025 and Q3 2026, cash purchases of property and equipment rose from $27.851 billion to $51.355 billion. Reported R&D expense rose from $18.572 billion to $20.640 billion. The two measures are shown in separate panels on a common scale. Neither series identifies total AI investment, and the two series are not added. The [preview](../docs/company-work-shape/preview/README.md) links each quarterly source and provides exact-value tables. A missing filing profile is unavailable, not an estimate of zero spending.
+
+![Figure 12. Alphabet’s expenses and operating profit as shares of revenue, eight consecutive quarters from Q4 2024 to Q3 2026](../docs/company-work-shape/preview/alphabet-expense-mix.svg)
+
+**Figure 12.** R&D rose from 13.6% to 16.2% of revenue between the first and last quarters, while operating margin ended near where it started (32.1% to 31.8%). Each quarter stacks the four reported expense categories and the remaining operating profit to 100% of revenue. It does not include cash capital purchases. The quarter-only comparative figures come from the [Q4 2025](https://www.sec.gov/Archives/edgar/data/1652044/000165204426000012/googexhibit991q42025.htm), [Q1 2026](https://www.sec.gov/Archives/edgar/data/1652044/000165204426000043/googexhibit991q12026.htm), [Q2 2026](https://www.sec.gov/Archives/edgar/data/1652044/000165204426000066/googexhibit991q22026.htm), and [Q3 2026](https://www.sec.gov/Archives/edgar/data/1652044/000165204426000080/googexhibit991q32026.htm) SEC-filed earnings exhibits.
 
 ## 8. Release, limitations and next step
 

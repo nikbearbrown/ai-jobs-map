@@ -6,11 +6,15 @@
 
 ![Form Energy's observed November 11 phase profile, based on 204 classifiable ads](form-energy-overview.svg)
 
+**What it shows:** Produce appeared in 176 of 204 classifiable Form Energy ads, more than any other phase.
+
 Choose **Form Energy**, **HubSpot**, or **Cloudflare**. Each profile shows observed postings by reported department, classifiable coverage, the six work phases, and tools named in postings. Switch departments in the tools panel; the phase data remain company-wide. HubSpot illustrates the low-coverage state: only 49 of 121 readable ads yielded classifiable duties, so the headline bars are withheld and the methods table remains available. Aggregate AI-activity counts are awaiting human review. A later Cloudflare ad illustrates explicit role-level usage separately from the pilot counts.
 
 ## What has already changed: the number of ads on each board
 
 ![Observed open posting counts from the three employer boards, November 7 to 28](observed-board-counts.svg)
+
+**What it shows:** Cloudflare rose from 464 to 532 open ads; Form Energy barely changed (205 to 211); HubSpot rose from 122 to 141 after peaking at 147.
 
 | Weekly snapshot | Form Energy | HubSpot | Cloudflare |
 | --- | ---: | ---: | ---: |
@@ -25,6 +29,8 @@ These are successful reads of the same three boards, not measures of new posting
 
 ![Entirely fictional four-week example comparing raw and fixed-role-mix Check shares](fictional-trend.svg)
 
+**What it shows:** In the fictional example, Check rose by 22.5 percentage points before adjusting for role mix and by 15 points with the role mix held fixed.
+
 The HTML includes a selectable six-phase trend, a prior-window change, a raw versus fixed-role-mix comparison, and a table for postings, coverage, and tool mentions. These are **fictional examples**, separate from real company data. There is only one annotated snapshot per company; no actual duty or tool trend is reported.
 
 The proposed release rule is two comparable weekly windows for a change, four consecutive comparable windows for a trend. Use consistent board coverage, posting population, capture window and annotation methods, with reviewed labels and coverage in every window. Publish open inventory and new-ad series separately. Where stable role strata overlap, show raw and reference-mix shares; mark insufficient strata and gaps rather than filling them. Longitudinal changes concern recruiting signals, not the current workforce or AI deployment.
@@ -35,9 +41,21 @@ Choose **Cloudflare** for an end-to-end example: AI activity evidence, tools and
 
 ![Cloudflare’s Q3 2026 revenue and expense bridge](cloudflare-revenue.svg)
 
-Choose **Alphabet (filing example)** to see reported business segments, a revenue Sankey, a profit-to-cash waterfall, and four quarters of R&D expense and cash capital purchases. Alphabet has no annotated job-board snapshot in this pilot. Form Energy and HubSpot retain their job-board profiles, with the filing layer explicitly unavailable in this prototype.
+**What it shows:** Cloudflare’s costs and expenses exceeded revenue, leaving a $67.926 million operating loss.
+
+Choose **Alphabet (filing example)** to see reported business segments, a revenue Sankey, a profit-to-cash waterfall, and an eight-quarter stacked area chart of the spending mix. A separate chart compares reported R&D expense with cash capital purchases. Alphabet has no annotated job-board snapshot in this pilot. Form Energy and HubSpot retain their job-board profiles, with the filing layer explicitly unavailable in this prototype.
 
 ![Alphabet’s Q3 2026 revenue Sankey](alphabet-revenue.svg)
+
+**What it shows:** Cost of revenues was Alphabet’s largest expense, at $51.419 billion; operating profit was $40.576 billion.
+
+![Alphabet’s Q3 2026 profit-to-cash waterfall](alphabet-cash.svg)
+
+**What it shows:** Operating cash exceeded reported net income, but property and equipment purchases exceeded operating cash, leaving negative $9.065 billion of free cash flow.
+
+![Alphabet’s eight-quarter spending mix and operating margin](alphabet-expense-mix.svg)
+
+**What it shows:** R&D rose from 13.6% to 16.2% of revenue between Q4 2024 and Q3 2026; operating margin ended near where it started (32.1% to 31.8%).
 
 The financial figures use the same palette throughout: blue for revenue, amber for expenses and capital outflows, green for positive results, red for negative results, and slate for accounting adjustments. Sign and label carry the meaning without color.
 

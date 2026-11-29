@@ -5,7 +5,7 @@ from datetime import date, timedelta
 from pathlib import Path
 from xml.etree import ElementTree
 
-from finance_charts import PALETTE, figures, result_color, validate
+from finance_charts import PALETTE, figures, mix_shares, result_color, validate
 
 from build_preview import (HERE, PHASES, board_chart, board_series, example_weeks, phase_state, profile,
                            release_state, reported_departments, trend_points, trends)
@@ -94,9 +94,11 @@ class PreviewTests(unittest.TestCase):
         self.assertNotIn('stroke-width="3"', missing)
         paper = HERE.parents[2] / 'paper/dataset-manuscript.md'
         refs = re.findall(r'!\[Figure (\d+)\. [^\]]+\]\(([^)]+)\)', paper.read_text())
-        self.assertEqual([n for n,_ in refs], [str(i) for i in range(1,12)])
+        self.assertEqual([n for n,_ in refs], [str(i) for i in range(1,13)])
         for _, ref in refs:
             self.assertTrue(ElementTree.parse(paper.parent/ref).getroot().tag.endswith('svg'))
+        for n,_ in refs:
+            self.assertIn(f'**Figure {n}.', paper.read_text())
 
     def test_financials(self):
         financials = json.loads((HERE/'financials.json').read_text())
@@ -130,6 +132,23 @@ class PreviewTests(unittest.TestCase):
         self.assertEqual(color("alphabet-cash.svg", "Depreciation"), PALETTE["adjustment"])
         self.assertEqual(color("alphabet-cash.svg", "Operating assets and liabilities"), PALETTE["adjustment"])
         self.assertEqual(result_color(0), PALETTE["adjustment"])
+
+    def test_spending_mix_and_takeaways(self):
+        filing = json.loads((HERE/'financials.json').read_text())['alphabet']
+        shares = mix_shares(filing)
+        self.assertEqual(len(shares), 8)
+        for _, row, _ in shares:
+            self.assertAlmostEqual(sum(row), 100)
+        self.assertAlmostEqual(shares[-1][1][1], 100*20640/127577)
+        with self.assertRaises(ValueError):
+            mix_shares(dict(filing, expense_mix=filing['expense_mix'][::2]))
+        body = (HERE/'index.html').read_text()
+        for figure in re.findall(r'<figure>.*?</figure>', body, re.DOTALL):
+            self.assertIn('<figcaption class="takeaway">', figure)
+        self.assertIn("13.6% to 16.2%", body)
+        chart = ElementTree.parse(HERE/'alphabet-expense-mix.svg')
+        self.assertEqual(chart.find(".//*[@data-series='Operating profit']").get("fill"),
+                         PALETTE["positive"])
 
     def test_generated_assets(self):
         body = (HERE/'index.html').read_text()

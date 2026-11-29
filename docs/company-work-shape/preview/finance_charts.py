@@ -143,6 +143,61 @@ def trend(d):
     return svg(title, "Two aligned panels of reported expense and cash outflows; exact values are in the accompanying table.",960,392,a)
 
 
+MIX_LABELS = ("Cost of revenues", "Research & development", "Sales & marketing",
+              "General & administrative", "Operating profit")
+MIX_COLORS = (PALETTE["expense"], "#D58C49", "#EAB67F", "#F7D5AE", PALETTE["positive"])
+
+
+def mix_shares(d):
+    rows = []
+    prev = None
+    for quarter, revenue, *tail in d["expense_mix"]:
+        costs, source = tail[:-1], tail[-1]
+        if revenue <= 0 or len(costs) != len(MIX_LABELS) or sum(costs) != revenue or min(costs) < 0:
+            raise ValueError("A 100% area requires nonnegative, reconciled income statement categories")
+        q, year = quarter.split()
+        idx = int(year)*4 + int(q[1])
+        if q not in ("Q1", "Q2", "Q3", "Q4") or (prev is not None and idx != prev+1):
+            raise ValueError("Spending mix requires consecutive quarters")
+        prev = idx
+        rows.append((quarter, [100*c/revenue for c in costs], source))
+    return rows
+
+
+def mix_takeaway(d):
+    rows = mix_shares(d)
+    start, first, _ = rows[0]
+    end, last, _ = rows[-1]
+    return (f"From {start} to {end}, R&D rose from {first[1]:.1f}% to {last[1]:.1f}% of revenue, "
+            f"while operating margin stayed near a third ({first[-1]:.1f}% to {last[-1]:.1f}%).")
+
+
+def mix_chart(d):
+    title = "How Alphabet’s spending mix changed"
+    rows = mix_shares(d)
+    a = [label(24,34,title,23,'font-weight="720"'),
+         label(24,61,f'{d["name"]}  /  {rows[0][0]} to {rows[-1][0]}  /  % of revenue',13)]
+    xs = [80+i*810/(len(rows)-1) for i in range(len(rows))]
+    y = lambda value: 315-2.03*value
+    prev = [0]*len(rows)
+    for k,(name,color) in enumerate(zip(MIX_LABELS,MIX_COLORS)):
+        top = [v+row[1][k] for v,row in zip(prev,rows)]
+        points = list(zip(xs,map(y,top))) + list(reversed(list(zip(xs,map(y,prev)))))
+        coords = " ".join(f"{x:.2f},{p:.2f}" for x,p in points)
+        a.append(f'<polygon data-series="{h(name)}" points="{coords}" fill="{color}" stroke="#ffffff" stroke-width="1"><title>{h(name)}</title></polygon>')
+        prev = top
+    for tick in (0,25,50,75,100):
+        a.append(label(68,y(tick)+4,f"{tick}%",13,'text-anchor="end"'))
+    for x,(quarter,_,_) in zip(xs,rows):
+        a.append(label(x,340,quarter,13,'text-anchor="middle"'))
+    for i,(name,color) in enumerate(zip(MIX_LABELS,MIX_COLORS)):
+        x, yy = 36+(i%3)*300, 375+(i//3)*25
+        a += [f'<rect x="{x}" y="{yy-12}" width="16" height="13" fill="{color}" stroke="#74624d" stroke-width=".4"/>',
+              label(x+24,yy,name,14)]
+    a.append(label(24,436,mix_takeaway(d),14))
+    return svg(title, "Eight consecutive quarters of accrual expenses and operating margin as shares of revenue. Exact values follow the figure.",960,458,a)
+
+
 def figures(key, d):
     validate(d)
     first = sankey(d) if "revenue_sources" in d else bridge(
@@ -155,4 +210,7 @@ def figures(key, d):
                   "Cash after property and software investment", tuple(d["cash_start"]),
                   adjustments+purchases, ("Free cash flow",d["free_cash_flow"]),
                   checkpoint_at=len(adjustments) or None)
-    return dict(zip((f"{key}-{k}.svg" for k in ("revenue","cash","investment")), (first,cash,trend(d))))
+    assets = dict(zip((f"{key}-{k}.svg" for k in ("revenue","cash","investment")), (first,cash,trend(d))))
+    if "expense_mix" in d:
+        assets[f"{key}-expense-mix.svg"] = mix_chart(d)
+    return assets
