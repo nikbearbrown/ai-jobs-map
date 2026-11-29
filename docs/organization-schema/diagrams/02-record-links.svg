@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1056 586" width="1056" height="586" role="img" aria-labelledby="title description">
+<title id="title">How the records point to each other</title>
+<desc id="description">Each proposed organization record uses its organization_id. A related-organization entry points to a target organization ID. An independent job posting links to the recruiting organization. Child records cite evidence_ids inside the organization record.</desc>
+<defs><marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0L10 5L0 10Z" fill="#525D64"/></marker></defs>
+<rect width="1056" height="586" fill="#FFFFFF"/>
+<text x="32" y="39" fill="#425458" font-family="system-ui, sans-serif" font-size="14" font-weight="700" text-anchor="start">JOBS MAP     /     ORGANIZATION DATA MODEL     /     02</text>
+<text x="32" y="83" fill="#182225" font-family="system-ui, sans-serif" font-size="35" font-weight="700" text-anchor="start">How the records point to each other</text>
+<rect x="32" y="155" width="274" height="109" rx="13" fill="#F1F4F3" stroke="#BBC9C9"/>
+<text x="49" y="188" fill="#182225" font-family="system-ui, sans-serif" font-size="19" font-weight="700" text-anchor="start">Separate job posting</text>
+<text x="49" y="214" fill="#425458" font-family="system-ui, sans-serif" font-size="15" font-weight="400" text-anchor="start">Posting ID + recruiting organization</text>
+<text x="49" y="237" fill="#425458" font-family="system-ui, sans-serif" font-size="15" font-weight="400" text-anchor="start">Advertised places and remote status</text>
+<rect x="386" y="155" width="274" height="109" rx="13" fill="#EDF6EE" stroke="#BBC9C9"/>
+<text x="403" y="188" fill="#182225" font-family="system-ui, sans-serif" font-size="19" font-weight="700" text-anchor="start">Organization record</text>
+<text x="403" y="214" fill="#425458" font-family="system-ui, sans-serif" font-size="15" font-weight="400" text-anchor="start">Stable organization_id</text>
+<text x="403" y="237" fill="#425458" font-family="system-ui, sans-serif" font-size="15" font-weight="400" text-anchor="start">One organization, many postings</text>
+<rect x="746" y="155" width="278" height="109" rx="13" fill="#F1F4F3" stroke="#BBC9C9"/>
+<text x="763" y="188" fill="#182225" font-family="system-ui, sans-serif" font-size="19" font-weight="700" text-anchor="start">Related organization</text>
+<text x="763" y="214" fill="#425458" font-family="system-ui, sans-serif" font-size="15" font-weight="400" text-anchor="start">Own organization_id</text>
+<text x="763" y="237" fill="#425458" font-family="system-ui, sans-serif" font-size="15" font-weight="400" text-anchor="start">Not merged into the first company</text>
+<polyline points="306,212 382,212" fill="none" stroke="#525D64" stroke-width="2" marker-end="url(#arrow)"/>
+<polyline points="660,212 742,212" fill="none" stroke="#525D64" stroke-width="2" marker-end="url(#arrow)" stroke-dasharray="6 5"/>
+<text x="344" y="144" fill="#182225" font-family="system-ui, sans-serif" font-size="14" font-weight="700" text-anchor="middle">Recruiter link</text>
+<text x="704" y="123" fill="#182225" font-family="system-ui, sans-serif" font-size="14" font-weight="700" text-anchor="middle">related_organization_id</text>
+<text x="704" y="143" fill="#425458" font-family="system-ui, sans-serif" font-size="13" font-weight="400" text-anchor="middle">via relationships[]</text>
+<polyline points="522,264 522,317" fill="none" stroke="#525D64" stroke-width="2"/>
+<polyline points="263,317 785,317" fill="none" stroke="#525D64" stroke-width="2"/>
+<polyline points="263,317 263,340" fill="none" stroke="#525D64" stroke-width="2"/>
+<polyline points="785,317 785,340" fill="none" stroke="#525D64" stroke-width="2"/>
+<rect x="32" y="340" width="464" height="111" rx="13" fill="#F1F4F3" stroke="#BBC9C9"/>
+<text x="49" y="373" fill="#182225" font-family="system-ui, sans-serif" font-size="19" font-weight="700" text-anchor="start">Citing records</text>
+<text x="49" y="399" fill="#425458" font-family="system-ui, sans-serif" font-size="15" font-weight="400" text-anchor="start">Site · work signal · claim · annotation · public record</text>
+<text x="49" y="422" fill="#425458" font-family="system-ui, sans-serif" font-size="15" font-weight="400" text-anchor="start">Each entry records one or more evidence_ids.</text>
+<rect x="560" y="340" width="464" height="111" rx="13" fill="#FFF0E8" stroke="#BBC9C9"/>
+<text x="577" y="373" fill="#182225" font-family="system-ui, sans-serif" font-size="19" font-weight="700" text-anchor="start">Evidence ledger</text>
+<text x="577" y="399" fill="#425458" font-family="system-ui, sans-serif" font-size="15" font-weight="400" text-anchor="start">evidence_id · source URL · observation date · review state</text>
+<text x="577" y="422" fill="#425458" font-family="system-ui, sans-serif" font-size="15" font-weight="400" text-anchor="start">Multiple entries can cite the same source.</text>
+<polyline points="496,401 556,401" fill="none" stroke="#525D64" stroke-width="2" marker-end="url(#arrow)" stroke-dasharray="6 5"/>
+<text x="32" y="491" fill="#182225" font-family="system-ui, sans-serif" font-size="17" font-weight="700" text-anchor="start">A work signal can also cite a posting_id. Not every signal comes from a posting.</text>
+<text x="32" y="522" fill="#425458" font-family="system-ui, sans-serif" font-size="15" font-weight="400" text-anchor="start">Solid line: containment. Solid arrow: cross-dataset link. Dashed arrow: ID reference.</text>
+<text x="32" y="550" fill="#425458" font-family="system-ui, sans-serif" font-size="15" font-weight="400" text-anchor="start">This is a logical model. The posting link is proposed, not a deployed foreign key.</text>
+</svg>

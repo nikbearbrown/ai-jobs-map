@@ -13,6 +13,22 @@
 | Public-record links | Dated pointers to SEC fundraising filings, IRS tax status and returns, and separate DOL LCA and USCIS H-1B petition evidence. These do not establish current work, actual AI adoption or future sponsorship. |
 | Provenance | Source, capture date, review state and source-record key for claims. Keep disagreements visible; absence of evidence is not a negative finding. |
 
+## Company data model
+
+These three diagrams describe the proposed storage model, not a workflow or a live database migration.
+
+![Organization document with core fields and embedded lists for identity, organizations, sites, recruitment, work and evidence](diagrams/01-organization-record.svg)
+
+**1. Inside the record.** One stable organization ID anchors a document. Optional lists describe identities, relationships, sites and other data; required work-signal and evidence lists can be empty.
+
+![External job postings link to the recruiting organization; embedded records refer to evidence IDs and other organizations by ID](diagrams/02-record-links.svg)
+
+**2. How records connect.** Postings stay separate. Related organizations keep their own IDs. Sites, work signals, annotations and other claims can cite the same evidence row. The posting link is proposed; it is not shown as an existing database constraint.
+
+![Fictional Example Toolworks has two offices citing the same location evidence, a historical work signal, and a separate legal-form source](diagrams/03-example-toolworks.svg)
+
+**3. One worked example.** [Example Toolworks](examples/paid-employer.json) stores Boston and Cambridge sites under one ID, cites a shared source for both, and qualifies on historical paid-work evidence without claiming an opening today.
+
 ## Inclusion and map display
 
 - **Eligible:** at least one verified signal of a specific paid or volunteer role, current as observed or historical. Both types qualify and are independently searchable. A small nonprofit with a documented volunteer role qualifies; incorporation, revenue, headcount, a generic careers page and filings alone do not.

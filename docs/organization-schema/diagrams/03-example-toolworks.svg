@@ -1,0 +1,48 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1056 585" width="1056" height="585" role="img" aria-labelledby="title description">
+<title id="title">One company, two sites, three sources</title>
+<desc id="description">Fictional Example Toolworks has two verified sites which share source ev-2. Historical paid work cites ev-1, and the limited liability company claim cites ev-3.</desc>
+<defs><marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0L10 5L0 10Z" fill="#525D64"/></marker></defs>
+<rect width="1056" height="585" fill="#FFFFFF"/>
+<text x="32" y="39" fill="#425458" font-family="system-ui, sans-serif" font-size="14" font-weight="700" text-anchor="start">JOBS MAP     /     ORGANIZATION DATA MODEL     /     03</text>
+<text x="32" y="83" fill="#182225" font-family="system-ui, sans-serif" font-size="35" font-weight="700" text-anchor="start">One company, two sites, three sources</text>
+<rect x="32" y="123" width="992" height="96" rx="13" fill="#EDF6EE" stroke="#BBC9C9"/>
+<text x="49" y="156" fill="#182225" font-family="system-ui, sans-serif" font-size="19" font-weight="700" text-anchor="start">Example Toolworks  ·  fictional fixture</text>
+<text x="49" y="182" fill="#425458" font-family="system-ui, sans-serif" font-size="15" font-weight="400" text-anchor="start">organization_id: example-paid     |     jobs_eligibility: eligible     |     No current opening asserted</text>
+<polyline points="528,219 528,238" fill="none" stroke="#525D64" stroke-width="2"/>
+<polyline points="147,238 909,238" fill="none" stroke="#525D64" stroke-width="2"/>
+<polyline points="147,238 147,257" fill="none" stroke="#525D64" stroke-width="2"/>
+<rect x="32" y="257" width="230" height="106" rx="13" fill="#F1F4F3" stroke="#BBC9C9"/>
+<text x="49" y="290" fill="#182225" font-family="system-ui, sans-serif" font-size="19" font-weight="700" text-anchor="start">Work signal</text>
+<text x="49" y="316" fill="#425458" font-family="system-ui, sans-serif" font-size="15" font-weight="400" text-anchor="start">paid · historical</text>
+<text x="49" y="339" fill="#425458" font-family="system-ui, sans-serif" font-size="15" font-weight="400" text-anchor="start">verified role posting</text>
+<polyline points="147,363 147,385 147,385 147,417" fill="none" stroke="#525D64" stroke-width="2" marker-end="url(#arrow)" stroke-dasharray="6 5"/>
+<polyline points="401,238 401,257" fill="none" stroke="#525D64" stroke-width="2"/>
+<rect x="286" y="257" width="230" height="106" rx="13" fill="#F1F4F3" stroke="#BBC9C9"/>
+<text x="303" y="290" fill="#182225" font-family="system-ui, sans-serif" font-size="19" font-weight="700" text-anchor="start">Boston site</text>
+<text x="303" y="316" fill="#425458" font-family="system-ui, sans-serif" font-size="15" font-weight="400" text-anchor="start">example-boston</text>
+<text x="303" y="339" fill="#425458" font-family="system-ui, sans-serif" font-size="15" font-weight="400" text-anchor="start">verified headquarters</text>
+<polyline points="401,363 401,385 528,385 528,417" fill="none" stroke="#525D64" stroke-width="2" marker-end="url(#arrow)" stroke-dasharray="6 5"/>
+<polyline points="655,238 655,257" fill="none" stroke="#525D64" stroke-width="2"/>
+<rect x="540" y="257" width="230" height="106" rx="13" fill="#F1F4F3" stroke="#BBC9C9"/>
+<text x="557" y="290" fill="#182225" font-family="system-ui, sans-serif" font-size="19" font-weight="700" text-anchor="start">Cambridge site</text>
+<text x="557" y="316" fill="#425458" font-family="system-ui, sans-serif" font-size="15" font-weight="400" text-anchor="start">example-cambridge</text>
+<text x="557" y="339" fill="#425458" font-family="system-ui, sans-serif" font-size="15" font-weight="400" text-anchor="start">verified office</text>
+<polyline points="655,363 655,385 528,385 528,417" fill="none" stroke="#525D64" stroke-width="2" marker-end="url(#arrow)" stroke-dasharray="6 5"/>
+<polyline points="909,238 909,257" fill="none" stroke="#525D64" stroke-width="2"/>
+<rect x="794" y="257" width="230" height="106" rx="13" fill="#F1F4F3" stroke="#BBC9C9"/>
+<text x="811" y="290" fill="#182225" font-family="system-ui, sans-serif" font-size="19" font-weight="700" text-anchor="start">Legal-form claim</text>
+<text x="811" y="316" fill="#425458" font-family="system-ui, sans-serif" font-size="15" font-weight="400" text-anchor="start">limited liability company</text>
+<text x="811" y="339" fill="#425458" font-family="system-ui, sans-serif" font-size="15" font-weight="400" text-anchor="start">legal-form</text>
+<polyline points="909,363 909,385 909,385 909,417" fill="none" stroke="#525D64" stroke-width="2" marker-end="url(#arrow)" stroke-dasharray="6 5"/>
+<rect x="32" y="420" width="230" height="82" rx="13" fill="#FFF0E8" stroke="#BBC9C9"/>
+<text x="49" y="453" fill="#182225" font-family="system-ui, sans-serif" font-size="19" font-weight="700" text-anchor="start">ev-1</text>
+<text x="49" y="479" fill="#425458" font-family="system-ui, sans-serif" font-size="15" font-weight="400" text-anchor="start">Role-posting source</text>
+<rect x="413" y="420" width="230" height="82" rx="13" fill="#FFF0E8" stroke="#BBC9C9"/>
+<text x="430" y="453" fill="#182225" font-family="system-ui, sans-serif" font-size="19" font-weight="700" text-anchor="start">ev-2</text>
+<text x="430" y="479" fill="#425458" font-family="system-ui, sans-serif" font-size="15" font-weight="400" text-anchor="start">Official locations source</text>
+<rect x="794" y="420" width="230" height="82" rx="13" fill="#FFF0E8" stroke="#BBC9C9"/>
+<text x="811" y="453" fill="#182225" font-family="system-ui, sans-serif" font-size="19" font-weight="700" text-anchor="start">ev-3</text>
+<text x="811" y="479" fill="#425458" font-family="system-ui, sans-serif" font-size="15" font-weight="400" text-anchor="start">Registry source</text>
+<text x="32" y="546" fill="#182225" font-family="system-ui, sans-serif" font-size="17" font-weight="700" text-anchor="start">Two verified sites, one organization ID. Both cite the same location evidence.</text>
+<text x="32" y="571" fill="#425458" font-family="system-ui, sans-serif" font-size="15" font-weight="400" text-anchor="start">Dashed arrows are ID references, not process steps. The example is not a live map record.</text>
+</svg>

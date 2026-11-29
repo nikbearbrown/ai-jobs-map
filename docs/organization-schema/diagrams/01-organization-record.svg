@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1056 512" width="1056" height="512" role="img" aria-labelledby="title description">
+<title id="title">Inside one organization record</title>
+<desc id="description">Organization ID anchors a JSON document. Three optional groups store identity and claims, sites and organization relationships, and work-related contexts. Work signals and evidence are required lists which may be empty.</desc>
+<defs><marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0L10 5L0 10Z" fill="#525D64"/></marker></defs>
+<rect width="1056" height="512" fill="#FFFFFF"/>
+<text x="32" y="39" fill="#425458" font-family="system-ui, sans-serif" font-size="14" font-weight="700" text-anchor="start">JOBS MAP     /     ORGANIZATION DATA MODEL     /     01</text>
+<text x="32" y="83" fill="#182225" font-family="system-ui, sans-serif" font-size="35" font-weight="700" text-anchor="start">Inside one organization record</text>
+<rect x="32" y="130" width="992" height="106" rx="13" fill="#EDF6EE" stroke="#BBC9C9"/>
+<text x="49" y="163" fill="#182225" font-family="system-ui, sans-serif" font-size="19" font-weight="700" text-anchor="start">Organization document</text>
+<text x="49" y="189" fill="#425458" font-family="system-ui, sans-serif" font-size="15" font-weight="400" text-anchor="start">Required fields: organization_id · display_name · schema_version · jobs_eligibility</text>
+<text x="49" y="212" fill="#425458" font-family="system-ui, sans-serif" font-size="15" font-weight="400" text-anchor="start">Optional field: jurisdiction. Legal form and organization type are evidenced claims, not alternative record types.</text>
+<polyline points="528,236 528,252" fill="none" stroke="#525D64" stroke-width="2"/>
+<polyline points="188,252 868,252" fill="none" stroke="#525D64" stroke-width="2"/>
+<polyline points="188,252 188,270" fill="none" stroke="#525D64" stroke-width="2"/>
+<rect x="32" y="270" width="312" height="161" rx="13" fill="#F1F4F3" stroke="#BBC9C9"/>
+<text x="49" y="303" fill="#182225" font-family="system-ui, sans-serif" font-size="19" font-weight="700" text-anchor="start">Identity &amp; relationships</text>
+<text x="49" y="329" fill="#425458" font-family="system-ui, sans-serif" font-size="15" font-weight="400" text-anchor="start">identities[]  Registry IDs</text>
+<text x="49" y="352" fill="#425458" font-family="system-ui, sans-serif" font-size="15" font-weight="400" text-anchor="start">claims[]  Names, legal form, sector</text>
+<text x="49" y="375" fill="#425458" font-family="system-ui, sans-serif" font-size="15" font-weight="400" text-anchor="start">relationships[]  Parent, brand, etc.</text>
+<polyline points="528,252 528,270" fill="none" stroke="#525D64" stroke-width="2"/>
+<rect x="372" y="270" width="312" height="161" rx="13" fill="#F1F4F3" stroke="#BBC9C9"/>
+<text x="389" y="303" fill="#182225" font-family="system-ui, sans-serif" font-size="19" font-weight="700" text-anchor="start">Locations &amp; recruitment</text>
+<text x="389" y="329" fill="#425458" font-family="system-ui, sans-serif" font-size="15" font-weight="400" text-anchor="start">locations[]  Verified or unverified sites</text>
+<text x="389" y="352" fill="#425458" font-family="system-ui, sans-serif" font-size="15" font-weight="400" text-anchor="start">recruiting_routes[]  Board or careers URL</text>
+<text x="389" y="375" fill="#425458" font-family="system-ui, sans-serif" font-size="15" font-weight="400" text-anchor="start">Job postings stay outside this record.</text>
+<polyline points="868,252 868,270" fill="none" stroke="#525D64" stroke-width="2"/>
+<rect x="712" y="270" width="312" height="161" rx="13" fill="#FFF0E8" stroke="#BBC9C9"/>
+<text x="729" y="303" fill="#182225" font-family="system-ui, sans-serif" font-size="19" font-weight="700" text-anchor="start">Work &amp; evidence</text>
+<text x="729" y="329" fill="#425458" font-family="system-ui, sans-serif" font-size="15" font-weight="400" text-anchor="start">work_signals[]  Paid / volunteer evidence</text>
+<text x="729" y="352" fill="#425458" font-family="system-ui, sans-serif" font-size="15" font-weight="400" text-anchor="start">posting_annotations[]  Windowed counts</text>
+<text x="729" y="375" fill="#425458" font-family="system-ui, sans-serif" font-size="15" font-weight="400" text-anchor="start">public_records[]  SEC, IRS, DOL, USCIS</text>
+<text x="729" y="398" fill="#425458" font-family="system-ui, sans-serif" font-size="15" font-weight="400" text-anchor="start">evidence[]  Source ledger</text>
+<text x="32" y="465" fill="#182225" font-family="system-ui, sans-serif" font-size="17" font-weight="700" text-anchor="start">[] = a list of 0 or more items. Of these lists, only work_signals[] and evidence[] are required.</text>
+<text x="32" y="489" fill="#425458" font-family="system-ui, sans-serif" font-size="15" font-weight="400" text-anchor="start">Lines mean stored inside the document, not steps in a workflow.</text>
+</svg>
