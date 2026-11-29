@@ -386,6 +386,7 @@ def finance_panel(key, d, charts):
                       "Cash and equivalents","Property and equipment, net"),d["balance"])])
     return f'''<section class="card primary"><p class="eyebrow">Public financial disclosures · {h(d["period"])}</p>
     <h2>What the business does</h2><p>{h(d["name"])} consolidated reporting, {h(d["unit"])}. The filing period and company boundary differ from the sampled job board; the two sources are shown side by side, without allocating spending to roles.</p>
+    <p class="muted"><strong>Chart key:</strong> blue = revenue; amber = expenses and capital purchases; green = positive result; red = negative result; slate = accounting adjustment.</p>
     {table(["Reporting unit","Business activities","Revenue","Operating income (loss)"],activity_rows)}
     <p>{h(notes)}</p><p><a href="{h(d["report"])}">SEC Form 10-Q</a> · <a href="{h(d["exhibit"])}">SEC-filed earnings exhibit</a></p><details><summary>Balance-sheet highlights</summary>{balance}</details></section>{''.join(panels)}'''
 

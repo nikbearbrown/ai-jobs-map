@@ -1,6 +1,21 @@
 """Render filing-backed company financial views. No jobs or team allocations."""
 from html import escape as h
 
+# Color encodes financial meaning, never chart position or bar direction.
+PALETTE = {
+    "revenue": "#1D4ED8",
+    "expense": "#B45309",
+    "capital_purchase": "#92400E",
+    "positive": "#15803D",
+    "negative": "#B91C1C",
+    "adjustment": "#64748B",
+}
+REVENUE_SHADES = ("#2563EB", "#3B82F6", "#60A5FA", "#1E40AF", "#1D4ED8", "#1E3A8A", "#4F76C9")
+
+
+def result_color(value):
+    return PALETTE["positive" if value > 0 else "negative" if value < 0 else "adjustment"]
+
 
 def money(d, v, decimals=3):
     return ("−" if v < 0 else "") + f"${abs(v)/d['divisor']:,.{decimals}f}"
@@ -44,7 +59,6 @@ def sankey(d):
           label(680, 100, "Expenses and operating income", 15, 'font-weight="700"')]
     total = d["revenue"]
     mid = 128
-    colors = ["#237a59", "#538e78", "#74a391", "#4c7189", "#315777", "#a1703f", "#706a91"]
     for side, items in (("left", d["revenue_sources"]), ("right", [*d["expenses"], ("Operating income", d["operating_result"])])):
         stack = mid
         x0, x1 = (284, 458) if side == "left" else (478, 656)
@@ -55,29 +69,31 @@ def sankey(d):
             near = stack + width/2
             y0, y1 = (far, near) if side == "left" else (near, far)
             xmid = (x0+x1)/2
-            a.append(f'<path d="M{x0},{y0:.3f} C{xmid},{y0:.3f} {xmid},{y1:.3f} {x1},{y1:.3f}" fill="none" stroke="{colors[i]}" stroke-opacity=".78" stroke-width="{width:.3f}"/>')
+            color = (REVENUE_SHADES[i % len(REVENUE_SHADES)] if side == "left" else
+                     PALETTE["expense"] if i < len(d["expenses"]) else result_color(v))
+            a.append(f'<path data-series="{h(name)}" d="M{x0},{y0:.3f} C{xmid},{y0:.3f} {xmid},{y1:.3f} {x1},{y1:.3f}" fill="none" stroke="{color}" stroke-width="{width:.3f}"/>')
             tx = 24 if side == "left" else 680
             a += [label(tx, far-2, name, 14, 'font-weight="650"'), label(tx, far+16, money(d, v), 13)]
             start += max(width+6, 46)
             stack += width
-    a += ['<rect x="458" y="128" width="20" height="255" rx="4" fill="#162b22"/>',
+    a += [f'<rect x="458" y="128" width="20" height="255" rx="4" fill="{PALETTE["revenue"]}"/>',
           label(468, 416, f'{money(d,total)} pooled revenue', 15, 'text-anchor="middle" font-weight="700"'),
           label(24, 551, "Ribbon widths represent amounts. The filing does not trace a revenue source to an expense.", 14)]
     return svg(title, "Alphabet consolidated accrual revenue sources and cost categories, with operating income. See the source table for amounts.", 960, 575, a)
 
 
-def bridge(d, title, start, deltas, ending, checkpoint=None):
+def bridge(d, title, start, deltas, ending, *, start_is_revenue=False, checkpoint_at=None):
     # Totals draw from zero, including a negative GAAP result or negative FCF.
-    steps = [(start[0], 0, start[1], True)]
+    steps = [(start[0], 0, start[1], "revenue" if start_is_revenue else "result")]
     level = start[1]
-    for name, delta in deltas:
-        steps.append((name, level, level+delta, False))
+    for i, (name, delta, meaning) in enumerate(deltas):
+        steps.append((name, level, level+delta, meaning))
         level += delta
-        if checkpoint is not None and name == checkpoint[0]:
-            steps.append(("Operating cash flow", 0, level, True))
+        if checkpoint_at == i+1:
+            steps.append(("Operating cash flow", 0, level, "result"))
     if level != ending[1]:
         raise ValueError(f"Bridge {title} fails reconciliation")
-    steps.append((ending[0], 0, ending[1], True))
+    steps.append((ending[0], 0, ending[1], "result"))
     low = min(min(x,y) for _,x,y,_ in steps)
     high = max(max(x,y) for _,x,y,_ in steps)
     span = high-low
@@ -86,11 +102,12 @@ def bridge(d, title, start, deltas, ending, checkpoint=None):
     space = 880/len(steps)
     a = header(d,title)
     a.append(f'<path d="M24,{y(0):.2f} H936" stroke="#80998b" stroke-dasharray="4 3"/>')
-    for i,(name,b,e,total) in enumerate(steps):
+    for i,(name,b,e,meaning) in enumerate(steps):
         x=40+(i+.5)*space
         top,bottom=sorted((y(b),y(e)))
-        fill = "#24475b" if total else "#24795b" if e>b else "#aa4a36"
-        a.append(f'<rect x="{x-space*.28:.2f}" y="{top:.2f}" width="{space*.56:.2f}" height="{max(1,bottom-top):.2f}" fill="{fill}" rx="3"/>')
+        total = meaning in ("revenue", "result")
+        fill = result_color(e) if meaning == "result" else PALETTE[meaning]
+        a.append(f'<rect data-series="{h(name)}" x="{x-space*.28:.2f}" y="{top:.2f}" width="{space*.56:.2f}" height="{max(1,bottom-top):.2f}" fill="{fill}" rx="3"/>')
         shown=e if total else e-b
         a.append(label(x, top-8, ("+" if shown>0 and not total else "")+money(d,shown,2), 13, 'text-anchor="middle" font-weight="700"'))
         words=name.split()
@@ -104,14 +121,14 @@ def bridge(d, title, start, deltas, ending, checkpoint=None):
             a.append(label(x,398+j*15,line,12,'text-anchor="middle"'))
         if i+1 <len(steps):
             a.append(f'<path d="M{x+space*.28:.2f},{y(e):.2f} H{x+space*.72:.2f}" stroke="#80998b"/>')
-    return svg(title, "Signed bridge with a zero baseline. Dark columns show totals; the figure table gives all values.", width, 458, a)
+    return svg(title, "Signed bridge with a zero baseline. Labels and signs identify totals and changes; the figure table gives all values.", width, 458, a)
 
 
 def trend(d):
     title = "Reported R&D and cash purchases of property and equipment"
     a=header(d,title)
     limit=max(max(rd,ppe) for _,rd,ppe,_ in d["trend"])*1.14
-    for i,(heading,col,color) in enumerate((("R&D expense",1,"#24795b"),("Property and equipment cash purchases",2,"#315777"))):
+    for i,(heading,col,color) in enumerate((("R&D expense",1,PALETTE["expense"]),("Property and equipment cash purchases",2,PALETTE["capital_purchase"]))):
         x0=24+464*i
         a += [label(x0,111,heading,16,'font-weight="700"'),
               f'<path d="M{x0},306 h424" stroke="#80998b"/>']
@@ -128,8 +145,14 @@ def trend(d):
 
 def figures(key, d):
     validate(d)
-    first = sankey(d) if "revenue_sources" in d else bridge(d, "Revenue to GAAP operating result", ("Revenue",d["revenue"]), [(k,-v) for k,v in d["expenses"]], ("Operating loss",d["operating_result"]))
-    cash = bridge(d, "From profit to cash after capital purchases" if d["cash_adjustments"] else "Cash after property and software investment", tuple(d["cash_start"]),
-                  d["cash_adjustments"]+d["cash_purchases"], ("Free cash flow",d["free_cash_flow"]),
-                  d["cash_adjustments"][-1] if d["cash_adjustments"] else None)
+    first = sankey(d) if "revenue_sources" in d else bridge(
+        d, "Revenue to GAAP operating result", ("Revenue",d["revenue"]),
+        [(k,-v,"expense") for k,v in d["expenses"]], ("Operating loss",d["operating_result"]),
+        start_is_revenue=True)
+    adjustments = [(k,v,"adjustment") for k,v in d["cash_adjustments"]]
+    purchases = [(k,v,"capital_purchase") for k,v in d["cash_purchases"]]
+    cash = bridge(d, "From profit to cash after capital purchases" if adjustments else
+                  "Cash after property and software investment", tuple(d["cash_start"]),
+                  adjustments+purchases, ("Free cash flow",d["free_cash_flow"]),
+                  checkpoint_at=len(adjustments) or None)
     return dict(zip((f"{key}-{k}.svg" for k in ("revenue","cash","investment")), (first,cash,trend(d))))

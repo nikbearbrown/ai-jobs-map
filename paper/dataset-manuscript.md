@@ -120,6 +120,8 @@ To measure a change in work, collect comparable weekly posting cohorts with cont
 
 A company profile can place two kinds of evidence side by side. Postings describe advertised activities, AI-related duties, skills and tools. Filings describe what a reporting entity does and what it records as revenue, expenses and cash movements. They have different time windows and boundaries. We do not assign financial lines to job families, infer headcount from expenses, or treat product marketing as evidence of internal AI use. The six work phases and the [seven facets](https://github.com/nikbearbrown/irreducibly-human-facets) ask different questions. We do not report facet prevalence without separate line-level coding and review.
 
+The financial figures use a shared palette: blue for revenue, amber for expenses and capital purchases, green for positive results, red for negative results, and slate for accounting adjustments. Signed values and direct labels carry the same information without color.
+
 ### 7.1 Cloudflare: one profile, two evidence layers
 
 The November job-board data in Sections 5 and 6 describe recruiting. A [separately observed November 29 posting](https://job-boards.greenhouse.io/cloudflare/jobs/8301509) illustrates how the layers within a job ad also differ: explicit AI-assisted SQL and reconciliation duties, a separate qualification for prior fluency, and optional experience building automations. It is a qualitative example, not a change to the pilot counts. Its instruction to check AI output is an illustrative candidate for the Metacognitive & Supervisory facet, not an independently validated annotation.

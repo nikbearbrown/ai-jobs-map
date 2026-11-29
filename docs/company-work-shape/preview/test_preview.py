@@ -5,7 +5,7 @@ from datetime import date, timedelta
 from pathlib import Path
 from xml.etree import ElementTree
 
-from finance_charts import figures, validate
+from finance_charts import PALETTE, figures, result_color, validate
 
 from build_preview import (HERE, PHASES, board_chart, board_series, example_weeks, phase_state, profile,
                            release_state, reported_departments, trend_points, trends)
@@ -114,6 +114,22 @@ class PreviewTests(unittest.TestCase):
         self.assertEqual(cloud.count('class="finance-chart"'),3)
         self.assertIn('data-profile="alphabet"',body)
         self.assertIn('No comparable job-board snapshot', body)
+
+    def test_shared_financial_colors(self):
+        def color(filename, name, attr="fill"):
+            chart = ElementTree.parse(HERE/filename)
+            return chart.find(f".//*[@data-series='{name}']").get(attr)
+
+        self.assertEqual(color("alphabet-revenue.svg", "Operating income", "stroke"), PALETTE["positive"])
+        self.assertEqual(color("cloudflare-revenue.svg", "Operating loss"), PALETTE["negative"])
+        self.assertEqual(color("alphabet-cash.svg", "Free cash flow"), PALETTE["negative"])
+        self.assertEqual(color("cloudflare-cash.svg", "Free cash flow"), PALETTE["positive"])
+        self.assertEqual(color("cloudflare-revenue.svg", "Revenue"), PALETTE["revenue"])
+        self.assertEqual(color("cloudflare-revenue.svg", "Research and development"), PALETTE["expense"])
+        self.assertEqual(color("alphabet-revenue.svg", "Research and development", "stroke"), PALETTE["expense"])
+        self.assertEqual(color("alphabet-cash.svg", "Depreciation"), PALETTE["adjustment"])
+        self.assertEqual(color("alphabet-cash.svg", "Operating assets and liabilities"), PALETTE["adjustment"])
+        self.assertEqual(result_color(0), PALETTE["adjustment"])
 
     def test_generated_assets(self):
         body = (HERE/'index.html').read_text()
