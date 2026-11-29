@@ -20,6 +20,12 @@
 - **Current openings:** a narrower filter. Use confirmed open-as-observed role evidence with a freshness policy at implementation. Historical eligibility does not imply hiring now.
 - **Pins:** only for relevant independently verified operating sites, never for individual jobs, remote ads or generic postal addresses. All pins open the same employer profile and count once in totals. Eligible organizations without a mappable site remain searchable.
 
+## Diagram views
+
+[Editable FigJam board](https://www.figma.com/board/CIZCiVf7DNmbZZ3HfR3kPU?node-id=1-2) · [Four Mermaid examples and evidence ledger](https://github.com/nikbearbrown/figma-to-flowchart/tree/main/examples/organization-schema) · [Independent Claude Code review prompt](https://github.com/nikbearbrown/figma-to-flowchart/blob/main/prompts/claude-code.md)
+
+Use the schema view for record structure, the evidence pipeline for inputs and validation, the agent handoff view for responsibility and permissions, and the decision flow for eligibility and site pins. The workflow views are proposed, not claims about the live system.
+
 ## Independent design and pilot
 
 [Claude’s frozen design and validator](independent/README.md) are retained for comparison and regression testing. The [first company work-shape pilot](../company-work-shape/README.md) uses a small reviewed board-and-site cohort without changing the live map.
