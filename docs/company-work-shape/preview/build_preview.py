@@ -194,7 +194,47 @@ def line_chart(points, phase):
     return f'<svg class="trend-chart" viewBox="0 0 620 245" role="img" aria-label="Fictional {phase} series. Exact values in the table below." xmlns="http://www.w3.org/2000/svg">{grid}{names}{marks}</svg>'
 
 
-def trends(organizations, snapshot):
+def board_series(receipts, cohort):
+    """Return comparable weekly board counts; failed or absent reads are gaps."""
+    ordered = sorted(receipts, key=lambda item: item['date'])
+    days = [date.fromisoformat(r['date']) for r in ordered]
+    if len(set(days)) != len(days):
+        raise ValueError("Duplicate receipt date")
+    by_day = dict(zip(days, ordered))
+    if days:
+        if any((d - days[0]).days % 7 for d in days):
+            raise ValueError("Expected one consistent weekly anchor")
+        days = [days[0] + timedelta(weeks=i) for i in range((days[-1]-days[0]).days//7+1)]
+    out = []
+    for day in days:
+        receipt = by_day.get(day, {})
+        counts = []
+        for org in cohort.values():
+            row = receipt.get('boards', {}).get(org['organization_id'], {})
+            if (row.get('provider'), row.get('board')) != (org['provider'], org['board']) or row.get('read_ok') is not True:
+                counts.append(None)
+                continue
+            n = row.get('postings')
+            if type(n) is not int or n < 0:
+                raise ValueError("Invalid successful board count")
+            counts.append(n)
+        out.append((day.isoformat(), receipt.get('source'), counts))
+    return out
+
+
+def board_panel(receipts, cohort):
+    series = board_series(receipts, cohort)
+    rows = [(day, *[n if n is not None else 'No comparable read' for n in counts])
+            for day, _, counts in series]
+    sources = ' · '.join(f'<a href="{h(url)}">{h(day)}</a>' for day,url,_ in series if url)
+    return f'''<div class="board-history"><p class="eyebrow">Observed · weekly collector receipts</p>
+    <h3>Postings returned by each board</h3>
+    {table(['Snapshot', *[org['name'] for org in cohort.values()]], rows)}
+    <p>These count open postings returned on the snapshot dates. They don’t show new openings, hires or changes in duties or tools.</p>
+    <p class="muted">Dated board receipts: {sources}</p></div>'''
+
+
+def trends(organizations, snapshot, board_history=""):
     weeks = example_weeks()
     panels = []
     for j, phase in enumerate(PHASES):
@@ -210,7 +250,8 @@ def trends(organizations, snapshot):
             + table(['Window','Ads describing phase','Raw share','Fixed-mix share'],
                      [(a, f'{b} of {c}',f'{d:.1f}%',f'{e:.1f}%') for a,b,c,d,e in points])+'</div>')
     return f'''<section class="card primary" id="changes"><p class="eyebrow">Changes over time</p><h2>How the advertised shape changes</h2>
-    <p class="callout"><strong>No observed trend yet.</strong> The three company profiles use one annotated snapshot each. A later successful board fetch alone does not provide comparable classified descriptions.</p>
+    {board_history}
+    <p class="callout"><strong>No observed duty or tool trend yet.</strong> The three company profiles use one annotated snapshot each. A later successful board fetch alone does not provide comparable classified descriptions.</p>
     {table(['Company','Annotated snapshots in this pilot','Change availability'],
       [(o['name'], 1, release_state([{'date': snapshot}]).capitalize() + '; needs another comparable snapshot')
        for o in organizations])}
@@ -255,7 +296,8 @@ def main():
     template = (HERE/'template.html').read_text()
     options = ''.join(f'<option value="{h(o["id"])}">{h(o["name"])}</option>' for o in orgs)
     fields = dict(OPTIONS=options, PROFILES=''.join(profile(o, cohort[o['id']], snapshot) for o in orgs),
-                  CHANGES=trends(orgs,snapshot))
+                  CHANGES=trends(orgs,snapshot,board_panel(
+                      json.loads((HERE/'board-receipts.json').read_text()), cohort)))
     for key, value in fields.items():
         template = template.replace('<!-- '+key+' -->', value)
     (HERE/'index.html').write_text(template)

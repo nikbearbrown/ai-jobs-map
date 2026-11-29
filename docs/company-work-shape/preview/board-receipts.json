@@ -1,0 +1,98 @@
+[
+  {
+    "date": "2026-11-07",
+    "source": "https://github.com/nikbearbrown/ai-jobs/blob/bf8b496e8334906429126be83e0e8e5c98af690c/data/jobs/2026-11-07/boards.json",
+    "boards": {
+      "form-energy": {
+        "provider": "ashby",
+        "board": "formenergy",
+        "read_ok": true,
+        "postings": 205
+      },
+      "hubspot": {
+        "provider": "greenhouse",
+        "board": "hubspotjobs",
+        "read_ok": true,
+        "postings": 122
+      },
+      "cloudflare": {
+        "provider": "greenhouse",
+        "board": "cloudflare",
+        "read_ok": true,
+        "postings": 464
+      }
+    }
+  },
+  {
+    "date": "2026-11-14",
+    "source": "https://github.com/nikbearbrown/ai-jobs/blob/c5ae206952f0ca35de04a80d8ceac2b9a27376e3/data/jobs/2026-11-14/boards.json",
+    "boards": {
+      "form-energy": {
+        "provider": "ashby",
+        "board": "formenergy",
+        "read_ok": true,
+        "postings": 210
+      },
+      "hubspot": {
+        "provider": "greenhouse",
+        "board": "hubspotjobs",
+        "read_ok": true,
+        "postings": 147
+      },
+      "cloudflare": {
+        "provider": "greenhouse",
+        "board": "cloudflare",
+        "read_ok": true,
+        "postings": 479
+      }
+    }
+  },
+  {
+    "date": "2026-11-21",
+    "source": "https://github.com/nikbearbrown/ai-jobs/blob/948bf345839789517a85f1f92884e3bb5d8e2ed6/data/jobs/2026-11-21/boards.json",
+    "boards": {
+      "form-energy": {
+        "provider": "ashby",
+        "board": "formenergy",
+        "read_ok": true,
+        "postings": 211
+      },
+      "hubspot": {
+        "provider": "greenhouse",
+        "board": "hubspotjobs",
+        "read_ok": true,
+        "postings": 141
+      },
+      "cloudflare": {
+        "provider": "greenhouse",
+        "board": "cloudflare",
+        "read_ok": true,
+        "postings": 503
+      }
+    }
+  },
+  {
+    "date": "2026-11-28",
+    "source": "https://github.com/nikbearbrown/ai-jobs/blob/77ef69b7c2d43c1a0b80efde96d6425bd3a44143/data/jobs/2026-11-28/boards.json",
+    "boards": {
+      "form-energy": {
+        "provider": "ashby",
+        "board": "formenergy",
+        "read_ok": true,
+        "postings": 211
+      },
+      "hubspot": {
+        "provider": "greenhouse",
+        "board": "hubspotjobs",
+        "read_ok": true,
+        "postings": 141
+      },
+      "cloudflare": {
+        "provider": "greenhouse",
+        "board": "cloudflare",
+        "read_ok": true,
+        "postings": 532
+      }
+    }
+  }
+]

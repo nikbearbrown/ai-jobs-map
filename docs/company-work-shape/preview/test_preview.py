@@ -4,7 +4,7 @@ from datetime import date, timedelta
 from pathlib import Path
 from xml.etree import ElementTree
 
-from build_preview import (HERE, PHASES, example_weeks, phase_state, profile,
+from build_preview import (HERE, PHASES, board_series, example_weeks, phase_state, profile,
                            release_state, reported_departments, trend_points, trends)
 
 
@@ -63,7 +63,21 @@ class PreviewTests(unittest.TestCase):
         self.assertAlmostEqual(p[-1][4] - p[0][4], 15)
         view = trends(self.orgs, '2026-11-11')
         self.assertIn('Fictional demonstration · no real employer', view)
-        self.assertIn('No observed trend yet', view)
+        self.assertIn('No observed duty or tool trend yet', view)
+
+    def test_board_receipts(self):
+        cohort = {o['organization_id']: o for o in self.sources}
+        receipts = json.loads((HERE/'board-receipts.json').read_text())
+        series = board_series(receipts, cohort)
+        self.assertEqual([p[2] for p in series],
+                         [[205, 122, 464], [210, 147, 479], [211, 141, 503], [211, 141, 532]])
+        self.assertEqual(board_series([receipts[0], receipts[2]], cohort)[1],
+                         ('2026-11-14', None, [None, None, None]))
+        boards = receipts[0]['boards']
+        boards['form-energy']['postings'] = 0
+        boards['hubspot']['read_ok'] = False
+        boards['cloudflare']['board'] = 'other'
+        self.assertEqual(board_series(receipts, cohort)[0][2], [0, None, None])
 
     def test_generated_assets(self):
         body = (HERE/'index.html').read_text()
