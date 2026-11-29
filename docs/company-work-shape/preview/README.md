@@ -61,7 +61,7 @@ Choose **Alphabet (filing example)** to see reported business segments, a revenu
 
 **What it shows:** From Q3 2025 to Q3 2026, Alphabet’s property and equipment purchases rose from $24.0B to $51.4B, while cash buybacks went from $11.5B to zero. Stock-based compensation and headcount are shown separately. Neither establishes total payroll.
 
-The financial figures use the same palette throughout: blue for revenue, amber for expenses and capital outflows, green for positive results, red for negative results, and slate for accounting adjustments. Sign and label carry the meaning without color.
+The financial figures use the same palette throughout: steel gray for revenue, terracotta for expenses and capital outflows, green for positive results, crimson for losses and negative cash results, and striped gray for cash-flow reconciliation adjustments. Sign and label carry the meaning without color.
 
 The page includes exact-value tables and primary source links. The six job-ad work phases and seven facets are separate annotations. There is no company-level facet distribution yet. Filings do not trace expenses to postings, departments, or AI deployment. See [the source inputs](financials.json) and [the illustrated manuscript](../../../paper/dataset-manuscript.md#7-financial-disclosures-and-business-activities).
 

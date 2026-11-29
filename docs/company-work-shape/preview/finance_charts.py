@@ -3,14 +3,14 @@ from html import escape as h
 
 # Color encodes financial meaning, never chart position or bar direction.
 PALETTE = {
-    "revenue": "#1D4ED8",
-    "expense": "#B45309",
-    "capital_purchase": "#92400E",
+    "revenue": "#525D64",
+    "expense": "#B55A35",
+    "capital_purchase": "#8F4729",
     "positive": "#15803D",
-    "negative": "#B91C1C",
-    "adjustment": "#64748B",
+    "negative": "#B1123A",
+    "adjustment": "#85898C",
 }
-REVENUE_SHADES = ("#2563EB", "#3B82F6", "#60A5FA", "#1E40AF", "#1D4ED8", "#1E3A8A", "#4F76C9")
+REVENUE_SHADES = ("#4A5359", "#687279", "#818A90", "#59656C", "#525D64", "#737C82", "#91999E")
 
 
 def result_color(value):
@@ -101,6 +101,8 @@ def bridge(d, title, start, deltas, ending, *, start_is_revenue=False, checkpoin
     width = 960
     space = 880/len(steps)
     a = header(d,title)
+    if any(meaning == "adjustment" for _,_,_,meaning in steps):
+        a.append('<defs><pattern id="adjustment-stripes" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><path d="M0,0 V6" stroke="#ffffff" stroke-opacity=".55" stroke-width="2"/></pattern></defs>')
     a.append(f'<path d="M24,{y(0):.2f} H936" stroke="#80998b" stroke-dasharray="4 3"/>')
     for i,(name,b,e,meaning) in enumerate(steps):
         x=40+(i+.5)*space
@@ -108,6 +110,8 @@ def bridge(d, title, start, deltas, ending, *, start_is_revenue=False, checkpoin
         total = meaning in ("revenue", "result")
         fill = result_color(e) if meaning == "result" else PALETTE[meaning]
         a.append(f'<rect data-series="{h(name)}" x="{x-space*.28:.2f}" y="{top:.2f}" width="{space*.56:.2f}" height="{max(1,bottom-top):.2f}" fill="{fill}" rx="3"/>')
+        if meaning == "adjustment":
+            a.append(f'<rect x="{x-space*.28:.2f}" y="{top:.2f}" width="{space*.56:.2f}" height="{max(1,bottom-top):.2f}" rx="3" fill="url(#adjustment-stripes)"/>')
         shown=e if total else e-b
         a.append(label(x, top-8, ("+" if shown>0 and not total else "")+money(d,shown,2), 13, 'text-anchor="middle" font-weight="700"'))
         words=name.split()
@@ -121,7 +125,12 @@ def bridge(d, title, start, deltas, ending, *, start_is_revenue=False, checkpoin
             a.append(label(x,398+j*15,line,12,'text-anchor="middle"'))
         if i+1 <len(steps):
             a.append(f'<path d="M{x+space*.28:.2f},{y(e):.2f} H{x+space*.72:.2f}" stroke="#80998b"/>')
-    return svg(title, "Signed bridge with a zero baseline. Labels and signs identify totals and changes; the figure table gives all values.", width, 458, a)
+    key = ("Striped gray: reconciliation adjustments. Terracotta: purchases. Green / crimson: positive / negative results."
+           if any(meaning == "adjustment" for _,_,_,meaning in steps) else
+           "Steel gray: revenue. Terracotta: expenses. Crimson: loss." if start_is_revenue else
+           "Terracotta: cash purchases. Green / crimson: positive / negative cash results.")
+    a.append(label(24,458,key,13))
+    return svg(title, "Signed bridge with a zero baseline. Labels and signs identify totals and changes; the figure table gives all values.", width, 477, a)
 
 
 def trend(d):
@@ -145,7 +154,7 @@ def trend(d):
 
 MIX_LABELS = ("Cost of revenues", "Research & development", "Sales & marketing",
               "General & administrative", "Operating profit")
-MIX_COLORS = (PALETTE["expense"], "#D58C49", "#EAB67F", "#F7D5AE", PALETTE["positive"])
+MIX_COLORS = (PALETTE["expense"], "#CE845D", "#E6AC88", "#F4CFB9", PALETTE["positive"])
 
 
 def mix_shares(d):
@@ -204,13 +213,13 @@ def allocation_chart(d):
     title="Where Alphabet allocates money"
     a=header(d,title)
     left, length, scale = 315, 575, 60000
-    amber = PALETTE["expense"]
+    terracotta = PALETTE["expense"]
     a += [label(24,108,"A  /  Reported expenses · Q3 2026 (accrual)",17,'font-weight="700"')]
     for i,(name,v) in enumerate(d["expenses"]):
         yy=130+39*i
         ww=v/scale*length
         a += [label(24,yy+14,name,14),
-              f'<rect x="{left}" y="{yy}" width="{ww:.2f}" height="18" rx="3" fill="{amber}"/>',
+              f'<rect x="{left}" y="{yy}" width="{ww:.2f}" height="18" rx="3" fill="{terracotta}"/>',
               label(left+ww+9,yy+14,money(d,v),14)]
     a += [label(24,305,"B  /  Selected cash outflows · quarterly comparison",17,'font-weight="700"'),
           label(24,331,"Outlined: Q3 2025  /  Solid: Q3 2026  /  Same dollar scale as A",13)]

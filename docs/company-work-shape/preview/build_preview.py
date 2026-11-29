@@ -403,7 +403,7 @@ def finance_panel(key, d, charts):
                     f"the largest expense line. Operating profit was {display(result)}." if result >= 0 else
                     f"Costs and expenses exceeded {display(d['revenue'])} in revenue, leaving a {display(abs(result))} operating loss."),
         "cash": (f"Reported net income was {display(d['net_income'])} and operating cash was {display(d['operating_cash'])}. "
-                  f"Capital purchases exceeded operating cash, leaving free cash flow of {display(cash_result)}." if key == "alphabet" else
+                  f"The striped gray bars reconcile profit to operating cash, including depreciation and changes in operating assets and liabilities. Capital purchases exceeded operating cash, leaving free cash flow of {display(cash_result)}." if key == "alphabet" else
                   f"After property and equipment purchases and capitalized internal-use software, "
                   f"{display(d['operating_cash'])} of operating cash left {display(cash_result)} of free cash flow."),
         "investment": (f"From {first_q} to {last_q}, property and equipment cash purchases went from "
@@ -413,7 +413,7 @@ def finance_panel(key, d, charts):
         mix = mix_shares(d)
         links = " · ".join(f'<a href="{h(url)}">{h(q)}</a>' for q,_,url in mix)
         sections.insert(2, ("How the spending mix changed",
-                            "Every quarter sums to 100% of reported revenue. Amber bands are expenses; green is operating profit. Capital purchases are shown separately below.",
+                            "Every quarter sums to 100% of reported revenue. Terracotta bands are expenses; green is operating profit. Capital purchases are shown separately below.",
                             "expense-mix", table(["Quarter",*MIX_LABELS],
                              [(q,*[f"{share:.1f}%" for share in shares]) for q,shares,_ in mix]) + f"<p>Quarter sources: {links}</p>"))
         summaries["expense-mix"] = mix_takeaway(d)
@@ -448,7 +448,7 @@ def finance_panel(key, d, charts):
                       "Cash and equivalents","Property and equipment, net"),d["balance"])])
     return f'''<section class="card primary"><p class="eyebrow">Public financial disclosures · {h(d["period"])}</p>
     <h2>What the business does</h2><p>{h(d["name"])} consolidated reporting, {h(d["unit"])}. The filing period and company boundary differ from the sampled job board; the two sources are shown side by side, without allocating spending to roles.</p>
-    <p class="muted"><strong>Chart key:</strong> blue = revenue; amber = expenses and capital purchases; green = positive result; red = negative result; slate = accounting adjustment.</p>
+    <p class="muted"><strong>Chart key:</strong> steel gray = revenue; terracotta = expenses and capital purchases; green = positive result; crimson = loss or negative cash result; striped gray = cash-flow reconciliation adjustment.</p>
     {table(["Reporting unit","Business activities","Revenue","Operating income (loss)"],activity_rows)}
     <p>{h(notes)}</p><p><a href="{h(d["report"])}">SEC Form 10-Q</a> · <a href="{h(d["exhibit"])}">SEC-filed earnings exhibit</a></p><details><summary>Balance-sheet highlights</summary>{balance}</details></section>{''.join(panels)}'''
 
