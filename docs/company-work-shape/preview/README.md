@@ -6,7 +6,7 @@
 
 ![Form Energy's observed November 11 phase profile, based on 204 classifiable ads](form-energy-overview.svg)
 
-Choose **Form Energy**, **HubSpot**, or **Cloudflare**. Each profile shows observed postings by reported department, classifiable coverage, the six work phases, and tools named in postings. Switch departments in the tools panel; the phase data remain company-wide. HubSpot illustrates the low-coverage state: only 49 of 121 readable ads yielded classifiable duties, so the headline bars are withheld and the methods table remains available. The kinds-of-AI-work panel is explicitly awaiting human review.
+Choose **Form Energy**, **HubSpot**, or **Cloudflare**. Each profile shows observed postings by reported department, classifiable coverage, the six work phases, and tools named in postings. Switch departments in the tools panel; the phase data remain company-wide. HubSpot illustrates the low-coverage state: only 49 of 121 readable ads yielded classifiable duties, so the headline bars are withheld and the methods table remains available. Aggregate AI-activity counts are awaiting human review. A later Cloudflare ad illustrates explicit role-level usage separately from the pilot counts.
 
 ## What has already changed: the number of ads on each board
 
@@ -28,6 +28,18 @@ These are successful reads of the same three boards, not measures of new posting
 The HTML includes a selectable six-phase trend, a prior-window change, a raw versus fixed-role-mix comparison, and a table for postings, coverage, and tool mentions. These are **fictional examples**, separate from real company data. There is only one annotated snapshot per company; no actual duty or tool trend is reported.
 
 The proposed release rule is two comparable weekly windows for a change, four consecutive comparable windows for a trend. Use consistent board coverage, posting population, capture window and annotation methods, with reviewed labels and coverage in every window. Publish open inventory and new-ad series separately. Where stable role strata overlap, show raw and reference-mix shares; mark insufficient strata and gaps rather than filling them. Longitudinal changes concern recruiting signals, not the current workforce or AI deployment.
+
+## What the company does and where money goes
+
+Choose **Cloudflare** for an end-to-end example: AI activity evidence, tools and work phases first, then business activities and SEC-reported financials. Its 10-Q identifies one reportable operating segment, so the preview does not carve reported revenue into invented product totals. The signed revenue bridge shows an operating loss. The cash bridge separately reconciles operating cash to issuer-defined free cash flow.
+
+![Cloudflare’s Q3 2026 revenue and expense bridge](cloudflare-revenue.svg)
+
+Choose **Alphabet (filing example)** to see reported business segments, a revenue Sankey, a profit-to-cash waterfall, and four quarters of R&D expense and cash capital purchases. Alphabet has no annotated job-board snapshot in this pilot. Form Energy and HubSpot retain their job-board profiles, with the filing layer explicitly unavailable in this prototype.
+
+![Alphabet’s Q3 2026 revenue Sankey](alphabet-revenue.svg)
+
+The page includes exact-value tables and primary source links. The six job-ad work phases and seven facets are separate annotations. There is no company-level facet distribution yet. Filings do not trace expenses to postings, departments, or AI deployment. See [the source inputs](financials.json) and [the illustrated manuscript](../../../paper/dataset-manuscript.md#7-financial-disclosures-and-business-activities).
 
 ## Reproduce and test
 

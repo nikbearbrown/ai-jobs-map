@@ -1,0 +1,60 @@
+{
+  "alphabet": {
+    "name": "Alphabet Inc.",
+    "period": "Quarter ended September 30, 2026",
+    "unit": "USD billions",
+    "divisor": 1000,
+    "report": "https://www.sec.gov/Archives/edgar/data/1652044/000165204426000084/goog-20260930.htm",
+    "exhibit": "https://www.sec.gov/Archives/edgar/data/1652044/000165204426000080/googexhibit991q32026.htm",
+    "activities": [
+      ["Google Services", "Search, YouTube, ads, subscriptions, apps and devices", 96302, 39157],
+      ["Google Cloud", "Cloud infrastructure, platforms and enterprise software", 30709, 11121],
+      ["Other Bets", "Includes autonomous transportation and internet services", 372, -2047],
+      ["Alphabet-level activities", "Shared functions include certain AI research and infrastructure use", null, -7655]
+    ],
+    "balance": [1003312, 325763, 677549, 56334, 372827],
+    "revenue": 127577,
+    "net_income": 26468,
+    "revenue_sources": [["Search and other", 63350], ["YouTube ads", 11207], ["Google Network", 7455], ["Subscriptions, platforms, devices", 14290], ["Google Cloud", 30709], ["Other Bets", 372], ["Hedging gains", 194]],
+    "expenses": [["Cost of revenues", 51419], ["Research and development", 20640], ["Sales and marketing", 8804], ["General and administrative", 6138]],
+    "operating_result": 40576,
+    "cash_start": ["Net income", 26468],
+    "cash_adjustments": [["Depreciation", 8369], ["Stock compensation", 8630], ["Deferred taxes", 5539], ["Securities loss", 9048], ["Other adjustments", 1664], ["Operating assets and liabilities", -17428]],
+    "operating_cash": 42290,
+    "cash_purchases": [["Property and equipment", -51355]],
+    "free_cash_flow": -9065,
+    "cash_uses": [["Property and equipment", "Investing", -51355], ["Acquisitions and intangible purchases, net", "Investing", -406], ["Dividends paid", "Financing", -2936], ["Share repurchases", "Financing", 0], ["Debt repayments", "Financing", -3626]],
+    "trend": [
+      ["Q4 2025", 18572, 27851, "https://www.sec.gov/Archives/edgar/data/1652044/000165204426000012/googexhibit991q42025.htm"],
+      ["Q1 2026", 17032, 35674, "https://www.sec.gov/Archives/edgar/data/1652044/000165204426000043/googexhibit991q12026.htm"],
+      ["Q2 2026", 18219, 44924, "https://www.sec.gov/Archives/edgar/data/1652044/000165204426000066/googexhibit991q22026.htm"],
+      ["Q3 2026", 20640, 51355, "https://www.sec.gov/Archives/edgar/data/1652044/000165204426000080/googexhibit991q32026.htm"]
+    ]
+  },
+  "cloudflare": {
+    "name": "Cloudflare, Inc.",
+    "period": "Quarter ended September 30, 2026",
+    "unit": "USD millions",
+    "divisor": 1000,
+    "report": "https://www.sec.gov/Archives/edgar/data/1477333/000147733326000061/cloud-20260930.htm",
+    "exhibit": "https://www.sec.gov/Archives/edgar/data/1477333/000147733326000060/q326exhibit991.htm",
+    "activities": [
+      ["One reportable operating segment", "Network services including application security and performance, Zero Trust and networking, and a developer platform", 782513, -67926]
+    ],
+    "balance": [7696800, 6231998, 1464802, 1969500, 815953],
+    "revenue": 782513,
+    "net_income": -34065,
+    "expenses": [["Cost of revenue", 225279], ["Sales and marketing", 337987], ["Research and development", 168204], ["General and administrative", 107951], ["Restructuring and other", 11018]],
+    "operating_result": -67926,
+    "cash_start": ["Operating cash flow", 215365],
+    "cash_adjustments": [],
+    "operating_cash": 215365,
+    "cash_purchases": [["Property and equipment", -121809], ["Capitalized internal software", -11476]],
+    "free_cash_flow": 82080,
+    "cash_uses": [["Property and equipment", "Investing", -121809], ["Capitalized internal software", "Investing", -11476], ["Net investing cash flow", "Investing subtotal", -806554], ["Net financing cash flow", "Financing subtotal", 896913]],
+    "trend": [
+      ["Q3 2025", 120956, 84641, "https://www.sec.gov/Archives/edgar/data/1477333/000147733326000060/q326exhibit991.htm"],
+      ["Q3 2026", 168204, 121809, "https://www.sec.gov/Archives/edgar/data/1477333/000147733326000060/q326exhibit991.htm"]
+    ]
+  }
+}

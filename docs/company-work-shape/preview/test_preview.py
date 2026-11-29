@@ -5,6 +5,8 @@ from datetime import date, timedelta
 from pathlib import Path
 from xml.etree import ElementTree
 
+from finance_charts import figures, validate
+
 from build_preview import (HERE, PHASES, board_chart, board_series, example_weeks, phase_state, profile,
                            release_state, reported_departments, trend_points, trends)
 
@@ -92,9 +94,26 @@ class PreviewTests(unittest.TestCase):
         self.assertNotIn('stroke-width="3"', missing)
         paper = HERE.parents[2] / 'paper/dataset-manuscript.md'
         refs = re.findall(r'!\[Figure (\d+)\. [^\]]+\]\(([^)]+)\)', paper.read_text())
-        self.assertEqual([n for n,_ in refs], ['1','2','3','4','5'])
+        self.assertEqual([n for n,_ in refs], [str(i) for i in range(1,12)])
         for _, ref in refs:
             self.assertTrue(ElementTree.parse(paper.parent/ref).getroot().tag.endswith('svg'))
+
+    def test_financials(self):
+        financials = json.loads((HERE/'financials.json').read_text())
+        body = (HERE/'index.html').read_text()
+        for key, filing in financials.items():
+            validate(filing)
+            for filename, markup in figures(key, filing).items():
+                self.assertEqual(markup, (HERE/filename).read_text())
+                self.assertIn('<desc>', markup)
+            with self.assertRaises(ValueError):
+                validate(dict(filing, free_cash_flow=filing['free_cash_flow']+1))
+        cloud = body.split('data-profile="cloudflare"',1)[1].split('</article>',1)[0]
+        self.assertIn("Metacognitive",cloud)
+        self.assertLess(cloud.index("What kind of AI work"),cloud.index("What the business does"))
+        self.assertEqual(cloud.count('class="finance-chart"'),3)
+        self.assertIn('data-profile="alphabet"',body)
+        self.assertIn('No comparable job-board snapshot', body)
 
     def test_generated_assets(self):
         body = (HERE/'index.html').read_text()

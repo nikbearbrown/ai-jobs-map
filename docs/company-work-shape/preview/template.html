@@ -46,6 +46,8 @@ thead th{background:#ecf4ed}
 .board-chart{display:block;width:min(100%,50rem);height:auto;margin:.75rem 0}
 .trend-chart{display:block;width:min(100%,42rem);height:auto;background:#fff;border-radius:.5rem;margin:.55rem 0}
 .trend-chart text{fill:var(--muted);font-size:15px}
+figure{margin:.8rem 0}
+.finance-chart{display:block;width:100%;height:auto}
 footer{margin-top:1.8rem}
 @media(max-width:35rem){.bars li>div:first-child{display:grid;gap:0}}
 </style>
@@ -55,8 +57,8 @@ footer{margin-top:1.8rem}
 <header>
 <p class="eyebrow">AI Jobs Map / Research preview</p>
 <h1>Shape of the company</h1>
-<p class="lede">Explore what organizations are recruiting for, the tools their postings name, and how those signals could change over time.</p>
-<p>This prototype describes job-board evidence. It does not measure hiring outcomes, employee activity or company-wide technology adoption.</p>
+<p class="lede">See what companies recruit for, what they do, where they spend money, and what changes over time.</p>
+<p>This prototype pairs job-board evidence with public filings where available. They describe different things: advertised work and reported business activity. Neither gives a complete picture of the workforce.</p>
 <nav aria-label="Preview sections"><a href="#profiles">Company profiles</a><a href="#changes">Changes over time</a></nav>
 </header>
 <section id="profiles" aria-label="Company profiles">
@@ -65,7 +67,7 @@ footer{margin-top:1.8rem}
 <!-- PROFILES -->
 </section>
 <!-- CHANGES -->
-<footer><p>Data: AI Jobs Map pilot aggregates. Original posting text is not included in this preview.</p></footer>
+<footer><p>Data: AI Jobs Map pilot aggregates and cited SEC filings. Original posting text is not included in this preview.</p></footer>
 </main>
 <script>
 'use strict';

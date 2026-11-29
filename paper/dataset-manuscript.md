@@ -1,10 +1,10 @@
 # AI Jobs Map: A Searchable Map of Employers Annotated from Job Listings and Public Records
 
-*Version 0.2 · November 29, 2026 · Rough draft for author review. This revision adds the company-shape pilot and its figures. It does not announce a joined dataset release or report completed human validation.*
+*Version 0.3 · November 29, 2026 · Rough draft for author review. This revision adds the company-shape pilot and a filing-backed financial view. It does not announce a joined dataset release or report completed human validation.*
 
 ## Abstract
 
-The AI Jobs Map is designed to help people find employers by what they recruit for, what kinds of AI work their job listings describe, and what their public filing history shows. The map places organizations at independently verified sites. A company can appear at several sites, with each point opening the same profile; individual job listings are evidence for the profile, not map points. We document two existing inputs separately: a public directory with 158 company records, 5,629 research entries and 392 parent research hubs, and an archived board-derived build with 730 employer records, including 51 firm-level AI-signal profiles and 455 matched labor-condition filing profiles. We explain how these inputs and other public records could support a searchable employer dataset, and what must be verified before combining them. In a separate three-employer pilot, we examine how 802 observed postings (794 readable descriptions) can describe the shape of advertised work. Four weekly counts show changes in the size of the three job boards. Only one snapshot has duty and tool annotations, so changes in advertised work remain unmeasured. The coverage audit does not establish company-wide AI use or sponsorship policy.
+The AI Jobs Map is designed to help people find employers by what they recruit for, what kinds of AI work their job listings describe, and what their public filing history shows. The map places organizations at independently verified sites. A company can appear at several sites, with each point opening the same profile; individual job listings are evidence for the profile, not map points. We document two existing inputs separately: a public directory with 158 company records, 5,629 research entries and 392 parent research hubs, and an archived board-derived build with 730 employer records, including 51 firm-level AI-signal profiles and 455 matched labor-condition filing profiles. We explain how these inputs and other public records could support a searchable employer dataset, and what must be verified before combining them. In a separate three-employer pilot, we examine how 802 observed postings (794 readable descriptions) can describe the shape of advertised work. Four weekly counts show changes in the size of the three job boards. Only one snapshot has duty and tool annotations, so changes in advertised work remain unmeasured. The coverage audit does not establish company-wide AI use or sponsorship policy. An accompanying profile demonstrates how SEC filings can describe business activities and spending alongside, but not as a measure of, advertised work.
 
 ## 1. Why an annotated dataset?
 
@@ -116,7 +116,43 @@ To measure a change in work, collect comparable weekly posting cohorts with cont
 
 **Figure 5. Fictional example of why role mix matters.** In the example, the share of ads describing Check rises 22.5 percentage points using each week’s mix of roles, but 15 points when the first week’s mix is held fixed. The difference illustrates how a change in the roles advertised can shift the headline measure even if duties within roles change less. Only compare a fixed mix when the same role groups have sufficient coverage across windows. This is a design demonstration, not an observed result for any employer or a causal estimate. Changes in tools and phases cannot be recovered from board counts alone.
 
-## 7. Release, limitations and next step
+## 7. Financial disclosures and business activities
+
+A company profile can place two kinds of evidence side by side. Postings describe advertised activities, AI-related duties, skills and tools. Filings describe what a reporting entity does and what it records as revenue, expenses and cash movements. They have different time windows and boundaries. We do not assign financial lines to job families, infer headcount from expenses, or treat product marketing as evidence of internal AI use. The six work phases and the [seven facets](https://github.com/nikbearbrown/irreducibly-human-facets) ask different questions. We do not report facet prevalence without separate line-level coding and review.
+
+### 7.1 Cloudflare: one profile, two evidence layers
+
+The November job-board data in Sections 5 and 6 describe recruiting. A [separately observed November 29 posting](https://job-boards.greenhouse.io/cloudflare/jobs/8301509) illustrates how the layers within a job ad also differ: explicit AI-assisted SQL and reconciliation duties, a separate qualification for prior fluency, and optional experience building automations. It is a qualitative example, not a change to the pilot counts. Its instruction to check AI output is an illustrative candidate for the Metacognitive & Supervisory facet, not an independently validated annotation.
+
+The [September 30, 2026 Form 10-Q](https://www.sec.gov/Archives/edgar/data/1477333/000147733326000061/cloud-20260930.htm) reports one operating segment. The business spans application security and performance, Zero Trust and networking, and a developer platform. The disclosures used here do not assign revenue or costs to those individual product areas. From the [SEC-filed earnings exhibit](https://www.sec.gov/Archives/edgar/data/1477333/000147733326000060/q326exhibit991.htm), $782.513 million revenue less $850.439 million of cost of revenue and operating expenses reconciles to a $67.926 million GAAP operating loss.
+
+![Figure 6. Cloudflare revenue to GAAP operating loss, Q3 2026](../docs/company-work-shape/preview/cloudflare-revenue.svg)
+
+![Figure 7. Cloudflare operating cash to issuer-defined free cash flow, Q3 2026](../docs/company-work-shape/preview/cloudflare-cash.svg)
+
+**Figure 7.** $215.365 million operating cash less $121.809 million of property and equipment purchases and $11.476 million of capitalized internal-use software gives $82.080 million of issuer-defined free cash flow. This does not reconcile the ending cash balance or imply that the investments were exclusively AI-related.
+
+![Figure 8. Cloudflare reported R&D expense and property and equipment cash purchases, Q3 2025 and Q3 2026](../docs/company-work-shape/preview/cloudflare-investment.svg)
+
+**Figure 8.** Same-quarter year-over-year comparison, not a continuous quarterly trend. Cash purchases increased from $84.641 million to $121.809 million while reported R&D expense increased from $120.956 million to $168.204 million.
+
+### 7.2 Alphabet: a worked filing example
+
+Alphabet illustrates a richer reporting structure. Google Services, Google Cloud and Other Bets have separately reported results. Alphabet-level activities include some shared AI research and infrastructure use, but the reported $7.655 billion operating loss for those activities is not a companywide AI spending figure. The [Form 10-Q](https://www.sec.gov/Archives/edgar/data/1652044/000165204426000084/goog-20260930.htm) and [quarter-only earnings tables](https://www.sec.gov/Archives/edgar/data/1652044/000165204426000080/googexhibit991q32026.htm) supply the figures. The pilot does not have an annotated Alphabet job-board snapshot.
+
+![Figure 9. Alphabet consolidated revenue sources, expenses and operating income, Q3 2026](../docs/company-work-shape/preview/alphabet-revenue.svg)
+
+**Figure 9.** Both sides reconcile to $127.577 billion of revenue. The middle pools revenue so the visual does not imply that any one revenue source paid for a particular expense. The Sankey uses accrual accounts, not cash outflows.
+
+![Figure 10. Alphabet net income to operating cash and issuer-defined free cash flow, Q3 2026](../docs/company-work-shape/preview/alphabet-cash.svg)
+
+**Figure 10.** $26.468 billion of consolidated net income reconciles to $42.290 billion of operating cash. Deducting $51.355 billion of cash property and equipment purchases gives negative $9.065 billion of issuer-defined free cash flow. This measure does not include financing flows such as dividends, borrowing, debt repayment or repurchases.
+
+![Figure 11. Alphabet reported R&D expense and property and equipment cash purchases, Q4 2025 through Q3 2026](../docs/company-work-shape/preview/alphabet-investment.svg)
+
+**Figure 11.** R&D expense and capital purchases are shown in separate panels on a common scale. Neither series identifies total AI investment, and the two series are not added. The [preview](../docs/company-work-shape/preview/README.md) links each quarterly source and provides exact-value tables. A missing filing profile is unavailable, not an estimate of zero spending.
+
+## 8. Release, limitations and next step
 
 Package the directory's permitted factual annotations separately from posting-derived profiles, and publish versioned schemas, annotation codebook, evidence and an aggregate coverage report. Publish a merged edition only after resolving identity and source rights and marking match status on every link. Keep full ad text, review packets, rater records, personal contact fields and restricted source exports out of public release. Role counts are conditioned on board coverage and the collection design. Research hubs, company branches, aggregator rows, postings, and firms require different keys and sampling frames. Academic and wider job datasets may support future coverage checks, but they are not validations of this map's company labels.
 

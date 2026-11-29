@@ -7,6 +7,8 @@ from html import escape as h
 from pathlib import Path
 from xml.sax.saxutils import escape as xml
 
+from finance_charts import figures, money
+
 HERE = Path(__file__).resolve().parent
 PHASES = ("Understand", "Plan", "Produce", "Check", "Sustain", "Coordinate")
 
@@ -94,7 +96,7 @@ def tool_table(o):
     <p class="muted">One count per ad per tool. Sections can overlap. A duty-section mention may refer to a customer or product, not a tool the employee will use. The pilot has not verified requirements, alternatives or adoption. Bar lengths are relative to the largest count in each list.</p>'''
 
 
-def profile(o, c, snapshot):
+def profile(o, c, snapshot, filings=""):
     p = o['phase_by_ad']
     observed, usable, classified = o['postings_observed'], o['usable_descriptions'], p['ads_with_classifiable_duties']
     state = phase_state(classified, usable)
@@ -120,13 +122,17 @@ def profile(o, c, snapshot):
     departments = reported_departments(o)
     mix = [(name, f"{n} of {observed} ({n/observed:.1%})", n) for name,n in departments]
     cities = " · ".join(h(s["city"]) for s in c["sites"])
+    ai_example = ('<p><strong>Separate example, checked November 29:</strong> A Cloudflare revenue-operations posting explicitly describes using AI to write and review SQL and speed up reconciliations. The posting separately asks for prior fluency and lists building automations as a bonus. It does not name an AI product in those duties. <a href="https://job-boards.greenhouse.io/cloudflare/jobs/8301509">Read the posting</a>. This later observation is separate from the November 11 counts.</p>' if o["id"] == "cloudflare" else "")
+    facet_example = ("""<p><strong>One illustrative reading, not a validated tag:</strong> The same later Cloudflare ad asks the hire to check AI results for accuracy. That is a candidate for the Metacognitive &amp; Supervisory facet. The ad’s SQL work and the verification of results should be coded as distinct acts where the annotation protocol supports separating them.</p>""" if o["id"] == "cloudflare" else "")
+    gaps = '<section class="card"><h2>Business activities and financials</h2><p>No filing-backed profile has been added for this organization. The job-board evidence above does not establish business segments, spending, or revenue.</p></section>'
     return f'''<article data-profile="{h(o["id"])}">
     <header class="profile-head"><p class="eyebrow">Observed job-board snapshot · {snapshot}</p><h2>{h(o["name"])}</h2>
     <p><a href="{h(c["board_evidence"])}">Employer job board</a> · <a href="{h(c["site_evidence"])}">Operating-site evidence</a>: {cities}</p>
     <div class="stats"><div><strong>{observed}</strong> observed ads</div><div><strong>{usable}</strong> readable descriptions</div>
     <div><strong>{classified} of {usable}</strong> classified on at least one duty ({coverage})</div></div></header>
-    <section class="card"><h2>Open postings by reported department</h2>
-    <p>Counts describe this board, not the workforce. Each ad has one reported label in this export.</p>{bars(mix,observed)}</section>
+    <section class="card"><h2>What kind of AI work is advertised?</h2>
+    <p class="callout"><strong>Aggregate activity counts awaiting review.</strong> The planned view separates building, integrating, evaluating or governing, and using AI for another task. A named tool alone cannot establish an activity.</p>{ai_example}</section>
+    <section class="card"><h2>Tools named in the ads</h2>{tool_table(o)}</section>
     <section class="card primary"><p class="eyebrow">Company-wide · exploratory</p><h2>What the ads ask people to do</h2>
     <p>Share of ads with at least one classified duty that mention each phase. One ad can count in several phases. These bars don’t measure employee time.</p>
     {phase_display}<details><summary>Methods and phase table</summary>
@@ -134,10 +140,10 @@ def profile(o, c, snapshot):
     <p>Ad-normalized share gives each classifiable ad equal weight. Pooled share gives longer ads more weight.
     Sensitivity treats entirely unclassified ads first as having none of the phase, then all of it. It is not a confidence interval and does not correct missed duties in partly classified ads.
     {o["diagnostic_units"]:,} of {o["duty_units"]:,} duty units matched at least one phase rule. Headline display uses a provisional gate of 70% coverage and at least 30 classifiable ads, not a validation result.</p></details></section>
-    <section class="card"><h2>Tools named in the ads</h2>{tool_table(o)}</section>
-    <section class="card"><h2>What kind of AI work is advertised?</h2>
-    <p class="callout"><strong>Awaiting review.</strong> The planned view separates building, integrating, evaluating or governing, and using AI for another task. A section match or a named tool cannot tell us which kind of work was advertised. Unreviewed counts are not shown as zero.</p></section>
-    </article>'''
+    <section class="card"><h2>Work facets</h2><p>Facet estimates are not available yet. The six phases above classify what the ad asks people to do; they are not measures of <a href="https://github.com/nikbearbrown/irreducibly-human-facets">the seven facets</a>.</p>{facet_example}</section>
+    <section class="card"><h2>Open postings by reported department</h2>
+    <p>Counts describe this board, not the workforce. Each ad has one reported label in this export.</p>{bars(mix,observed)}</section>
+    {filings or gaps}</article>'''
 
 
 def example_weeks():
@@ -342,15 +348,74 @@ def cover(o):
     return "\n".join(parts)+"\n"
 
 
+def finance_panel(key, d, charts):
+    cash_values = [d['cash_start'], *d['cash_adjustments']]
+    if d['cash_adjustments']:
+        cash_values.append(("Operating cash flow",d["operating_cash"]))
+    cash_values += [*d["cash_purchases"], ("Issuer-defined free cash flow (non-GAAP)",d["free_cash_flow"])]
+    previous = [*d.get("revenue_sources", []), ("Total revenues",d["revenue"]),
+                *d["expenses"], ("Operating income (loss)",d["operating_result"]),
+                ("Net income (loss)",d["net_income"])]
+    f = lambda value: money(d,value) if value is not None else "Not reported"
+    activity_rows = [(k,scope,f(rev),f(profit)) for k,scope,rev,profit in d['activities']]
+    source_links = " · ".join(f'<a href="{h(url)}">{h(q)}</a>' for q,_,_,url in d['trend'])
+    notes = ('The $7.655B Alphabet-level loss includes shared functions such as certain AI-focused R&D. It is not a companywide AI budget or an additional expense to add to R&D. Hedging gains of $0.194B reconcile segment revenue to the consolidated total.'
+             if key == "alphabet" else
+             'Cloudflare reports one operating segment. These product areas describe its business, but the filing does not allocate revenue or operating expense to each area.')
+    sections = [
+        ("Where revenue goes", "Accrual accounting. Expense lines are not cash payments or headcount.",
+         "revenue", table(["Reported line",d["unit"]],[(k,f(v)) for k,v in previous])),
+        ("Where operating cash goes", "The chart shows the issuer’s free-cash-flow calculation. It excludes financing uses such as dividends and debt repayment and is not the change in cash balance.",
+         "cash", table(["Cash flow and adjustments",d["unit"]],[(k,f(v)) for k,v in cash_values])),
+        ("How investment changes", "Two separate measures: reported R&D expense and cash purchases of property and equipment. They do not add up to total investment or AI spending.",
+         "investment", table(["Quarter","R&D expense","Property and equipment cash purchases"],
+                             [(q,f(rd),f(ppe)) for q,rd,ppe,_ in d["trend"]]) + f"<p>Quarter sources: {source_links}</p>")
+    ]
+    panels = []
+    for title, note, stem, data in sections:
+        chart = charts[f"{key}-{stem}.svg"]
+        extra = ""
+        if stem == "cash" and "cash_uses" in d:
+            extra = "<h3>Selected investing and financing lines</h3>" + table(
+                ["Cash line","Statement section",d["unit"]],[(k,t,f(v)) for k,t,v in d["cash_uses"]]) + "<p>Selected lines and subtotals can overlap; do not add them together.</p>"
+        panels.append(f'''<section class="card"><h2>{h(title)}</h2><p>{h(note)}</p>
+        <figure><img class="finance-chart" src="data:image/svg+xml;base64,{encode_svg(chart)}" alt="{h(title)} for {h(d["name"])}. Exact values in the table below."></figure>
+        <details><summary>Exact values and notes</summary>{data}</details>{extra}</section>''')
+    balance = table(["September 30, 2026",d["unit"]],
+                    [(k,f(v)) for k,v in zip(("Total assets","Total liabilities","Stockholders’ equity",
+                      "Cash and equivalents","Property and equipment, net"),d["balance"])])
+    return f'''<section class="card primary"><p class="eyebrow">Public financial disclosures · {h(d["period"])}</p>
+    <h2>What the business does</h2><p>{h(d["name"])} consolidated reporting, {h(d["unit"])}. The filing period and company boundary differ from the sampled job board; the two sources are shown side by side, without allocating spending to roles.</p>
+    {table(["Reporting unit","Business activities","Revenue","Operating income (loss)"],activity_rows)}
+    <p>{h(notes)}</p><p><a href="{h(d["report"])}">SEC Form 10-Q</a> · <a href="{h(d["exhibit"])}">SEC-filed earnings exhibit</a></p><details><summary>Balance-sheet highlights</summary>{balance}</details></section>{''.join(panels)}'''
+
+
+def alphabet_profile(d, charts):
+    return f'''<article data-profile="alphabet">
+    <header class="profile-head"><p class="eyebrow">Filing example · September 2026</p><h2>Alphabet Inc.</h2></header>
+    <section class="card"><h2>Shape of advertised work</h2><p>No comparable job-board snapshot was annotated for Alphabet in this pilot. AI activity, tools, duties and facets are not shown. The filing discussion below describes reported business activities, not job postings.</p></section>
+    {finance_panel("alphabet", d, charts)}</article>'''
+
+
 def main():
     source = json.loads((HERE.parent/'figures/pilot-results.json').read_text())
     cohort = {o['organization_id']: o for o in json.loads((HERE.parent/'cohort.json').read_text())}
     orgs = source['organizations']
     snapshot = source['postings_snapshot'].removeprefix('open-postings-').removesuffix('.jsonl')
     template = (HERE/'template.html').read_text()
-    options = ''.join(f'<option value="{h(o["id"])}">{h(o["name"])}</option>' for o in orgs)
+    options = ''.join('<option value="{}"{}>{}</option>'.format(h(o['id']),
+                      ' selected' if o['id'] == 'cloudflare' else '', h(o['name'])) for o in orgs)
     receipts = json.loads((HERE/'board-receipts.json').read_text())
-    fields = dict(OPTIONS=options, PROFILES=''.join(profile(o, cohort[o['id']], snapshot) for o in orgs),
+    financials = json.loads((HERE/'financials.json').read_text())
+    charts = {key: figures(key, filing) for key, filing in financials.items()}
+    for assets in charts.values():
+        for name, markup in assets.items():
+            (HERE/name).write_text(markup)
+    options += '<option value="alphabet">Alphabet (filing example)</option>'
+    fields = dict(OPTIONS=options, PROFILES=''.join(
+        profile(o, cohort[o['id']], snapshot,
+                finance_panel(o['id'], financials[o['id']], charts[o['id']]) if o['id'] in financials else '')
+        for o in orgs) + alphabet_profile(financials['alphabet'], charts['alphabet']),
                   CHANGES=trends(orgs,snapshot,board_panel(receipts, cohort)))
     for key, value in fields.items():
         template = template.replace('<!-- '+key+' -->', value)
