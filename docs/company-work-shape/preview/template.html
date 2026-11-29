@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Shape of the company | AI Jobs Map research preview</title>
+<style>
+:root{color-scheme:light;--ink:#162b22;--muted:#415a50;--accent:#176044;--line:#cadbd1;--paper:#f4f8f3;--card:#fff}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--ink);font:1rem/1.55 system-ui,sans-serif}
+main{width:min(64rem,100%);margin:auto;padding:clamp(1rem,4vw,3rem)}
+h1,h2,h3,p{margin:0 0 .65rem}
+h1{font-size:clamp(2.45rem,7vw,5rem);line-height:.97;letter-spacing:-.06em;max-width:13ch;margin-bottom:1rem}
+h2{font-size:clamp(1.4rem,4vw,2rem);line-height:1.18;letter-spacing:-.026em}
+h3{font-size:1.12rem;margin-top:1rem}
+a{color:var(--accent);text-underline-offset:.2em}
+a:focus-visible, summary:focus-visible, select:focus-visible, [tabindex]:focus-visible{outline:3px solid #803bbb;outline-offset:3px}
+.eyebrow{font-size:.82rem;letter-spacing:.1em;text-transform:uppercase;font-weight:750;color:var(--accent)}
+.lede{max-width:61ch;font-size:clamp(1.05rem,2vw,1.25rem)}
+nav{display:flex;flex-wrap:wrap;gap:.8rem 1.25rem;margin:1.4rem 0}
+nav a{min-height:2.75rem;display:inline-flex;align-items:center}
+label{display:flex;flex-wrap:wrap;align-items:center;gap:.65rem;font-weight:700;margin:.75rem 0}
+select{border:1px solid #627a6e;border-radius:.45rem;color:var(--ink);background:#fff;min-height:2.75rem;max-width:100%;padding:.4rem .7rem;font:inherit}
+.profile-head,.card{border:1px solid var(--line);border-radius:1rem;padding:clamp(1rem,3vw,2rem);margin:1rem 0;background:var(--card);min-width:0}
+.profile-head{background:#e0efe2}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,11rem),1fr));gap:.55rem}
+.stats div{background:#fff;border-radius:.6rem;padding:.75rem}
+.stats strong{display:block;font-size:1.4rem}
+.primary{border-top:.35rem solid var(--accent)}
+.bars{list-style:none;margin:1rem 0;padding:0}
+.bars li{margin:.65rem 0}
+.bars li>div:first-child{display:flex;flex-wrap:wrap;justify-content:space-between;gap:0 .8rem}
+.bars li span{font-variant-numeric:tabular-nums}
+.track{height:.6rem;background:#e2ede6;border-radius:.4rem;margin-top:.2rem;overflow:hidden}
+.track span{display:block;height:100%;background:var(--accent);border-radius:.4rem}
+.callout,.synthetic{padding:1rem;border-radius:.6rem;background:#fff6e6;border:1px solid #b3854a}
+.synthetic{background:#f7f2fc;border-color:#ae91c3;margin-top:1.3rem}
+.synthetic .eyebrow{color:#5d2a87}
+.muted{color:var(--muted)}
+details{border-top:1px solid var(--line);margin-top:.8rem}
+summary{font-weight:740;cursor:pointer;min-height:2.75rem;padding:.55rem 0}
+.scroll{overflow-x:auto;margin-bottom:.8rem;max-width:100%}
+table{width:100%;border-collapse:collapse;text-align:left;font-size:.92rem;font-variant-numeric:tabular-nums}
+th,td{padding:.55rem .65rem;border-bottom:1px solid var(--line);vertical-align:top}
+thead th{background:#ecf4ed}
+.trend-chart{display:block;width:min(100%,42rem);height:auto;background:#fff;border-radius:.5rem;margin:.55rem 0}
+.trend-chart text{fill:var(--muted);font-size:15px}
+footer{margin-top:1.8rem}
+@media(max-width:35rem){.bars li>div:first-child{display:grid;gap:0}}
+</style>
+</head>
+<body>
+<main>
+<header>
+<p class="eyebrow">AI Jobs Map / Research preview</p>
+<h1>Shape of the company</h1>
+<p class="lede">Explore what organizations are recruiting for, the tools their postings name, and how those signals could change over time.</p>
+<p>This prototype describes job-board evidence. It does not measure hiring outcomes, employee activity or company-wide technology adoption.</p>
+<nav aria-label="Preview sections"><a href="#profiles">Company profiles</a><a href="#changes">Changes over time</a></nav>
+</header>
+<section id="profiles" aria-label="Company profiles">
+<label>Organization <select id="org-filter"><!-- OPTIONS --></select></label>
+<noscript><p>All company profiles are listed below. Filters require JavaScript.</p></noscript>
+<!-- PROFILES -->
+</section>
+<!-- CHANGES -->
+<footer><p>Data: AI Jobs Map pilot aggregates. Original posting text is not included in this preview.</p></footer>
+</main>
+<script>
+'use strict';
+function filter(selector, attribute, value, root = document) {
+  for (const panel of root.querySelectorAll(selector)) panel.hidden = panel.dataset[attribute] !== value;
+}
+const org = document.querySelector('#org-filter');
+const applyOrg = () => filter('[data-profile]', 'profile', org.value);
+org.addEventListener('change', applyOrg);
+applyOrg();
+for (const menu of document.querySelectorAll('.tool-filter')) {
+  const apply = () => filter('[data-tools]', 'tools', menu.value, menu.closest('article'));
+  menu.addEventListener('change', apply);
+  apply();
+}
+const trend = document.querySelector('#trend-filter');
+const applyTrend = () => filter('[data-trend]', 'trend', trend.value);
+trend.addEventListener('change', applyTrend);
+applyTrend();
+</script>
+</body>
+</html>

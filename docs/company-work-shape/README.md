@@ -2,6 +2,10 @@
 
 **What work is this organization recruiting for, which tools does it name, and what kind of AI work does it advertise?** The unit on the map is the organization. Its profile links independently sourced operating sites and summarizes the company's own job board. An advertisement is evidence of recruiting demand, not proof of technology adoption, the current workforce, filled jobs, or time spent on a task.
 
+## Company profile and changes over time
+
+[Open the company-shape preview](preview/README.md). It combines the three observed company profiles, a low-coverage example, and a clearly fictional four-week trend demonstration. The live map is unchanged.
+
 ## First cohort
 
 Three purposively selected organizations have both publicly documented operating sites and an attributable ATS job board in the existing collector. The [cohort manifest](cohort.json) links office and board evidence independently. Form Energy is the direct starting point from the existing directory; HubSpot and Cloudflare extend the pilot from the board collector. This is not a representative sample. The source addresses are ready for a separate geocoding and pin review; no points are derived from ad locations or deployed on the live map.
@@ -49,7 +53,7 @@ The raw inputs and ad descriptions are not in Git. The JSON records snapshot and
 ## What to build next
 
 1. **Validate the signals.** Sample across companies, departments, detected and undetected ads, and hiring templates. Have reviewers independently label duties, phase, named tool, employer/role scope, required versus preferred versus alternative, and AI activity; report agreement and misses. Keep private source spans keyed to ad IDs and show only release-safe aggregate evidence publicly.
-2. **Build the employer profile.** Put the six-phase bar chart next to a team-by-tool heatmap. Help a job seeker distinguish “this role says it uses the tool,” “the employer asks for prior experience,” and “this line lists one option.” Keep advertised location and verified operating sites separate.
+2. **Extend the employer profile.** Add reviewed team-by-phase results and richer tool contexts. Help a job seeker distinguish “this role says it uses the tool,” “the employer asks for prior experience,” and “this line lists one option.” Keep advertised location and verified operating sites separate.
 3. **Compare like with like over time.** Collect comparable dated descriptions and review coverage before charting trends; report new ads versus the live inventory, reposts, and uncertainty. Show role-family strata or an occupation-mix benchmark adapted from the paper as a separate, modeled comparison. Changes in ad language or role mix are not changes in workforce activity.
 
 [Independent Claude Code methods prompt](claude-code-prompt.md) · [Organization schema and independent design archive](../organization-schema/README.md)

@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 438" role="img" aria-labelledby="title desc">
+<title id="title">Form Energy: advertised work shape</title><desc id="desc">Six horizontal bars from the November 11 pilot. Values count ads mentioning each phase, not employee time.</desc>
+<rect width="760" height="438" rx="18" fill="#f4f8f3"/>
+<g font-family="system-ui,sans-serif" fill="#162b22"><text x="30" y="43" font-size="25" font-weight="700">Form Energy · advertised work shape</text>
+<text x="30" y="76" font-size="15">November 11 snapshot · 204 of 205 usable ads had classifiable duties</text>
+<text x="30" y="129" font-size="15">Understand</text>
+<rect x="188" y="114" width="390" height="20" rx="5" fill="#dce7df"/>
+<rect x="188" y="114" width="172.06" height="20" rx="5" fill="#176044"/>
+<text x="594" y="129" font-size="15">90 of 204 · 44%</text>
+<text x="30" y="173" font-size="15">Plan</text>
+<rect x="188" y="158" width="390" height="20" rx="5" fill="#dce7df"/>
+<rect x="188" y="158" width="273.38" height="20" rx="5" fill="#176044"/>
+<text x="594" y="173" font-size="15">143 of 204 · 70%</text>
+<text x="30" y="217" font-size="15">Produce</text>
+<rect x="188" y="202" width="390" height="20" rx="5" fill="#dce7df"/>
+<rect x="188" y="202" width="336.47" height="20" rx="5" fill="#176044"/>
+<text x="594" y="217" font-size="15">176 of 204 · 86%</text>
+<text x="30" y="261" font-size="15">Check</text>
+<rect x="188" y="246" width="390" height="20" rx="5" fill="#dce7df"/>
+<rect x="188" y="246" width="193.09" height="20" rx="5" fill="#176044"/>
+<text x="594" y="261" font-size="15">101 of 204 · 50%</text>
+<text x="30" y="305" font-size="15">Sustain</text>
+<rect x="188" y="290" width="390" height="20" rx="5" fill="#dce7df"/>
+<rect x="188" y="290" width="286.76" height="20" rx="5" fill="#176044"/>
+<text x="594" y="305" font-size="15">150 of 204 · 74%</text>
+<text x="30" y="349" font-size="15">Coordinate</text>
+<rect x="188" y="334" width="390" height="20" rx="5" fill="#dce7df"/>
+<rect x="188" y="334" width="284.85" height="20" rx="5" fill="#176044"/>
+<text x="594" y="349" font-size="15">149 of 204 · 73%</text>
+<text x="30" y="394" font-size="14">An ad can mention multiple phases. Exploratory tags, not employee time.</text>
+<text x="30" y="416" font-size="14">One observed snapshot. The trend in the HTML preview is fictional.</text></g></svg>

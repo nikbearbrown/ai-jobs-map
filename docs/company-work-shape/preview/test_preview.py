@@ -1,0 +1,79 @@
+import json
+import unittest
+from datetime import date, timedelta
+from pathlib import Path
+from xml.etree import ElementTree
+
+from build_preview import (HERE, PHASES, example_weeks, phase_state, profile,
+                           release_state, reported_departments, trend_points, trends)
+
+
+class PreviewTests(unittest.TestCase):
+    @classmethod
+    def setUpClass(cls):
+        cls.orgs = json.loads((HERE.parent/'figures/pilot-results.json').read_text())['organizations']
+        cls.sources = json.loads((HERE.parent/'cohort.json').read_text())
+
+    def test_form_energy(self):
+        o = self.orgs[0]
+        page = profile(o, self.sources[0], '2026-11-11')
+        self.assertIn('150 of 204 (73.5%)', page)
+        self.assertIn('101 of 204 (49.5%)', page)
+        self.assertIn('across 10 usable descriptions', page)
+        self.assertIn('7 observed postings. Tool results aren’t available', page)
+
+    def test_hubspot(self):
+        page = profile(self.orgs[1], self.sources[1], '2026-11-11')
+        self.assertIn('Headline bars withheld', page)
+        self.assertIn('49 of 121', page)
+        self.assertIn('107 of 124', page)
+        self.assertIn('2 of 105', page)
+
+    def test_cloudflare_remainder_and_scope(self):
+        o = self.orgs[2]
+        self.assertEqual(reported_departments(o)[-1], ('Other or unreported departments', 117))
+        self.assertEqual(sum(n for _,n in reported_departments(o)), 473)
+        self.assertIn('Department filter for tools only', profile(o, self.sources[2], '2026-11-11'))
+
+    def test_provisional_gates(self):
+        self.assertEqual(phase_state(29, 30), 'withheld')
+        self.assertEqual(phase_state(39, 100), 'withheld')
+        self.assertEqual(phase_state(40, 100), 'low coverage')
+        self.assertEqual(phase_state(70, 100), 'shown')
+        self.assertEqual(phase_state(0, 0), 'withheld')
+
+    def test_trend_gate(self):
+        records = [dict(date=(date(2026,11,1)+timedelta(days=7*i)).isoformat(),
+                        board='a', method='m1', population='open',
+                        complete=True, reviewed=True, classified=90, readable=100) for i in range(4)]
+        self.assertEqual(release_state(records[:1]), 'one snapshot')
+        self.assertEqual(release_state(records[:2]), 'two-window comparison')
+        self.assertEqual(release_state(records), 'trend')
+        for k,v in [('method','m2'),('population','new'),('board','b'),('complete',False),
+                    ('classified',40),('reviewed',False),('date','2026-11-24')]:
+            self.assertEqual(release_state([*records[:3], dict(records[3], **{k:v})]), 'not comparable')
+        self.assertEqual(release_state([records[0], records[2], records[3]]), 'two-window comparison')
+
+    def test_raw_and_fixed_mix(self):
+        for i in range(len(PHASES)):
+            points = list(trend_points(example_weeks(), i))
+            self.assertAlmostEqual(points[0][3], points[0][4])
+        p = list(trend_points(example_weeks(), PHASES.index('Check')))
+        self.assertAlmostEqual(p[-1][3] - p[0][3], 22.5)
+        self.assertAlmostEqual(p[-1][4] - p[0][4], 15)
+        view = trends(self.orgs, '2026-11-11')
+        self.assertIn('Fictional demonstration · no real employer', view)
+        self.assertIn('No observed trend yet', view)
+
+    def test_generated_assets(self):
+        body = (HERE/'index.html').read_text()
+        self.assertNotIn('<!-- PROFILES -->', body)
+        for svg in HERE.glob('*.svg'):
+            ElementTree.parse(svg)
+        self.assertIn('data-profile="form-energy"', body)
+        self.assertIn('data-profile="hubspot"', body)
+        self.assertIn('data-profile="cloudflare"', body)
+
+
+if __name__ == '__main__':
+    unittest.main()

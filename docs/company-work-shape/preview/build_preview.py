@@ -1,0 +1,276 @@
+"""Render a local, standalone company profile from public aggregates only."""
+
+import json
+from datetime import date, timedelta
+from html import escape as h
+from pathlib import Path
+from xml.sax.saxutils import escape as xml
+
+HERE = Path(__file__).resolve().parent
+PHASES = ("Understand", "Plan", "Produce", "Check", "Sustain", "Coordinate")
+
+
+def table(headers, rows):
+    head = "".join(f'<th scope="col">{h(str(x))}</th>' for x in headers)
+    body = "".join("<tr>" + "".join(
+        f'<th scope="row">{h(str(x))}</th>' if i == 0 else f"<td>{h(str(x))}</td>"
+        for i, x in enumerate(row)) + "</tr>" for row in rows)
+    return f'<div class="scroll" tabindex="0"><table><thead><tr>{head}</tr></thead><tbody>{body}</tbody></table></div>'
+
+
+def bars(rows, scale):
+    return '<ul class="bars">' + "".join(
+        f'<li><div><strong>{h(label)}</strong><span>{h(value)}</span></div>'
+        f'<div class="track" aria-hidden="true"><span style="width:{100*n/scale:.4f}%"></span></div></li>'
+        for label, value, n in rows
+    ) + '</ul>'
+
+
+def phase_state(classified, usable):
+    if not usable or classified < 30 or classified / usable < .4:
+        return "withheld"
+    if classified / usable < .7:
+        return "low coverage"
+    return "shown"
+
+
+def reported_departments(o):
+    pairs = list(o["departments_as_reported_top"].items())
+    total = o["postings_observed"]
+    remainder = total - sum(n for _, n in pairs)
+    if remainder < 0:
+        raise ValueError("Department counts exceed observed postings")
+    if remainder:
+        pairs.append(("Other or unreported departments", remainder))
+    return pairs
+
+
+def tool_table(o):
+    def rows(items, denominator):
+        return [(name, f"{n:,} of {denominator:,}") for name, n in items]
+
+    tools = o["tool_mentions"]
+    categories = [('All detected tools', tools),
+                  ('AI tools named in ads', {k: v for k, v in tools.items() if v['category'] == 'ai'})]
+    all_company = ""
+    for title, entries in categories:
+        ranked = sorted(entries.items(), key=lambda a: (-a[1]['postings'], a[0].casefold()))
+        if not ranked:
+            all_company += f'<h3>{title}</h3><p>No tracked names detected.</p>'
+            continue
+        top = rows([(n, v['postings']) for n, v in ranked[:8]], o['usable_descriptions'])
+        all_company += f'<h3>{title}</h3>' + bars(
+            [(label, count, ranked[i][1]['postings']) for i, (label, count) in enumerate(top)],
+            ranked[0][1]['postings'])
+        all_company += '<details><summary>All results and section counts</summary>' + table(
+            ['Tool', 'Ads naming it', 'Duty section', 'Qualifications', 'Preferred', 'Stack'],
+            [(name, count, *[v['by_section'][s] for s in ('duties', 'requirements', 'preferred', 'explicit_stack')])
+             for (name, count), (_, v) in zip(rows([(n, v['postings']) for n, v in ranked], o['usable_descriptions']), ranked)]
+        ) + '</details>'
+    panels = [f'<div data-tools="all">{all_company}</div>']
+    options = ['<option value="all">Whole company</option>']
+    departments = dict(reported_departments(o))
+    for i, name in enumerate(sorted(set(o['departments_as_reported_top']) | set(o['tools_by_department']))):
+        key = f"dept-{i}"
+        options.append(f'<option value="{key}">{h(name)}</option>')
+        d = o["tools_by_department"].get(name)
+        if d is None:
+            observed = departments.get(name)
+            total = f'{observed} observed postings. ' if observed is not None else ''
+            contents = f'<p>{total}Tool results aren’t available for this department in the pilot. This does not mean zero mentions.</p>'
+        elif not d['tool_postings']:
+            contents = f'<p>No tracked tool names were detected in recognized sections across {d["usable_descriptions"]} usable descriptions.</p>'
+        else:
+            contents = table(['Tool', 'Ads naming it'], rows(sorted(
+                d['tool_postings'].items(), key=lambda a: (-a[1], a[0].casefold())), d['usable_descriptions']))
+        panels.append(f'<div data-tools="{key}" hidden><h3>{h(name)}</h3>{contents}</div>')
+    return f'''<label>Department filter for tools only <select class="tool-filter">{"".join(options)}</select></label>
+    <div class="tool-panels">{"".join(panels)}</div>
+    <p class="muted">One count per ad per tool. Sections can overlap. A duty-section mention may refer to a customer or product, not a tool the employee will use. The pilot has not verified requirements, alternatives or adoption. Bar lengths are relative to the largest count in each list.</p>'''
+
+
+def profile(o, c, snapshot):
+    p = o['phase_by_ad']
+    observed, usable, classified = o['postings_observed'], o['usable_descriptions'], p['ads_with_classifiable_duties']
+    state = phase_state(classified, usable)
+    if not 0 <= classified <= usable <= observed or not observed:
+        raise ValueError("Inconsistent coverage")
+    coverage = f"{classified/usable:.1%}" if usable else "unavailable"
+    phase_rows = []
+    for phase in PHASES:
+        n = p['ads_with_phase'].get(phase, 0)
+        if not 0 <= n <= classified:
+            raise ValueError("Inconsistent phase numerator")
+        sample = f'{n} of {classified} ({n/classified:.1%})' if classified else 'Unavailable'
+        ns = p['ad_normalized_share'].get(phase, 0)
+        pooled = o['phase_equivalents'].get(phase, 0) / o['diagnostic_units'] if o['diagnostic_units'] else None
+        bounds = f'{n/usable:.1%} to {(n+usable-classified)/usable:.1%}' if usable else 'Unavailable'
+        phase_rows.append((phase, sample, n, bounds, f'{ns:.1%}' if classified else 'Unavailable',
+                           f'{pooled:.1%}' if pooled is not None else 'Unavailable'))
+    if state == "shown":
+        phase_display = bars([r[:3] for r in phase_rows], classified)
+    else:
+        phase_display = '<p class="callout"><strong>Headline bars withheld.</strong> Too few readable ads had duties the rules could classify. The methods table shows the exploratory counts and how much entirely unclassified ads could change them.</p>'
+    public_rows = [(a,b,d,e,f) for a,b,_,d,e,f in phase_rows]
+    departments = reported_departments(o)
+    mix = [(name, f"{n} of {observed} ({n/observed:.1%})", n) for name,n in departments]
+    cities = " · ".join(h(s["city"]) for s in c["sites"])
+    return f'''<article data-profile="{h(o["id"])}">
+    <header class="profile-head"><p class="eyebrow">Observed job-board snapshot · {snapshot}</p><h2>{h(o["name"])}</h2>
+    <p><a href="{h(c["board_evidence"])}">Employer job board</a> · <a href="{h(c["site_evidence"])}">Operating-site evidence</a>: {cities}</p>
+    <div class="stats"><div><strong>{observed}</strong> observed ads</div><div><strong>{usable}</strong> readable descriptions</div>
+    <div><strong>{classified} of {usable}</strong> classified on at least one duty ({coverage})</div></div></header>
+    <section class="card"><h2>Open postings by reported department</h2>
+    <p>Counts describe this board, not the workforce. Each ad has one reported label in this export.</p>{bars(mix,observed)}</section>
+    <section class="card primary"><p class="eyebrow">Company-wide · exploratory</p><h2>What the ads ask people to do</h2>
+    <p>Share of ads with at least one classified duty that mention each phase. One ad can count in several phases. These bars don’t measure employee time.</p>
+    {phase_display}<details><summary>Methods and phase table</summary>
+    {table(["Phase","Among classifiable ads","Sensitivity: all readable ads","Ad-normalized duty share","Pooled duty share"],public_rows)}
+    <p>Ad-normalized share gives each classifiable ad equal weight. Pooled share gives longer ads more weight.
+    Sensitivity treats entirely unclassified ads first as having none of the phase, then all of it. It is not a confidence interval and does not correct missed duties in partly classified ads.
+    {o["diagnostic_units"]:,} of {o["duty_units"]:,} duty units matched at least one phase rule. Headline display uses a provisional gate of 70% coverage and at least 30 classifiable ads, not a validation result.</p></details></section>
+    <section class="card"><h2>Tools named in the ads</h2>{tool_table(o)}</section>
+    <section class="card"><h2>What kind of AI work is advertised?</h2>
+    <p class="callout"><strong>Awaiting review.</strong> The planned view separates building, integrating, evaluating or governing, and using AI for another task. A section match or a named tool cannot tell us which kind of work was advertised. Unreviewed counts are not shown as zero.</p></section>
+    </article>'''
+
+
+def example_weeks():
+    """Entirely fictional. Keep synthetic labels out of the observed profiles."""
+    out = []
+    for i, (a,b) in enumerate(((80,120),(100,100),(120,80),(140,60))):
+        # Synthetic classified counts; the order matches PHASES.
+        left = [a*30//100,a*50//100,a*80//100,a*(50+5*i)//100,a*40//100,a*60//100]
+        right = [b*45//100,b*45//100,b*65//100,b*(25+5*i)//100,b*70//100,b*55//100]
+        out.append({'week': f"Week {i+1}", 'groups': [(a,left), (b,right)],
+                    'open_ads': 214 + 5*i, 'readable': 209 + 3*i,
+                    'named_tool': [14,18,15,22][i]})
+    return out
+
+
+def trend_points(weeks, phase_index):
+    base = [n for n,_ in weeks[0]["groups"]]
+    for record in weeks:
+        groups = record["groups"]
+        if len(base) != len(groups) or any(n <= 0 or not 0 <= k[phase_index] <= n for n,k in groups):
+            raise ValueError("Example requires the same non-empty groups in every period")
+        counts = [k[phase_index] for _,k in groups]
+        total = sum(n for n,_ in groups)
+        raw = sum(counts) / total
+        fixed = sum(w * k[phase_index] / n for w,(n,k) in zip(base,groups)) / sum(base)
+        yield record["week"], sum(counts), total, 100*raw, 100*fixed
+
+
+def release_state(records):
+    """Guard against comparing mismatched weeks or calling two snapshots a trend."""
+    records = sorted(records, key=lambda v: v['date'])
+    if len(records) < 2:
+        return 'one snapshot'
+    run = 0
+    latest = None
+    for r in records:
+        key = (r['board'], r['method'], r['population'])
+        day = date.fromisoformat(r['date'])
+        eligible = r['complete'] and r['reviewed'] and phase_state(r['classified'], r['readable']) == 'shown'
+        if not eligible:
+            run = 0
+        elif latest is not None and latest == (day - timedelta(days=7), key):
+            run += 1
+        else:
+            run = 1
+        latest = (day,key) if eligible else None
+    return 'trend' if run >= 4 else 'two-window comparison' if run >= 2 else 'not comparable'
+
+
+def line_chart(points, phase):
+    xs = [80, 240, 400, 560]
+    y = lambda n: 208 - 1.7*n
+    grid = ''.join(f'<line x1="60" y1="{y(n)}" x2="580" y2="{y(n)}" stroke="#cfdbd4"/><text x="49" y="{y(n)+4}" text-anchor="end">{n}%</text>' for n in range(0,101,25))
+    names = ''.join(f'<text x="{x}" y="230" text-anchor="middle">{w}</text>' for x,(w,*_) in zip(xs,points))
+    marks = ''
+    for col,color,dash in [(3,'#176044',''),(4,'#803bbb',' stroke-dasharray="7 5"')]:
+        marks += '<polyline points="' + ' '.join(f'{x},{y(p[col]):.2f}' for x,p in zip(xs,points)) + f'" fill="none" stroke="{color}" stroke-width="4"{dash}/>'
+        marks += ''.join(f'<circle cx="{x}" cy="{y(p[col]):.2f}" r="4" fill="{color}"/>' for x,p in zip(xs,points))
+    return f'<svg class="trend-chart" viewBox="0 0 620 245" role="img" aria-label="Fictional {phase} series. Exact values in the table below." xmlns="http://www.w3.org/2000/svg">{grid}{names}{marks}</svg>'
+
+
+def trends(organizations, snapshot):
+    weeks = example_weeks()
+    panels = []
+    for j, phase in enumerate(PHASES):
+        points = list(trend_points(weeks,j))
+        delta = points[-1][3]-points[0][3]
+        adjusted = points[-1][4]-points[0][4]
+        flag = points[-1][3]-points[-2][3]
+        panels.append(f'<div data-trend="{j}"'+(' hidden' if phase!='Check' else '')+
+            f'><h3>{phase}: {flag:+.1f} points since the prior fictional week</h3>'
+            + line_chart(points,phase) +
+            '<p class="legend"><strong>Solid:</strong> observed mix in the fictional data. <strong>Dashed:</strong> fixed Week 1 role mix.</p>'
+            + f'<p>Week 1 to Week 4: {delta:+.1f} points raw, {adjusted:+.1f} with role mix held fixed.</p>'
+            + table(['Window','Ads describing phase','Raw share','Fixed-mix share'],
+                     [(a, f'{b} of {c}',f'{d:.1f}%',f'{e:.1f}%') for a,b,c,d,e in points])+'</div>')
+    return f'''<section class="card primary" id="changes"><p class="eyebrow">Changes over time</p><h2>How the advertised shape changes</h2>
+    <p class="callout"><strong>No observed trend yet.</strong> The three company profiles use one annotated snapshot each. A later successful board fetch alone does not provide comparable classified descriptions.</p>
+    {table(['Company','Annotated snapshots in this pilot','Change availability'],
+      [(o['name'], 1, release_state([{'date': snapshot}]).capitalize() + '; needs another comparable snapshot')
+       for o in organizations])}
+    <h3>When the view unlocks</h3><p>Two comparable weekly snapshots can show a change in percentage points. Four consecutive comparable weekly snapshots can show a trend. Keep board and posting population, capture window and rules consistent; verify coverage and annotation quality in each week. Leave gaps when a week fails. Separate new postings from the open inventory and flag reposts rather than treating every ad as a new vacancy.</p>
+    <aside class="synthetic"><p class="eyebrow">Fictional demonstration · no real employer</p><h3>Example: four weeks at a fictional employer</h3>
+    <p>The solid line uses each week’s role mix. The dashed line holds the Week 1 mix of two role groups fixed. This helps separate shifting recruiting mix from shifts in the duties advertised within those groups. It is not a causal estimate.</p>
+    <label>Phase <select id="trend-filter">{"".join(f'<option value="{i}"'+(' selected' if p=='Check' else '')+f'>{p}</option>' for i,p in enumerate(PHASES))}</select></label>
+    {"".join(panels)}
+    <h3>Volume, coverage and an example named tool</h3>
+    {table(['Window','Open ads','Readable','At least one classified duty','FictionalTool mentions'],
+      [(r['week'],r['open_ads'],r['readable'],sum(g[0] for g in r['groups']),f"{r['named_tool']} of {r['readable']}") for r in weeks])}
+    <p>The production view would separate changes in ad volume, tool mentions and advertised duties. It would annotate source or parser changes, and only include AI-activity trends after review.</p></aside></section>'''
+
+
+def cover(o):
+    width, height = 760, 438
+    p = o['phase_by_ad']
+    base = p['ads_with_classifiable_duties']
+    x0 = 188
+    parts = [f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {width} {height}" role="img" aria-labelledby="title desc">',
+             '<title id="title">Form Energy: advertised work shape</title><desc id="desc">Six horizontal bars from the November 11 pilot. Values count ads mentioning each phase, not employee time.</desc>',
+             '<rect width="760" height="438" rx="18" fill="#f4f8f3"/>',
+             '<g font-family="system-ui,sans-serif" fill="#162b22"><text x="30" y="43" font-size="25" font-weight="700">Form Energy · advertised work shape</text>',
+             f'<text x="30" y="76" font-size="15">November 11 snapshot · {base} of {o["usable_descriptions"]} usable ads had classifiable duties</text>']
+    for i, phase in enumerate(PHASES):
+        y = 114+44*i
+        n = p['ads_with_phase'].get(phase,0)
+        parts += [f'<text x="30" y="{y+15}" font-size="15">{xml(phase)}</text>',
+                  f'<rect x="{x0}" y="{y}" width="390" height="20" rx="5" fill="#dce7df"/>',
+                  f'<rect x="{x0}" y="{y}" width="{390*n/base:.2f}" height="20" rx="5" fill="#176044"/>',
+                  f'<text x="594" y="{y+15}" font-size="15">{n} of {base} · {n/base:.0%}</text>']
+    parts += ['<text x="30" y="394" font-size="14">An ad can mention multiple phases. Exploratory tags, not employee time.</text>',
+              '<text x="30" y="416" font-size="14">One observed snapshot. The trend in the HTML preview is fictional.</text></g></svg>']
+    return "\n".join(parts)+"\n"
+
+
+def main():
+    source = json.loads((HERE.parent/'figures/pilot-results.json').read_text())
+    cohort = {o['organization_id']: o for o in json.loads((HERE.parent/'cohort.json').read_text())}
+    orgs = source['organizations']
+    snapshot = source['postings_snapshot'].removeprefix('open-postings-').removesuffix('.jsonl')
+    template = (HERE/'template.html').read_text()
+    options = ''.join(f'<option value="{h(o["id"])}">{h(o["name"])}</option>' for o in orgs)
+    fields = dict(OPTIONS=options, PROFILES=''.join(profile(o, cohort[o['id']], snapshot) for o in orgs),
+                  CHANGES=trends(orgs,snapshot))
+    for key, value in fields.items():
+        template = template.replace('<!-- '+key+' -->', value)
+    (HERE/'index.html').write_text(template)
+    (HERE/'form-energy-overview.svg').write_text(cover(next(o for o in orgs if o['id'] == 'form-energy')))
+    demo = line_chart(list(trend_points(example_weeks(), PHASES.index('Check'))), 'Check')
+    demo = demo.replace('viewBox="0 0 620 245"', 'viewBox="0 0 620 300"')
+    demo = demo.replace('</svg>', '<g font-family="system-ui,sans-serif" fill="#162b22">'
+                        '<text x="60" y="253" font-size="14" font-weight="700">Fictional example: share of ads describing Check duties</text>'
+                        '<text x="60" y="276" font-size="13">Solid: weekly role mix. Dashed: Week 1 role mix held fixed.</text></g></svg>')
+    demo = demo.replace('xmlns="http://www.w3.org/2000/svg">', 'xmlns="http://www.w3.org/2000/svg">'
+                        '<rect width="620" height="300" rx="10" fill="#f7f2fc"/>'
+                        '<g fill="#162b22" font-family="system-ui,sans-serif" font-size="14">', 1)
+    demo = demo.replace('<g font-family="system-ui,sans-serif" fill="#162b22">', '</g><g font-family="system-ui,sans-serif" fill="#162b22">', 1)
+    (HERE/'fictional-trend.svg').write_text(demo + '\n')
+
+
+if __name__ == '__main__':
+    main()
