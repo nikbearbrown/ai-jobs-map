@@ -94,7 +94,7 @@ class PreviewTests(unittest.TestCase):
         self.assertNotIn('stroke-width="3"', missing)
         paper = HERE.parents[2] / 'paper/dataset-manuscript.md'
         refs = re.findall(r'!\[Figure (\d+)\. [^\]]+\]\(([^)]+)\)', paper.read_text())
-        self.assertEqual([n for n,_ in refs], [str(i) for i in range(1,14)])
+        self.assertEqual([n for n,_ in refs], [str(i) for i in range(1,15)])
         for _, ref in refs:
             self.assertTrue(ElementTree.parse(paper.parent/ref).getroot().tag.endswith('svg'))
         for n,_ in refs:
@@ -120,7 +120,7 @@ class PreviewTests(unittest.TestCase):
         self.assertLess(cloud.index("What kind of AI work"),cloud.index("What the business does"))
         self.assertEqual(cloud.count('class="finance-chart"'),3)
         self.assertIn('data-profile="alphabet"',body)
-        self.assertIn('No comparable job-board snapshot', body)
+        self.assertIn('not a census, an open-as-of snapshot', body)
 
     def test_shared_financial_colors(self):
         def color(filename, name, attr="fill"):
@@ -170,6 +170,17 @@ class PreviewTests(unittest.TestCase):
         svg = (HERE/'alphabet-allocation.svg').read_text()
         for text in ("$0.000","$51.355","204,757 people","not total payroll"):
             self.assertIn(text,svg)
+
+    def test_google_walkthrough(self):
+        body = (HERE/'index.html').read_text()
+        self.assertIn('<option value="alphabet" selected>Google / Alphabet</option>', body)
+        profile = body.split('data-profile="alphabet"',1)[1].split('</article>',1)[0]
+        self.assertLess(profile.index('Shape of advertised work'), profile.index('What the business does'))
+        examples = json.loads((HERE/'google-careers-examples.json').read_text())['roles']
+        self.assertEqual(len({r['source'] for r in examples}), 4)
+        for role in examples:
+            self.assertIn(role['phase'], profile)
+        self.assertIn('No Google-wide duty', profile)
 
     def test_generated_assets(self):
         body = (HERE/'index.html').read_text()

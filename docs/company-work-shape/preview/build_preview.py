@@ -7,7 +7,7 @@ from html import escape as h
 from pathlib import Path
 from xml.sax.saxutils import escape as xml
 
-from finance_charts import MIX_LABELS, figures, mix_shares, mix_takeaway, money
+from finance_charts import MIX_LABELS, figures, mix_shares, mix_takeaway, money, svg, label
 
 HERE = Path(__file__).resolve().parent
 PHASES = ("Understand", "Plan", "Produce", "Check", "Sustain", "Coordinate")
@@ -453,10 +453,41 @@ def finance_panel(key, d, charts):
     <p>{h(notes)}</p><p><a href="{h(d["report"])}">SEC Form 10-Q</a> · <a href="{h(d["exhibit"])}">SEC-filed earnings exhibit</a></p><details><summary>Balance-sheet highlights</summary>{balance}</details></section>{''.join(panels)}'''
 
 
-def alphabet_profile(d, charts):
+def google_chart(examples):
+    title = "Four kinds of work advertised on Google Careers"
+    a = [label(24,38,title,24,'font-weight="720"'),
+         label(24,66,"Selected examples reviewed November 29, 2026 · not a board census",15)]
+    for x,name in ((44,"Team or function"),(257,"AI relationship in the selected duty"),(570,"Work phase · candidate facet")):
+        a.append(label(x,109,name,16,'font-weight="700"'))
+    for i,r in enumerate(examples["roles"]):
+        y = 128 + i*63
+        a += [f'<rect x="24" y="{y}" width="912" height="55" rx="7" fill="{"#e5ebe7" if i%2==0 else "#ffffff"}"/>',
+              label(44,y+33,r["unit"],16,'font-weight="650"'),
+              label(257,y+33,r["ai"],15),
+              label(570,y+23,r["phase"],15,'font-weight="700"'),
+              label(570,y+43,r["facet"],14)]
+    a.append(label(24,417,"The examples distinguish evaluating or selling AI from duties that do not explicitly name it.",14))
+    return svg(title,"Four purposively chosen postings. No prevalence or trend is estimated.",960,440,a)
+
+
+def alphabet_profile(d, charts, examples, graph):
+    roles = "".join(
+        f'<li><h3>{h(r["unit"])}</h3><p><a href="{h(r["source"])}">{h(r["title"])}</a></p>'
+        f'<p>{h(r["duty"])}</p><p><strong>Named technology and context:</strong> {h(r["tools"])}</p></li>'
+        for r in examples["roles"])
+    summary = takeaway("DeepMind’s role evaluates Gemini, while Google Cloud’s role sells and demonstrates AI capabilities. "
+                        "Hardware maintenance and YouTube policy enforcement illustrate other kinds of work.", "figcaption")
     return f'''<article data-profile="alphabet">
-    <header class="profile-head"><p class="eyebrow">Filing example · September 2026</p><h2>Alphabet Inc.</h2></header>
-    <section class="card"><h2>Shape of advertised work</h2><p>No comparable job-board snapshot was annotated for Alphabet in this pilot. AI activity, tools, duties and facets are not shown. The filing discussion below describes reported business activities, not job postings.</p></section>
+    <header class="profile-head"><p class="eyebrow">One company profile · two evidence sources</p><h2>Google / Alphabet</h2>
+    <p>Jobs: selected Google Careers postings. Financials: Alphabet Inc. consolidated SEC disclosures.</p></header>
+    <section class="card primary"><h2>Shape of advertised work</h2><p>{h(examples["selection"])}</p>
+    <figure><img class="finance-chart" src="data:image/svg+xml;base64,{encode_svg(graph)}"
+    alt="Four Google Careers examples by AI relationship, work phase and facet. Text follows.">{summary}</figure>
+    <details><summary>Posting evidence, named technologies, and coding</summary>
+    {table(["Team or function", "AI relationship", "Example phase", "Candidate facet"],
+            [(r["unit"],r["ai"],r["phase"],r["facet"]) for r in examples["roles"]])}
+    <ul>{roles}</ul><p>Examples paraphrase selected duties. Phase and facet labels are illustrative readings of those duties, not independently validated annotations or a full coding of each posting.</p></details>
+    <p>Google Careers observations are not exhaustive and do not establish whether a posting is still accepting applications. The parent company’s financial numbers cannot be allocated to these roles. No Google-wide duty, facet, tool or hiring trend is estimated.</p></section>
     {finance_panel("alphabet", d, charts)}</article>'''
 
 
@@ -466,19 +497,21 @@ def main():
     orgs = source['organizations']
     snapshot = source['postings_snapshot'].removeprefix('open-postings-').removesuffix('.jsonl')
     template = (HERE/'template.html').read_text()
-    options = ''.join('<option value="{}"{}>{}</option>'.format(h(o['id']),
-                      ' selected' if o['id'] == 'cloudflare' else '', h(o['name'])) for o in orgs)
+    options = '<option value="alphabet" selected>Google / Alphabet</option>' + ''.join(
+        f'<option value="{h(o["id"])}">{h(o["name"])}</option>' for o in orgs)
     receipts = json.loads((HERE/'board-receipts.json').read_text())
     financials = json.loads((HERE/'financials.json').read_text())
     charts = {key: figures(key, filing) for key, filing in financials.items()}
     for assets in charts.values():
         for name, markup in assets.items():
             (HERE/name).write_text(markup)
-    options += '<option value="alphabet">Alphabet (filing example)</option>'
-    fields = dict(OPTIONS=options, PROFILES=''.join(
+    google = json.loads((HERE/'google-careers-examples.json').read_text())
+    google_svg = google_chart(google)
+    (HERE/'google-advertised-work.svg').write_text(google_svg)
+    fields = dict(OPTIONS=options, PROFILES=alphabet_profile(financials['alphabet'], charts['alphabet'], google, google_svg) + ''.join(
         profile(o, cohort[o['id']], snapshot,
                 finance_panel(o['id'], financials[o['id']], charts[o['id']]) if o['id'] in financials else '')
-        for o in orgs) + alphabet_profile(financials['alphabet'], charts['alphabet']),
+        for o in orgs),
                   CHANGES=trends(orgs,snapshot,board_panel(receipts, cohort)))
     for key, value in fields.items():
         template = template.replace('<!-- '+key+' -->', value)

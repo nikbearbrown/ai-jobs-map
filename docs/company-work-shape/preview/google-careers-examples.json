@@ -1,0 +1,10 @@
+{
+  "reviewed_on": "2026-11-29",
+  "selection": "Purposively selected Google Careers descriptions from four lines of work. This is not a census, an open-as-of snapshot, or a time series.",
+  "roles": [
+    {"unit": "Google DeepMind", "title": "Research Engineer, Polaris, DeepMind", "source": "https://www.google.com/about/careers/applications/jobs/results/114077679900074694-research-engineer/", "duty": "Design tests and assess where Gemini struggles with extended software-engineering tasks.", "ai": "Evaluate AI", "tools": "Gemini (model evaluated)", "phase": "Check", "facet": "Metacognitive & Supervisory"},
+    {"unit": "Google Cloud", "title": "Data Sales Specialist, Google Cloud", "source": "https://www.google.com/about/careers/applications/jobs/results/109640316989907654-data-sales-specialist/", "duty": "Explain data architectures to buyers and align with colleagues and partners on joint data and AI sales.", "ai": "Sell and demonstrate AI capabilities", "tools": "BigQuery, Spark, Spanner, AlloyDB (products in examples)", "phase": "Coordinate", "facet": "Collective & Distributed"},
+    {"unit": "Google infrastructure", "title": "Data Center Technician Intern, 2027", "source": "https://www.google.com/about/careers/applications/jobs/results/87678293779587782-data-center-technician-intern-2027?jid=198345001&page=42", "duty": "Help repair and cable data center equipment, and maintain infrastructure.", "ai": "Not stated in selected duty", "tools": "Linux (named in a separate server troubleshooting duty)", "phase": "Sustain", "facet": "Embodied & Sensorimotor"},
+    {"unit": "YouTube", "title": "Policy Enforcement Manager, Trust and Safety, YouTube", "source": "https://www.google.com/about/careers/applications/jobs/results/127137844102603462-policy-enforcement-manager-trust-and-safety-youtube/", "duty": "Oversee content-policy enforcement quality and calibrate decisions with vendor teams.", "ai": "Not stated in selected duty", "tools": "SQL, spreadsheets (preferred qualifications)", "phase": "Check", "facet": "Metacognitive & Supervisory"}
+  ]
+}

@@ -2,7 +2,15 @@
 
 [Open the interactive prototype file](index.html). On GitHub, choose **Download raw file**, then open the downloaded `index.html` in a browser. It runs offline and has no dependencies. This preview is not deployed to the Jobs Map.
 
-## What job boards show
+## One-company walkthrough: Google / Alphabet
+
+**Google / Alphabet is selected when the interactive preview opens.** Start with four selected Google Careers examples of advertised activities, AI relationships, named technologies, work phases and candidate facets. Scroll down for Alphabet’s actual operations, spending, cash flow and financing. The jobs evidence covers selected Google Careers listings; the SEC statements cover the consolidated parent. The figures do not attach costs to individual teams or jobs.
+
+![Four Google Careers examples by AI relationship, phase and candidate facet](google-advertised-work.svg)
+
+**What it shows:** DeepMind advertises evaluating Gemini and Google Cloud advertises selling and demonstrating AI capabilities. The data-center and YouTube examples highlight maintenance and policy oversight. These are examples, not a measurement of company-wide prevalence or changes in hiring. [Posting sources and annotated examples](google-careers-examples.json).
+
+## What the comparison job boards show
 
 ![Form Energy's observed November 11 phase profile, based on 204 classifiable ads](form-energy-overview.svg)
 
@@ -37,13 +45,13 @@ The proposed release rule is two comparable weekly windows for a change, four co
 
 ## What the company does and where money goes
 
-Choose **Cloudflare** for an end-to-end example: AI activity evidence, tools and work phases first, then business activities and SEC-reported financials. Its 10-Q identifies one reportable operating segment, so the preview does not carve reported revenue into invented product totals. The signed revenue bridge shows an operating loss. The cash bridge separately reconciles operating cash to issuer-defined free cash flow.
+Choose **Cloudflare** for a comparison: AI activity evidence, tools and work phases first, then business activities and SEC-reported financials. Its 10-Q identifies one reportable operating segment, so the preview does not carve reported revenue into invented product totals. The signed revenue bridge shows an operating loss. The cash bridge separately reconciles operating cash to issuer-defined free cash flow.
 
 ![Cloudflare’s Q3 2026 revenue and expense bridge](cloudflare-revenue.svg)
 
 **What it shows:** Cloudflare’s costs and expenses exceeded revenue, leaving a $67.926 million operating loss.
 
-Choose **Alphabet (filing example)** to see reported business segments, a revenue Sankey, a profit-to-cash waterfall, and an eight-quarter stacked area chart of the spending mix. A separate chart compares reported R&D expense with cash capital purchases. Alphabet has no annotated job-board snapshot in this pilot. Form Energy and HubSpot retain their job-board profiles, with the filing layer explicitly unavailable in this prototype.
+Choose **Google / Alphabet** to see reported business segments, a revenue Sankey, a profit-to-cash waterfall, and an eight-quarter stacked area chart of the spending mix. A separate chart compares reported R&D expense with cash capital purchases. The Google examples are not included in the three-employer quantitative pilot. Form Energy and HubSpot retain their job-board profiles, with the filing layer explicitly unavailable in this prototype.
 
 ![Alphabet’s Q3 2026 revenue Sankey](alphabet-revenue.svg)
 

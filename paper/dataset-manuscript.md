@@ -1,6 +1,6 @@
 # AI Jobs Map: A Searchable Map of Employers Annotated from Job Listings and Public Records
 
-*Version 0.5 · November 29, 2026 · Rough draft for author review. This revision adds a filing-backed resource allocation comparison. It does not announce a joined dataset release or report completed human validation.*
+*Version 0.6 · November 29, 2026 · Rough draft for author review. This revision adds a unified Google / Alphabet profile with job-ad examples and filing-backed financial figures. It does not announce a joined dataset release or report completed human validation.*
 
 ## Abstract
 
@@ -140,33 +140,41 @@ The [September 30, 2026 Form 10-Q](https://www.sec.gov/Archives/edgar/data/14773
 
 **Figure 8.** Same-quarter year-over-year comparison, not a continuous quarterly trend. Cash purchases increased from $84.641 million to $121.809 million while reported R&D expense increased from $120.956 million to $168.204 million.
 
-### 7.2 Alphabet: a worked filing example
+### 7.2 Google / Alphabet: one company profile
 
-Alphabet illustrates a richer reporting structure. Google Services, Google Cloud and Other Bets have separately reported results. Alphabet-level activities include some shared AI research and infrastructure use, but the reported $7.655 billion operating loss for those activities is not a companywide AI spending figure. The [Form 10-Q](https://www.sec.gov/Archives/edgar/data/1652044/000165204426000084/goog-20260930.htm) and [quarter-only earnings tables](https://www.sec.gov/Archives/edgar/data/1652044/000165204426000080/googexhibit991q32026.htm) supply the figures. The pilot does not have an annotated Alphabet job-board snapshot.
+The [interactive profile](../docs/company-work-shape/preview/README.md#one-company-walkthrough-google--alphabet) starts with four examples selected to illustrate differences in advertised work: evaluating Gemini at DeepMind, demonstrating AI-related data architectures in Google Cloud sales, maintaining data-center equipment, and assessing policy enforcement quality at YouTube. It distinguishes a model being evaluated from a product being sold, and separates named technology in a duty from tools mentioned in qualifications. The [posting links and coding notes](../docs/company-work-shape/preview/google-careers-examples.json) preserve provenance. The phase and facet labels are illustrative. This purposefully selected set cannot estimate posting prevalence, internal tool use, or trends and is not included in the three-board quantitative pilot.
 
-![Figure 9. Alphabet consolidated revenue sources, expenses and operating income, Q3 2026](../docs/company-work-shape/preview/alphabet-revenue.svg)
+![Figure 9. Four Google Careers examples by AI relationship, work phase and candidate facet](../docs/company-work-shape/preview/google-advertised-work.svg)
 
-**Figure 9.** Alphabet reported $127.577 billion in revenue, $51.419 billion in cost of revenues (the largest expense line), and $40.576 billion in operating profit. Both sides reconcile to the same revenue total. The middle pools revenue so the visual does not imply that any one revenue source paid for a particular expense. The Sankey uses accrual accounts, not cash outflows.
+**Figure 9.** The DeepMind posting describes evaluating Gemini; the Google Cloud sales posting asks for demonstrating AI capabilities. The data-center and YouTube duties illustrate maintenance and policy oversight without explicit AI use in the selected duties. These are examples, not estimates for Google or Alphabet.
 
-![Figure 10. Alphabet net income to operating cash and issuer-defined free cash flow, Q3 2026](../docs/company-work-shape/preview/alphabet-cash.svg)
+The financial view then uses Alphabet Inc.’s consolidated statements. It shows what the parent reports about activities and spending, not what any listed job or team cost. The recruiting and fiscal time windows differ.
 
-**Figure 10.** $26.468 billion of consolidated net income reconciles to $42.290 billion of operating cash. Deducting $51.355 billion of cash property and equipment purchases gives negative $9.065 billion of issuer-defined free cash flow. This measure does not include financing flows such as dividends, borrowing, debt repayment or repurchases.
+Alphabet illustrates a richer reporting structure. Google Services, Google Cloud and Other Bets have separately reported results. Alphabet-level activities include some shared AI research and infrastructure use, but the reported $7.655 billion operating loss for those activities is not a companywide AI spending figure. The [Form 10-Q](https://www.sec.gov/Archives/edgar/data/1652044/000165204426000084/goog-20260930.htm) and [quarter-only earnings tables](https://www.sec.gov/Archives/edgar/data/1652044/000165204426000080/googexhibit991q32026.htm) supply the figures.
 
-![Figure 11. Alphabet reported R&D expense and property and equipment cash purchases, Q4 2025 through Q3 2026](../docs/company-work-shape/preview/alphabet-investment.svg)
+![Figure 10. Alphabet consolidated revenue sources, expenses and operating income, Q3 2026](../docs/company-work-shape/preview/alphabet-revenue.svg)
 
-**Figure 11.** Between Q4 2025 and Q3 2026, cash purchases of property and equipment rose from $27.851 billion to $51.355 billion. Reported R&D expense rose from $18.572 billion to $20.640 billion. The two measures are shown in separate panels on a common scale. Neither series identifies total AI investment, and the two series are not added. The [preview](../docs/company-work-shape/preview/README.md) links each quarterly source and provides exact-value tables. A missing filing profile is unavailable, not an estimate of zero spending.
+**Figure 10.** Alphabet reported $127.577 billion in revenue, $51.419 billion in cost of revenues (the largest expense line), and $40.576 billion in operating profit. Both sides reconcile to the same revenue total. The middle pools revenue so the visual does not imply that any one revenue source paid for a particular expense. The Sankey uses accrual accounts, not cash outflows.
 
-![Figure 12. Alphabet’s expenses and operating profit as shares of revenue, eight consecutive quarters from Q4 2024 to Q3 2026](../docs/company-work-shape/preview/alphabet-expense-mix.svg)
+![Figure 11. Alphabet net income to operating cash and issuer-defined free cash flow, Q3 2026](../docs/company-work-shape/preview/alphabet-cash.svg)
 
-**Figure 12.** R&D rose from 13.6% to 16.2% of revenue between the first and last quarters, while operating margin ended near where it started (32.1% to 31.8%). Each quarter stacks the four reported expense categories and the remaining operating profit to 100% of revenue. It does not include cash capital purchases. The quarter-only comparative figures come from the [Q4 2025](https://www.sec.gov/Archives/edgar/data/1652044/000165204426000012/googexhibit991q42025.htm), [Q1 2026](https://www.sec.gov/Archives/edgar/data/1652044/000165204426000043/googexhibit991q12026.htm), [Q2 2026](https://www.sec.gov/Archives/edgar/data/1652044/000165204426000066/googexhibit991q22026.htm), and [Q3 2026](https://www.sec.gov/Archives/edgar/data/1652044/000165204426000080/googexhibit991q32026.htm) SEC-filed earnings exhibits.
+**Figure 11.** $26.468 billion of consolidated net income reconciles to $42.290 billion of operating cash. Deducting $51.355 billion of cash property and equipment purchases gives negative $9.065 billion of issuer-defined free cash flow. This measure does not include financing flows such as dividends, borrowing, debt repayment or repurchases.
+
+![Figure 12. Alphabet reported R&D expense and property and equipment cash purchases, Q4 2025 through Q3 2026](../docs/company-work-shape/preview/alphabet-investment.svg)
+
+**Figure 12.** Between Q4 2025 and Q3 2026, cash purchases of property and equipment rose from $27.851 billion to $51.355 billion. Reported R&D expense rose from $18.572 billion to $20.640 billion. The two measures are shown in separate panels on a common scale. Neither series identifies total AI investment, and the two series are not added. The [preview](../docs/company-work-shape/preview/README.md) links each quarterly source and provides exact-value tables. A missing filing profile is unavailable, not an estimate of zero spending.
+
+![Figure 13. Alphabet’s expenses and operating profit as shares of revenue, eight consecutive quarters from Q4 2024 to Q3 2026](../docs/company-work-shape/preview/alphabet-expense-mix.svg)
+
+**Figure 13.** R&D rose from 13.6% to 16.2% of revenue between the first and last quarters, while operating margin ended near where it started (32.1% to 31.8%). Each quarter stacks the four reported expense categories and the remaining operating profit to 100% of revenue. It does not include cash capital purchases. The quarter-only comparative figures come from the [Q4 2025](https://www.sec.gov/Archives/edgar/data/1652044/000165204426000012/googexhibit991q42025.htm), [Q1 2026](https://www.sec.gov/Archives/edgar/data/1652044/000165204426000043/googexhibit991q12026.htm), [Q2 2026](https://www.sec.gov/Archives/edgar/data/1652044/000165204426000066/googexhibit991q22026.htm), and [Q3 2026](https://www.sec.gov/Archives/edgar/data/1652044/000165204426000080/googexhibit991q32026.htm) SEC-filed earnings exhibits.
 
 ### 7.3 Resource allocation by reported line item
 
 Figure 13 translates the proposed categories into what Alphabet actually reports. Cost of revenues is a delivery-cost proxy, not pure production cost; sales and marketing includes more than advertising; general and administrative expense is not an exact overhead measure; and R&D is broader than product development. Property and equipment purchases are a cash investment measure and cannot be assigned entirely to AI capacity. The acquisitions line is net of cash acquired and includes intangible asset purchases. Dividends and repurchases are shown separately. The chart uses quarter-only figures from the [earnings exhibit](https://www.sec.gov/Archives/edgar/data/1652044/000165204426000080/googexhibit991q32026.htm) and rounded stock-based compensation expense from Note 13 of the [Form 10-Q](https://www.sec.gov/Archives/edgar/data/1652044/000165204426000084/goog-20260930.htm). Stock-based compensation is not total payroll or an extra expense to add to the expense panel; the headcount is a point-in-time measure and is not reported here by function.
 
-![Figure 13. Alphabet’s reported expense categories, cash uses and separate workforce measures, September quarters 2025 and 2026](../docs/company-work-shape/preview/alphabet-allocation.svg)
+![Figure 14. Alphabet’s reported expense categories, cash uses and separate workforce measures, September quarters 2025 and 2026](../docs/company-work-shape/preview/alphabet-allocation.svg)
 
-**Figure 13.** Property and equipment purchases rose from $23.953 billion to $51.355 billion year over year, while quarterly cash buybacks fell from $11.504 billion to zero. This comparison does not show that one use funded the other. In the same periods, reported stock-based compensation expense rose from $6.4 billion to $8.7 billion and quarter-end headcount rose from 190,167 to 204,757. Those two measures do not establish total labor cost or where employees worked.
+**Figure 14.** Property and equipment purchases rose from $23.953 billion to $51.355 billion year over year, while quarterly cash buybacks fell from $11.504 billion to zero. This comparison does not show that one use funded the other. In the same periods, reported stock-based compensation expense rose from $6.4 billion to $8.7 billion and quarter-end headcount rose from 190,167 to 204,757. Those two measures do not establish total labor cost or where employees worked.
 
 ## 8. Release, limitations and next step
 
