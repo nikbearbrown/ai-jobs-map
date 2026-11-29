@@ -198,6 +198,47 @@ def mix_chart(d):
     return svg(title, "Eight consecutive quarters of accrual expenses and operating margin as shares of revenue. Exact values follow the figure.",960,458,a)
 
 
+def allocation_chart(d):
+    """One visual, separate accounting bases; cash outflows shown as magnitudes."""
+    c=d["allocation_comparison"]
+    title="Where Alphabet allocates money"
+    a=header(d,title)
+    left, length, scale = 315, 575, 60000
+    amber = PALETTE["expense"]
+    a += [label(24,108,"A  /  Reported expenses · Q3 2026 (accrual)",17,'font-weight="700"')]
+    for i,(name,v) in enumerate(d["expenses"]):
+        yy=130+39*i
+        ww=v/scale*length
+        a += [label(24,yy+14,name,14),
+              f'<rect x="{left}" y="{yy}" width="{ww:.2f}" height="18" rx="3" fill="{amber}"/>',
+              label(left+ww+9,yy+14,money(d,v),14)]
+    a += [label(24,305,"B  /  Selected cash outflows · quarterly comparison",17,'font-weight="700"'),
+          label(24,331,"Outlined: Q3 2025  /  Solid: Q3 2026  /  Same dollar scale as A",13)]
+    for i,(name,earlier,later) in enumerate(c["cash_outflows"]):
+        yy=349+52*i
+        a.append(label(24,yy+22,name,14))
+        for j,v in enumerate((earlier,later)):
+            y=yy+20*j
+            ww=v/scale*length
+            color=PALETTE["capital_purchase"]
+            if v:
+                a.append(f'<rect x="{left}" y="{y}" width="{ww:.2f}" height="13" rx="2" '
+                         f'fill="{color if j else "none"}" stroke="{color}"/>')
+            else:
+                a.append(f'<circle cx="{left}" cy="{y+6}" r="3" fill="{color}"/>')
+            a.append(label(left+ww+9,y+11,money(d,v),13))
+    a += [label(24,584,"C  /  People measures · not additive to A or B",17,'font-weight="700"'),
+          label(24,614,"Stock-based compensation expense (rounded)",14),
+          label(24,642,"Quarter-end employee count",14),
+          label(470,590,"Q3 2025",13,'font-weight="700"'),
+          label(700,590,"Q3 2026",13,'font-weight="700"')]
+    for i,(sbc,employees) in enumerate(zip(c["sbc_note_rounded_usd_billions"],c["quarter_end_employees"])):
+        x=470+230*i
+        a += [label(x,614,f"${sbc:.1f}B",14),label(x,642,f"{employees:,} people",14)]
+    a.append(label(24,677,"Stock compensation is part of expense reporting, not total payroll. Headcount is not a dollar measure.",13))
+    return svg(title,"Accrual expenses; selected cash uses; and separate workforce measures from Alphabet's SEC disclosures.",960,700,a)
+
+
 def figures(key, d):
     validate(d)
     first = sankey(d) if "revenue_sources" in d else bridge(
@@ -213,4 +254,6 @@ def figures(key, d):
     assets = dict(zip((f"{key}-{k}.svg" for k in ("revenue","cash","investment")), (first,cash,trend(d))))
     if "expense_mix" in d:
         assets[f"{key}-expense-mix.svg"] = mix_chart(d)
+    if "allocation_comparison" in d:
+        assets[f"{key}-allocation.svg"] = allocation_chart(d)
     return assets

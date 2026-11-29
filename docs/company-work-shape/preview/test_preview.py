@@ -94,7 +94,7 @@ class PreviewTests(unittest.TestCase):
         self.assertNotIn('stroke-width="3"', missing)
         paper = HERE.parents[2] / 'paper/dataset-manuscript.md'
         refs = re.findall(r'!\[Figure (\d+)\. [^\]]+\]\(([^)]+)\)', paper.read_text())
-        self.assertEqual([n for n,_ in refs], [str(i) for i in range(1,13)])
+        self.assertEqual([n for n,_ in refs], [str(i) for i in range(1,14)])
         for _, ref in refs:
             self.assertTrue(ElementTree.parse(paper.parent/ref).getroot().tag.endswith('svg'))
         for n,_ in refs:
@@ -149,6 +149,16 @@ class PreviewTests(unittest.TestCase):
         chart = ElementTree.parse(HERE/'alphabet-expense-mix.svg')
         self.assertEqual(chart.find(".//*[@data-series='Operating profit']").get("fill"),
                          PALETTE["positive"])
+
+    def test_resource_allocation_labels_and_zero(self):
+        filing = json.loads((HERE/'financials.json').read_text())['alphabet']
+        c = filing['allocation_comparison']
+        cash = {name:(earlier,later) for name,earlier,later in c['cash_outflows']}
+        self.assertEqual(cash['Stock repurchases'], (11504,0))
+        self.assertEqual(cash['Property and equipment purchases'][1], -filing['cash_purchases'][0][1])
+        svg = (HERE/'alphabet-allocation.svg').read_text()
+        for text in ("$0.000","$51.355","204,757 people","not total payroll"):
+            self.assertIn(text,svg)
 
     def test_generated_assets(self):
         body = (HERE/'index.html').read_text()

@@ -417,6 +417,22 @@ def finance_panel(key, d, charts):
                             "expense-mix", table(["Quarter",*MIX_LABELS],
                              [(q,*[f"{share:.1f}%" for share in shares]) for q,shares,_ in mix]) + f"<p>Quarter sources: {links}</p>"))
         summaries["expense-mix"] = mix_takeaway(d)
+    if "allocation_comparison" in d:
+        c = d["allocation_comparison"]
+        rows = [(row[0], f(row[1]), f(row[2])) for row in c["cash_outflows"]]
+        people = [
+            ("Stock-based compensation expense, rounded", *[f"${v:.1f}B" for v in c["sbc_note_rounded_usd_billions"]]),
+            ("Quarter-end employee count", *[f"{v:,}" for v in c["quarter_end_employees"]]),
+        ]
+        sections.append(("Where Alphabet allocates money",
+            "Cost of revenues, sales and marketing, general and administrative, and R&D are reported expense categories, not precise measures of production, advertising, overhead, or product development. Cash uses are a separate view. The acquisition line also includes intangible purchases. This filing does not provide total payroll or headcount by function.",
+            "allocation", table(["Operating expense (accrual)","Q3 2026"],[(name,f(v)) for name,v in d["expenses"]]) +
+            table(["Selected cash outflow", *c["periods"]], rows) +
+            table(["Workforce measure", *c["periods"]], people)))
+        summaries["allocation"] = (
+            f"Capital purchases rose from {display(c['cash_outflows'][0][1])} to {display(c['cash_outflows'][0][2])} "
+            f"year over year, while cash buybacks fell from {display(c['cash_outflows'][3][1])} to zero. "
+            "These are reported cash flows, not evidence that one funded the other.")
     panels = []
     for title, note, stem, data in sections:
         chart = charts[f"{key}-{stem}.svg"]

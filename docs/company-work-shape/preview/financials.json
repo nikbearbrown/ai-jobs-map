@@ -24,6 +24,17 @@
     "cash_purchases": [["Property and equipment", -51355]],
     "free_cash_flow": -9065,
     "cash_uses": [["Property and equipment", "Investing", -51355], ["Acquisitions and intangible purchases, net", "Investing", -406], ["Dividends paid", "Financing", -2936], ["Share repurchases", "Financing", 0], ["Debt repayments", "Financing", -3626]],
+    "allocation_comparison": {
+      "periods": ["Q3 2025", "Q3 2026"],
+      "cash_outflows": [
+        ["Property and equipment purchases", 23953, 51355],
+        ["Acquisitions and intangibles, net", 1072, 406],
+        ["Dividends paid", 2537, 2936],
+        ["Stock repurchases", 11504, 0]
+      ],
+      "sbc_note_rounded_usd_billions": [6.4, 8.7],
+      "quarter_end_employees": [190167, 204757]
+    },
     "expense_mix": [
       ["Q4 2024", 96469, 40613, 13116, 7363, 4405, 30972, "https://www.sec.gov/Archives/edgar/data/1652044/000165204426000012/googexhibit991q42025.htm"],
       ["Q1 2025", 90234, 36361, 13556, 6172, 3539, 30606, "https://www.sec.gov/Archives/edgar/data/1652044/000165204426000043/googexhibit991q12026.htm"],

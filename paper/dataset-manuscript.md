@@ -1,6 +1,6 @@
 # AI Jobs Map: A Searchable Map of Employers Annotated from Job Listings and Public Records
 
-*Version 0.4 · November 29, 2026 · Rough draft for author review. This revision adds an eight-quarter spending-mix figure and a plain-language takeaway for every graph. It does not announce a joined dataset release or report completed human validation.*
+*Version 0.5 · November 29, 2026 · Rough draft for author review. This revision adds a filing-backed resource allocation comparison. It does not announce a joined dataset release or report completed human validation.*
 
 ## Abstract
 
@@ -159,6 +159,14 @@ Alphabet illustrates a richer reporting structure. Google Services, Google Cloud
 ![Figure 12. Alphabet’s expenses and operating profit as shares of revenue, eight consecutive quarters from Q4 2024 to Q3 2026](../docs/company-work-shape/preview/alphabet-expense-mix.svg)
 
 **Figure 12.** R&D rose from 13.6% to 16.2% of revenue between the first and last quarters, while operating margin ended near where it started (32.1% to 31.8%). Each quarter stacks the four reported expense categories and the remaining operating profit to 100% of revenue. It does not include cash capital purchases. The quarter-only comparative figures come from the [Q4 2025](https://www.sec.gov/Archives/edgar/data/1652044/000165204426000012/googexhibit991q42025.htm), [Q1 2026](https://www.sec.gov/Archives/edgar/data/1652044/000165204426000043/googexhibit991q12026.htm), [Q2 2026](https://www.sec.gov/Archives/edgar/data/1652044/000165204426000066/googexhibit991q22026.htm), and [Q3 2026](https://www.sec.gov/Archives/edgar/data/1652044/000165204426000080/googexhibit991q32026.htm) SEC-filed earnings exhibits.
+
+### 7.3 Resource allocation by reported line item
+
+Figure 13 translates the proposed categories into what Alphabet actually reports. Cost of revenues is a delivery-cost proxy, not pure production cost; sales and marketing includes more than advertising; general and administrative expense is not an exact overhead measure; and R&D is broader than product development. Property and equipment purchases are a cash investment measure and cannot be assigned entirely to AI capacity. The acquisitions line is net of cash acquired and includes intangible asset purchases. Dividends and repurchases are shown separately. The chart uses quarter-only figures from the [earnings exhibit](https://www.sec.gov/Archives/edgar/data/1652044/000165204426000080/googexhibit991q32026.htm) and rounded stock-based compensation expense from Note 13 of the [Form 10-Q](https://www.sec.gov/Archives/edgar/data/1652044/000165204426000084/goog-20260930.htm). Stock-based compensation is not total payroll or an extra expense to add to the expense panel; the headcount is a point-in-time measure and is not reported here by function.
+
+![Figure 13. Alphabet’s reported expense categories, cash uses and separate workforce measures, September quarters 2025 and 2026](../docs/company-work-shape/preview/alphabet-allocation.svg)
+
+**Figure 13.** Property and equipment purchases rose from $23.953 billion to $51.355 billion year over year, while quarterly cash buybacks fell from $11.504 billion to zero. This comparison does not show that one use funded the other. In the same periods, reported stock-based compensation expense rose from $6.4 billion to $8.7 billion and quarter-end headcount rose from 190,167 to 204,757. Those two measures do not establish total labor cost or where employees worked.
 
 ## 8. Release, limitations and next step
 
