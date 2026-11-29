@@ -108,6 +108,11 @@ class PreviewTests(unittest.TestCase):
             for filename, markup in figures(key, filing).items():
                 self.assertEqual(markup, (HERE/filename).read_text())
                 self.assertIn('<desc>', markup)
+                chart = ElementTree.fromstring(markup)
+                key = chart.find(".//*[@class='color-key']")
+                self.assertIsNotNone(key, filename)
+                self.assertGreaterEqual(sum(1 for el in key if el.tag.endswith('rect')), 2)
+                self.assertIn("Color key", ''.join(key.itertext()))
             with self.assertRaises(ValueError):
                 validate(dict(filing, free_cash_flow=filing['free_cash_flow']+1))
         cloud = body.split('data-profile="cloudflare"',1)[1].split('</article>',1)[0]
@@ -135,8 +140,8 @@ class PreviewTests(unittest.TestCase):
         self.assertEqual(PALETTE["revenue"], "#525D64")
         self.assertEqual(PALETTE["negative"], "#B1123A")
         cash = (HERE/'alphabet-cash.svg').read_text()
-        self.assertEqual(cash.count('fill="url(#adjustment-stripes)"'), 6)
-        self.assertIn("Striped gray: reconciliation adjustments", cash)
+        self.assertEqual(cash.count('fill="url(#adjustment-stripes)"'), 7)
+        self.assertIn("Cash-flow reconciliation adjustments", cash)
         self.assertNotIn("#1D4ED8", (HERE/'alphabet-revenue.svg').read_text())
 
     def test_spending_mix_and_takeaways(self):

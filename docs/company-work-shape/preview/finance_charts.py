@@ -52,6 +52,32 @@ def header(d, title):
             label(24, 61, f'{d["name"]}  /  {d["period"]}  /  {d["unit"]}', 13)]
 
 
+ADJUSTMENT_PATTERN = ('<defs><pattern id="adjustment-stripes" width="6" height="6" '
+                      'patternUnits="userSpaceOnUse" patternTransform="rotate(45)">'
+                      '<path d="M0,0 V6" stroke="#ffffff" stroke-opacity=".55" stroke-width="2"/>'
+                      '</pattern></defs>')
+
+
+def color_key(parts, top, entries):
+    """Add in-figure swatches; return the baseline of the final key row."""
+    parts += ['<g class="color-key" aria-label="Color key">',
+              f'<path d="M24,{top} H936" stroke="#cadbd1"/>',
+              label(24, top+22, "Color key", 14, 'font-weight="700"')]
+    for i,(name,color,style) in enumerate(entries):
+        x, y = 24+310*(i%3), top+48+24*(i//3)
+        rect = f'<rect x="{x}" y="{y-12}" width="17" height="14" rx="2"'
+        parts.append(f'{rect} fill="{color if style != "outline" else "none"}" stroke="{color}"/>')
+        if style == "striped":
+            parts.append(f'{rect} fill="url(#adjustment-stripes)"/>')
+        parts.append(label(x+25,y,name,14))
+    parts.append('</g>')
+    return top+48+24*((len(entries)-1)//3)
+
+
+def solid(name, role):
+    return name, PALETTE[role], "solid"
+
+
 def sankey(d):
     title = "Where reported revenue goes"
     a = header(d, title)
@@ -79,7 +105,11 @@ def sankey(d):
     a += [f'<rect x="458" y="128" width="20" height="255" rx="4" fill="{PALETTE["revenue"]}"/>',
           label(468, 416, f'{money(d,total)} pooled revenue', 15, 'text-anchor="middle" font-weight="700"'),
           label(24, 551, "Ribbon widths represent amounts. The filing does not trace a revenue source to an expense.", 14)]
-    return svg(title, "Alphabet consolidated accrual revenue sources and cost categories, with operating income. See the source table for amounts.", 960, 575, a)
+    bottom = color_key(a, 574, [
+        solid("Revenue sources and pooled revenue", "revenue"),
+        solid("Reported expenses", "expense"),
+        ("Operating income", result_color(d["operating_result"]), "solid")])
+    return svg(title, "Alphabet consolidated accrual revenue sources and cost categories, with operating income. See the source table for amounts.", 960, bottom+20, a)
 
 
 def bridge(d, title, start, deltas, ending, *, start_is_revenue=False, checkpoint_at=None):
@@ -102,7 +132,7 @@ def bridge(d, title, start, deltas, ending, *, start_is_revenue=False, checkpoin
     space = 880/len(steps)
     a = header(d,title)
     if any(meaning == "adjustment" for _,_,_,meaning in steps):
-        a.append('<defs><pattern id="adjustment-stripes" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><path d="M0,0 V6" stroke="#ffffff" stroke-opacity=".55" stroke-width="2"/></pattern></defs>')
+        a.append(ADJUSTMENT_PATTERN)
     a.append(f'<path d="M24,{y(0):.2f} H936" stroke="#80998b" stroke-dasharray="4 3"/>')
     for i,(name,b,e,meaning) in enumerate(steps):
         x=40+(i+.5)*space
@@ -125,12 +155,26 @@ def bridge(d, title, start, deltas, ending, *, start_is_revenue=False, checkpoin
             a.append(label(x,398+j*15,line,12,'text-anchor="middle"'))
         if i+1 <len(steps):
             a.append(f'<path d="M{x+space*.28:.2f},{y(e):.2f} H{x+space*.72:.2f}" stroke="#80998b"/>')
-    key = ("Striped gray: reconciliation adjustments. Terracotta: purchases. Green / crimson: positive / negative results."
-           if any(meaning == "adjustment" for _,_,_,meaning in steps) else
-           "Steel gray: revenue. Terracotta: expenses. Crimson: loss." if start_is_revenue else
-           "Terracotta: cash purchases. Green / crimson: positive / negative cash results.")
-    a.append(label(24,458,key,13))
-    return svg(title, "Signed bridge with a zero baseline. Labels and signs identify totals and changes; the figure table gives all values.", width, 477, a)
+    roles = {meaning for _,_,_,meaning in steps}
+    key = []
+    if "revenue" in roles:
+        key.append(solid("Revenue", "revenue"))
+    if "expense" in roles:
+        key.append(solid("Reported expenses", "expense"))
+    if "adjustment" in roles:
+        key.append(("Cash-flow reconciliation adjustments", PALETTE["adjustment"], "striped"))
+    if "capital_purchase" in roles:
+        key.append(solid("Capital purchases / software", "capital_purchase"))
+    totals = [value for _,_,value,meaning in steps if meaning == "result"]
+    for kind, used, name in (
+        ("positive", any(v>0 for v in totals), "Positive result"),
+        ("negative", any(v<0 for v in totals), "Loss" if start_is_revenue else "Negative cash result"),
+        ("adjustment", any(v==0 for v in totals), "Zero result"),
+    ):
+        if used:
+            key.append(solid(name,kind))
+    bottom = color_key(a, max(440, 416+15*(max(len(step[0].split()) for step in steps)-3)), key)
+    return svg(title, "Signed bridge with a zero baseline. Labels and signs identify totals and changes; the figure table gives all values.", width, bottom+22, a)
 
 
 def trend(d):
@@ -149,7 +193,10 @@ def trend(d):
                   label(x,296-height,money(d,row[col],2),14,'text-anchor="middle"'),
                   label(x,330,row[0],13,'text-anchor="middle"')]
     a.append(label(24,370,"Shared zero-based scale. The two measures are not added or treated as AI spending.",14))
-    return svg(title, "Two aligned panels of reported expense and cash outflows; exact values are in the accompanying table.",960,392,a)
+    bottom = color_key(a,390,[
+        solid("R&D expense","expense"),
+        solid("Property and equipment cash purchases","capital_purchase")])
+    return svg(title, "Two aligned panels of reported expense and cash outflows; exact values are in the accompanying table.",960,bottom+20,a)
 
 
 MIX_LABELS = ("Cost of revenues", "Research & development", "Sales & marketing",
@@ -199,12 +246,9 @@ def mix_chart(d):
         a.append(label(68,y(tick)+4,f"{tick}%",13,'text-anchor="end"'))
     for x,(quarter,_,_) in zip(xs,rows):
         a.append(label(x,340,quarter,13,'text-anchor="middle"'))
-    for i,(name,color) in enumerate(zip(MIX_LABELS,MIX_COLORS)):
-        x, yy = 36+(i%3)*300, 375+(i//3)*25
-        a += [f'<rect x="{x}" y="{yy-12}" width="16" height="13" fill="{color}" stroke="#74624d" stroke-width=".4"/>',
-              label(x+24,yy,name,14)]
-    a.append(label(24,436,mix_takeaway(d),14))
-    return svg(title, "Eight consecutive quarters of accrual expenses and operating margin as shares of revenue. Exact values follow the figure.",960,458,a)
+    bottom = color_key(a,360,[(name,color,"solid") for name,color in zip(MIX_LABELS,MIX_COLORS)])
+    a.append(label(24,bottom+29,mix_takeaway(d),14))
+    return svg(title, "Eight consecutive quarters of accrual expenses and operating margin as shares of revenue. Exact values follow the figure.",960,bottom+51,a)
 
 
 def allocation_chart(d):
@@ -245,7 +289,11 @@ def allocation_chart(d):
         x=470+230*i
         a += [label(x,614,f"${sbc:.1f}B",14),label(x,642,f"{employees:,} people",14)]
     a.append(label(24,677,"Stock compensation is part of expense reporting, not total payroll. Headcount is not a dollar measure.",13))
-    return svg(title,"Accrual expenses; selected cash uses; and separate workforce measures from Alphabet's SEC disclosures.",960,700,a)
+    bottom = color_key(a,699,[
+        solid("Q3 2026 reported expenses","expense"),
+        ("Q3 2025 cash outflows",PALETTE["capital_purchase"],"outline"),
+        solid("Q3 2026 cash outflows","capital_purchase")])
+    return svg(title,"Accrual expenses; selected cash uses; and separate workforce measures from Alphabet's SEC disclosures.",960,bottom+20,a)
 
 
 def figures(key, d):
