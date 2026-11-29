@@ -10,6 +10,8 @@ Choose **Form Energy**, **HubSpot**, or **Cloudflare**. Each profile shows obser
 
 ## What has already changed: the number of ads on each board
 
+![Observed open posting counts from the three employer boards, November 7 to 28](observed-board-counts.svg)
+
 | Weekly snapshot | Form Energy | HubSpot | Cloudflare |
 | --- | ---: | ---: | ---: |
 | [November 7](https://github.com/nikbearbrown/ai-jobs/blob/bf8b496e8334906429126be83e0e8e5c98af690c/data/jobs/2026-11-07/boards.json) | 205 | 122 | 464 |

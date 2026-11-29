@@ -1,10 +1,11 @@
 import json
+import re
 import unittest
 from datetime import date, timedelta
 from pathlib import Path
 from xml.etree import ElementTree
 
-from build_preview import (HERE, PHASES, board_series, example_weeks, phase_state, profile,
+from build_preview import (HERE, PHASES, board_chart, board_series, example_weeks, phase_state, profile,
                            release_state, reported_departments, trend_points, trends)
 
 
@@ -78,6 +79,22 @@ class PreviewTests(unittest.TestCase):
         boards['hubspot']['read_ok'] = False
         boards['cloudflare']['board'] = 'other'
         self.assertEqual(board_series(receipts, cohort)[0][2], [0, None, None])
+
+    def test_observed_graph_and_paper_embeddings(self):
+        cohort = {o['organization_id']: o for o in self.sources}
+        receipts = json.loads((HERE/'board-receipts.json').read_text())
+        chart = board_chart(receipts, cohort)
+        self.assertEqual(chart, (HERE/'observed-board-counts.svg').read_text())
+        self.assertEqual(chart.count('<circle'), 12)
+        self.assertIn('Cloudflare · 532', chart)
+        missing = board_chart([receipts[0], receipts[2]], cohort)
+        self.assertEqual(missing.count('<circle'), 6)
+        self.assertNotIn('stroke-width="3"', missing)
+        paper = HERE.parents[2] / 'paper/dataset-manuscript.md'
+        refs = re.findall(r'!\[Figure (\d+)\. [^\]]+\]\(([^)]+)\)', paper.read_text())
+        self.assertEqual([n for n,_ in refs], ['1','2','3','4','5'])
+        for _, ref in refs:
+            self.assertTrue(ElementTree.parse(paper.parent/ref).getroot().tag.endswith('svg'))
 
     def test_generated_assets(self):
         body = (HERE/'index.html').read_text()

@@ -1,6 +1,7 @@
 """Render a local, standalone company profile from public aggregates only."""
 
 import json
+from base64 import b64encode
 from datetime import date, timedelta
 from html import escape as h
 from pathlib import Path
@@ -8,6 +9,10 @@ from xml.sax.saxutils import escape as xml
 
 HERE = Path(__file__).resolve().parent
 PHASES = ("Understand", "Plan", "Produce", "Check", "Sustain", "Coordinate")
+
+
+def encode_svg(value):
+    return b64encode(value.encode()).decode()
 
 
 def table(headers, rows):
@@ -222,6 +227,54 @@ def board_series(receipts, cohort):
     return out
 
 
+def board_chart(receipts, cohort):
+    """Publication figure: shared zero baseline, with no lines across gaps."""
+    series = board_series(receipts, cohort)
+    if not series:
+        raise ValueError("The figure requires dated board receipts")
+    peak = max((n for _, _, row in series for n in row if n is not None), default=0)
+    top = max(100, ((peak + 99) // 100) * 100)
+    y = lambda n: 327 - 220*n/top
+    x = lambda i: 87 + 470*i/max(1, len(series)-1)
+    parts = ['<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 805 398" role="img" aria-labelledby="title desc">',
+             '<title id="title">Open postings returned by three employer job boards</title>',
+             '<desc id="desc">Weekly board counts on a shared zero-based scale. Each employer is labeled at its final observed point. Exact counts appear in the accompanying table.</desc>',
+             '<rect width="805" height="398" rx="16" fill="#f4f8f3"/>',
+             '<g font-family="system-ui,sans-serif" fill="#162b22">',
+             '<text x="27" y="42" font-size="24" font-weight="700">Open postings returned by each job board</text>',
+             '<text x="27" y="70" font-size="15">Observed collector counts · four Saturday snapshots · November 2026</text>',
+             '<text x="44" y="217" font-size="13" text-anchor="middle" transform="rotate(-90 44 217)">Postings</text>']
+    step = 100 * max(1, (top + 599) // 600)
+    for n in sorted(set(range(0, top + 1, step)) | {top}):
+        yy = y(n)
+        parts.append(f'<line x1="87" y1="{yy:.1f}" x2="557" y2="{yy:.1f}" stroke="#cadbd1"/>')
+        parts.append(f'<text x="76" y="{yy+5:.1f}" text-anchor="end" font-size="13">{n}</text>')
+    for i, (day, _, _) in enumerate(series):
+        label = date.fromisoformat(day).strftime('%b %d').replace(' 0',' ')
+        parts.append(f'<text x="{x(i):.1f}" y="352" text-anchor="middle" font-size="14">{label}</text>')
+    colors = ('#176044', '#803bbb', '#134785')
+    for j, org in enumerate(cohort.values()):
+        prev = None
+        final = None
+        for i, (_, _, values) in enumerate(series):
+            n = values[j]
+            if n is None:
+                prev = None
+                continue
+            xx, yy = x(i), y(n)
+            color = colors[j % len(colors)]
+            if prev is not None:
+                px, py = prev
+                parts.append(f'<line x1="{px:.1f}" y1="{py:.1f}" x2="{xx:.1f}" y2="{yy:.1f}" stroke="{color}" stroke-width="3"/>')
+            parts.append(f'<circle cx="{xx:.1f}" cy="{yy:.1f}" r="4.5" fill="{color}"/>')
+            prev, final = (xx, yy), (xx, yy, n)
+        if final is not None:
+            xx, yy, n = final
+            parts.append(f'<text x="{xx+14:.1f}" y="{yy+5:.1f}" fill="{colors[j % len(colors)]}" font-size="15" font-weight="700">{xml(org["name"])} · {n}</text>')
+    parts.append('<text x="27" y="378" font-size="13">Counts describe each board’s open inventory, not new vacancies or hires.</text></g></svg>')
+    return "\n".join(parts)+"\n"
+
+
 def board_panel(receipts, cohort):
     series = board_series(receipts, cohort)
     rows = [(day, *[n if n is not None else 'No comparable read' for n in counts])
@@ -229,6 +282,7 @@ def board_panel(receipts, cohort):
     sources = ' · '.join(f'<a href="{h(url)}">{h(day)}</a>' for day,url,_ in series if url)
     return f'''<div class="board-history"><p class="eyebrow">Observed · weekly collector receipts</p>
     <h3>Postings returned by each board</h3>
+    <img class="board-chart" src="data:image/svg+xml;base64,{encode_svg(board_chart(receipts, cohort))}" alt="Four observed weeks of open posting counts. Exact values follow.">
     {table(['Snapshot', *[org['name'] for org in cohort.values()]], rows)}
     <p>These count open postings returned on the snapshot dates. They don’t show new openings, hires or changes in duties or tools.</p>
     <p class="muted">Dated board receipts: {sources}</p></div>'''
@@ -295,9 +349,9 @@ def main():
     snapshot = source['postings_snapshot'].removeprefix('open-postings-').removesuffix('.jsonl')
     template = (HERE/'template.html').read_text()
     options = ''.join(f'<option value="{h(o["id"])}">{h(o["name"])}</option>' for o in orgs)
+    receipts = json.loads((HERE/'board-receipts.json').read_text())
     fields = dict(OPTIONS=options, PROFILES=''.join(profile(o, cohort[o['id']], snapshot) for o in orgs),
-                  CHANGES=trends(orgs,snapshot,board_panel(
-                      json.loads((HERE/'board-receipts.json').read_text()), cohort)))
+                  CHANGES=trends(orgs,snapshot,board_panel(receipts, cohort)))
     for key, value in fields.items():
         template = template.replace('<!-- '+key+' -->', value)
     (HERE/'index.html').write_text(template)
@@ -312,6 +366,7 @@ def main():
                         '<g fill="#162b22" font-family="system-ui,sans-serif" font-size="14">', 1)
     demo = demo.replace('<g font-family="system-ui,sans-serif" fill="#162b22">', '</g><g font-family="system-ui,sans-serif" fill="#162b22">', 1)
     (HERE/'fictional-trend.svg').write_text(demo + '\n')
+    (HERE/'observed-board-counts.svg').write_text(board_chart(receipts, cohort))
 
 
 if __name__ == '__main__':

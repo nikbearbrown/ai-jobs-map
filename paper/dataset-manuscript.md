@@ -1,10 +1,10 @@
 # AI Jobs Map: A Searchable Map of Employers Annotated from Job Listings and Public Records
 
-*Rough dataset paper for author review, November 28, 2026. This draft documents an audited directory and a separate archived pipeline output. It does not declare a joined dataset release or report human validation.*
+*Version 0.2 · November 29, 2026 · Rough draft for author review. This revision adds the company-shape pilot and its figures. It does not announce a joined dataset release or report completed human validation.*
 
 ## Abstract
 
-The AI Jobs Map is designed to help people find employers by what they recruit for, what kinds of AI work their job listings describe, and what their public filing history shows. The map places organizations at independently verified sites. A company can appear at several sites, with each point opening the same profile; individual job listings are evidence for the profile, not map points. We document two existing inputs separately: a public directory with 158 company records, 5,629 research entries and 392 parent research hubs, and an archived board-derived build with 730 employer records, including 51 firm-level AI-signal profiles and 455 matched labor-condition filing profiles. We explain how these inputs and other public records could support a searchable employer dataset, and what must be verified before combining them. The coverage audit does not establish company-wide AI use or sponsorship policy.
+The AI Jobs Map is designed to help people find employers by what they recruit for, what kinds of AI work their job listings describe, and what their public filing history shows. The map places organizations at independently verified sites. A company can appear at several sites, with each point opening the same profile; individual job listings are evidence for the profile, not map points. We document two existing inputs separately: a public directory with 158 company records, 5,629 research entries and 392 parent research hubs, and an archived board-derived build with 730 employer records, including 51 firm-level AI-signal profiles and 455 matched labor-condition filing profiles. We explain how these inputs and other public records could support a searchable employer dataset, and what must be verified before combining them. In a separate three-employer pilot, we examine how 802 observed postings (794 readable descriptions) can describe the shape of advertised work. Four weekly counts show changes in the size of the three job boards. Only one snapshot has duty and tool annotations, so changes in advertised work remain unmeasured. The coverage audit does not establish company-wide AI use or sponsorship policy.
 
 ## 1. Why an annotated dataset?
 
@@ -71,11 +71,56 @@ For the next edition, independently verify company identities before joining the
 
 The denominator in each column is distinct and rows overlap. The archived firm dataset reports just one directory match in its saved index. That result is a property of a narrow historical join, not an estimate of the true overlap and not grounds to combine the row counts. Website and industry coverage in the directory refers to populated fields, not independent verification of every field. Historical LCA coverage excludes FY2026 Q1 and Q2 in the cache examined; absence of a match does not establish that a company never filed.
 
-## 5. Release, limitations and next step
+## 5. The shape of work an organization advertises
+
+An organization profile should make three things visible: which parts of the organization are recruiting, what work the postings describe, and what tools they name. The [company-shape preview](../docs/company-work-shape/preview/README.md) implements these views using direct employer boards. We selected three organizations with independently documented operating sites and attributable boards. They illustrate the annotation, not the distribution of work across employers. Sites are not inferred from ad locations.
+
+### 5.1 Snapshot and work phases
+
+The November 11, 2026 snapshot contains 802 distinct board/posting IDs. We matched descriptions captured November 12 UTC by exact ID. Of the 794 usable descriptions, 690 had at least one duty that the phase rules could classify. Identical roles advertised under multiple IDs may remain. The header displays coverage and the reported department mix before the phase chart. For example, 107 of 124 HubSpot ads were reported under Sales; that snapshot cannot characterize the whole organization.
+
+| Employer | Observed ads | Usable descriptions | Ads with ≥1 classifiable duty | Coverage of usable ads |
+|---|---:|---:|---:|---:|
+| Form Energy | 205 | 205 | 204 | 99.5% |
+| HubSpot | 124 | 121 | 49 | 40.5% |
+| Cloudflare | 473 | 468 | 437 | 93.4% |
+| **Total** | **802** | **794** | **690** | **86.9%** |
+
+We adapt six phases from [A New Shape for Work](https://github.com/nikbearbrown/a-new-shape-for-work/blob/main/paper/manuscript.md): Understand, Plan, Produce, Check, Sustain and Coordinate. The classifier reads recognized duty text and divides a duty unit’s weight among its matching phases. The headline measure, **ad presence**, counts a posting at most once per phase and uses ads with at least one classifiable duty as its denominator. An ad can count in several phases; these bars do not sum to 100%.
+
+![Figure 1. Form Energy’s six work phases, counted as ads with a phase among 204 classifiable ads](../docs/company-work-shape/preview/form-energy-overview.svg)
+
+**Figure 1. Advertised work at Form Energy, November 11 snapshot.** The rules detected Produce in 176 of 204 classifiable ads, Sustain in 150, and Check in 101. The chart reports what ads mention, not time spent on a task. The prototype withholds HubSpot’s headline bars because only 49 of 121 readable ads had a classifiable duty. Its methods table retains the counts, rather than treating the remaining ads as negatives. The display gate is provisional, not a validation result.
+
+![Figure 2. Pooled phase weights for Form Energy, HubSpot and Cloudflare](../docs/company-work-shape/figures/phase-profile.svg)
+
+**Figure 2. Diagnostic comparison using pooled duty weights.** Pooled shares give more influence to postings with more classified duty units. The [measurement comparison](../docs/company-work-shape/measurement-review.md) also reports ad-normalized shares, which give every classifiable ad equal weight. HubSpot’s Check and Sustain tie under ad presence (17 of 49 each), but differ under pooled weighting (9.2% and 8.1%). We use this figure to show sensitivity to measurement choices and coverage, not to rank employers.
+
+### 5.2 Tools named in postings
+
+![Figure 3. Selected named tools, counted by ad on the three employer boards](../docs/company-work-shape/figures/named-tools.svg)
+
+**Figure 3. Selected tool names in the November 11 snapshot.** Form Energy had 11 ads naming SolidWorks and 10 naming MATLAB. Five HubSpot ads named Claude; two had a detection in duties and three in qualifications. Cloudflare had nine ads naming OpenCode. Section counts can overlap and do not establish that the employer requires, uses or has deployed a tool. A specific ad may name an alternative, a customer system, a partner product or the employer’s own product. The preview filters tool results by reported department where coverage allows; the phase view stays company-wide because the released phase data lack that breakdown. The categories for building, integrating, evaluating or governing, and using AI remain unreported pending human review.
+
+## 6. Changes in volume versus changes in advertised work
+
+A successful dated board read measures the size of the board inventory at the time of collection. We matched provider and board identifiers for all three organizations across four Saturday collector receipts. This series is independent of the single annotated November 11 snapshot.
+
+![Figure 4. Observed open-board posting counts on November 7, 14, 21 and 28, 2026](../docs/company-work-shape/preview/observed-board-counts.svg)
+
+**Figure 4. Change in observed board volume.** The common vertical scale starts at zero. Cloudflare went from 464 to 532 postings (+68); Form Energy went from 205 to 211 (+6); HubSpot went from 122 to 141 (+19), after reaching 147 on November 14. These counts include postings that persist across weeks; the differences are not new openings, hires or evidence of changing duties. The [pinned receipts and exact counts](../docs/company-work-shape/preview/README.md#what-has-already-changed-the-number-of-ads-on-each-board) support the figure.
+
+To measure a change in work, collect comparable weekly posting cohorts with contemporaneous descriptions. Keep the board, capture window, posting unit and annotation version consistent. Publish open inventory and newly observed postings separately, report coverage each week, and leave gaps when a window is missing or fails review. The proposed display rule is two comparable weekly snapshots for a change and four consecutive comparable snapshots for a trend. These are display requirements, not tests for statistical significance.
+
+![Figure 5. Fictional weekly trend in Check duties with and without holding the role mix fixed](../docs/company-work-shape/preview/fictional-trend.svg)
+
+**Figure 5. Fictional example of why role mix matters.** In the example, the share of ads describing Check rises 22.5 percentage points using each week’s mix of roles, but 15 points when the first week’s mix is held fixed. The difference illustrates how a change in the roles advertised can shift the headline measure even if duties within roles change less. Only compare a fixed mix when the same role groups have sufficient coverage across windows. This is a design demonstration, not an observed result for any employer or a causal estimate. Changes in tools and phases cannot be recovered from board counts alone.
+
+## 7. Release, limitations and next step
 
 Package the directory's permitted factual annotations separately from posting-derived profiles, and publish versioned schemas, annotation codebook, evidence and an aggregate coverage report. Publish a merged edition only after resolving identity and source rights and marking match status on every link. Keep full ad text, review packets, rater records, personal contact fields and restricted source exports out of public release. Role counts are conditioned on board coverage and the collection design. Research hubs, company branches, aggregator rows, postings, and firms require different keys and sampling frames. Academic and wider job datasets may support future coverage checks, but they are not validations of this map's company labels.
 
-The first concrete release task is to freeze a catalog of the exact inputs and export a field-level evidence manifest, then audit joins rather than expanding the denominator by assumption. This makes the paper a description of documented annotations, not a benchmark whose measurements are still to come.
+The first concrete release task is to freeze a catalog of the exact inputs and export a field-level evidence manifest, then audit joins rather than expanding the denominator by assumption. For the company-shape series, the next data requirement is comparable weekly description captures for the same boards, stored separately from public aggregates. This makes the paper a description of documented annotations, not a benchmark whose measurements are still to come.
 
 ## Drafting disclosure
 
